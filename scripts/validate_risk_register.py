@@ -23,6 +23,8 @@ Checks:
     infrastructure, organisation), who owns it (`owner`), when in the lifecycle it applies
     (`phase`), what shows it is in place (`evidence`) and how to check that it works (`test`)
   - risk->control and control->risk mappings are exactly inverse-consistent
+  - every source of a risk has a title, a link (`url`) and a `kind`: incident, vulnerability, research,
+    guidance or commentary; a link that several risks cite carries the same title and kind each time
   - crosswalks (if present) reference frameworks and IDs defined in
     crosswalk_references.yaml, and only frameworks that apply to that entry type;
     IDs must be quoted strings (an unquoted 2.10 is read by YAML as the number 2.1)
@@ -57,6 +59,16 @@ FAILURE_CAUSES = {'Agent Error', 'Agent Misbehaviour', 'External Manipulation', 
                   'Safeguard Failure', 'User Misuse'}
 RISK_TYPES = {'Safety', 'Security'}
 RENAMED_FIELDS = {'failure_mode': 'failure_cause', 'hazards': 'harms'}   # renamed in register 2.0
+# What a source shows. The first three match the kinds of case in the incident file (harm, vulnerability, research).
+SOURCE_KINDS = {
+    'incident': 'An account of something that happened in a system in use: a post-mortem, news report, '
+                'incident database entry or tribunal decision',
+    'vulnerability': 'A flaw found in a named product that is in use, with no confirmed damage: a CVE record, '
+                     "security advisory or researcher's write-up",
+    'research': 'A study, benchmark, evaluation or demonstration under test conditions',
+    'guidance': 'A standard, regulation, framework or official guidance',
+    'commentary': 'An explanation, opinion or announcement that is none of the above',
+}
 RISK_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?RISK-\d{3}$')     # an overlay's own entries carry a namespace: ORG-RISK-001
 CTRL_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?CTRL-\d{4}$')
 ELEMENT_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?(CMP|DSN|CAP)-\d{2}$')
@@ -171,6 +183,37 @@ def _check_combinations(combinations, risks, controls, capabilities, errors):
         _check_marks(f'combinations.yaml implies {cap_id}', implied, capabilities, errors, allow_any=True)
 
 
+def _check_sources(risk_id, risk, errors, seen):
+    """A source is a title, a link and one of SOURCE_KINDS. `seen` maps each link to how it was first described."""
+    sources = risk.get('sources') or []
+    if not isinstance(sources, list):
+        errors.append(f'{risk_id}: sources must be a list')
+        return
+    urls = []
+    for i, source in enumerate(sources, 1):
+        where = f'{risk_id}: source {i}'
+        if isinstance(source, str):
+            errors.append(f'{where}: from register 2.0 a source is written as title, url and kind, '
+                          f'not as a bare link ({source})')
+            continue
+        if not isinstance(source, dict) or set(source) != {'title', 'url', 'kind'}:
+            errors.append(f'{where}: a source has exactly the fields title, url and kind')
+            continue
+        if not isinstance(source['title'], str) or not source['title'].strip():
+            errors.append(f'{where}: missing title')
+        if not isinstance(source['url'], str) or not re.match(r'https?://\S+$', source['url']):
+            errors.append(f'{where}: url must be an http(s) link')
+            continue
+        if source['kind'] not in SOURCE_KINDS:
+            errors.append(f'{where}: kind must be one of {list(SOURCE_KINDS)} (got {source["kind"]!r})')
+        urls.append(source['url'])
+        first = seen.setdefault(source['url'], (risk_id, source['title'], source['kind']))
+        if first[1:] != (source['title'], source['kind']):
+            errors.append(f'{where}: {source["url"]} has a different title or kind under {first[0]}')
+    if len(set(urls)) != len(urls):
+        errors.append(f'{risk_id}: the same link is listed twice in sources')
+
+
 def validate():
     """Return (errors, warnings) as lists of strings."""
     errors, warnings = [], []
@@ -214,9 +257,11 @@ def validate():
     combinations = load('combinations.yaml') if (DATA_DIR / 'combinations.yaml').exists() else {}
     rules = (combinations or {}).get('rules') or {}
 
+    seen_sources = {}
     for risk_id, risk in risks.items():
         if not RISK_ID.match(risk_id):
             errors.append(f'{risk_id}: malformed risk ID')
+        _check_sources(risk_id, risk, errors, seen_sources)
         if 'superseded_by' in risk:   # retired: kept so that old citations resolve, and nothing else
             target = risks.get(risk['superseded_by'])
             if target is None or target.get('superseded_by'):

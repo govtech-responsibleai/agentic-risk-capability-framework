@@ -290,11 +290,22 @@ def build_risk_register_data():
             'categories': sorted(set(e['category'] for e in elements.values()) | ({'Combination'} if rules else set())),
             'failure_causes': sorted(set(r.get('failure_cause', '') for r in risks.values())),
             'harms': [{'id': h, 'name': d['name'], 'type': d['type']} for h, d in harms.items()],
+            'source_kinds': validate_risk_register.SOURCE_KINDS,
             'risk_types': ['Safety', 'Security']
         }
     }
 
     return output
+
+def _md_text(text):
+    """A title taken from another site, made safe to place inside a Markdown link."""
+    text = str(text).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    return re.sub(r'([\\\[\]*_`|])', r'\\\1', text)
+
+
+def _md_url(url):
+    return str(url).replace('(', '%28').replace(')', '%29').replace(' ', '%20')
+
 
 LEVEL_LABELS = {0: 'Level 0 · Cardinal', 1: 'Level 1 · Standard', 2: 'Level 2 · Best Practice'}
 AUTHORITY_LABELS = {'read': 'read', 'propose': 'propose', 'act-with-approval': 'act with approval',
@@ -414,8 +425,11 @@ def build_full_text_page(risks, controls, capabilities, components, design, harm
                 c = controls[cid]
                 stricter = ''.join(f'; {describe_level_condition(w)}' for w in c.get('level_when') or [])
                 lines.append(f"- [{cid}](#{cid}) ({LEVEL_LABELS.get(c['level'], c['level'])}{stricter}): {c['statement']}")
-            if r.get('sources'):
-                lines += ['', '**Sources:** ' + ' · '.join(f'<{u}>' if str(u).startswith('http') else str(u) for u in r['sources'])]
+            if r.get('sources'):   # grouped by what the source shows, in the order of SOURCE_KINDS
+                order = list(validate_risk_register.SOURCE_KINDS)
+                lines += ['', '**Sources:**', '']
+                lines += [f"- {s['kind'].capitalize()}: [{_md_text(s['title'])}]({_md_url(s['url'])})"
+                          for s in sorted(r['sources'], key=lambda s: order.index(s['kind']))]
             cw = _crosswalk_line(r.get('crosswalks'), references)
             if cw:
                 lines += ['', f"**Crosswalks:** {cw}"]

@@ -167,6 +167,8 @@ def test_show_and_elements():
     pair = json.loads(run("--register", str(REGISTER), "show", "RISK-048", "RISK-006", "--format", "json"))["entries"]
     assert "RISK-006" in pair[0]["related"] and "RISK-048" in pair[1]["related"], "a comparison is entered on both risks"
     assert "Related risks:\n- RISK-006 is" in run("--register", str(REGISTER), "show", "RISK-048")
+    assert all(set(s) == {"title", "url", "kind"} for s in pair[0]["sources"]), "a source has a title, a link and a kind"
+    assert "\nSources:\n- [" in run("--register", str(REGISTER), "show", "RISK-048")
     elements = json.loads(run("--register", str(REGISTER), "elements", "--format", "json"))
     assert sum(e["kind"] == "Capability" for e in elements["elements"]) == 12
 
@@ -201,10 +203,13 @@ def test_register_with_names_from_before_2_0():
         for v in risks.values():
             v["failure_mode"] = v.pop("failure_cause")
             v["hazards"] = [h.replace("HARM-", "HZ-") for h in v.pop("harms")]
+            v["sources"] = [s["url"] for s in v.get("sources") or []]   # bare links, with no title or kind
         (old / "risks.yaml").write_text(yaml.safe_dump(risks, sort_keys=False, allow_unicode=True))
         entry = json.loads(run("--register", str(old), "show", "RISK-034", "--format", "json"))["entries"][0]
         assert entry["failure_cause"] == current["failure_cause"]
         assert entry["harms"] == [h.replace("HARM-", "HZ-") for h in current["harms"]]
+        assert entry["sources"] == [{"url": s["url"]} for s in current["sources"]]
+        assert "\nSources:\n- http" in run("--register", str(old), "show", "RISK-034")
 
 
 def test_builtin_yaml_parser_matches_pyyaml():

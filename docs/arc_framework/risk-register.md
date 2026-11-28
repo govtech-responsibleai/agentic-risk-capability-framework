@@ -248,6 +248,25 @@ Here is our baseline **Risk Register** which we developed for the ARC Framework.
     cursor: help;
 }
 
+.source-kind-badge {
+    display: inline-block;
+    min-width: 6.5em;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-align: center;
+    background: #e5e7eb;
+    color: #374151;
+    margin: 2px 6px 2px 0;
+    cursor: help;
+}
+
+.source-kind-incident { background: #fee2e2; color: #991b1b; }
+.source-kind-vulnerability { background: #ffedd5; color: #9a3412; }
+.source-kind-research { background: #dbeafe; color: #1e40af; }
+.source-kind-guidance { background: #dcfce7; color: #166534; }
+
 .control-level {
     display: inline-block;
     padding: 2px 6px;

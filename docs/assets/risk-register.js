@@ -49,6 +49,13 @@ document.addEventListener('DOMContentLoaded', async function() {
         failureFilter.appendChild(option);
     });
 
+    // The categories of source, with their definitions (from the register's validator via the build)
+    const sourceKinds = data.metadata.source_kinds || {};
+
+    function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+    }
+
     // Function to update stats based on visible rows (will be defined after table initialization)
     let updateStats;
 
@@ -149,15 +156,23 @@ document.addEventListener('DOMContentLoaded', async function() {
             holderEl.appendChild(harmsDiv);
         }
 
-        // References (if available)
+        // Sources: each has a title and a category that says what it shows (an incident, a vulnerability,
+        // research, guidance or commentary). Titles come from other sites, so they are escaped.
         if (data.sources && data.sources.length > 0) {
-            const referencesDiv = document.createElement("div");
-            referencesDiv.style.marginBottom = "15px";
-            referencesDiv.style.fontSize = "0.9em";
-            referencesDiv.style.color = "#555";
-            const refLinks = data.sources.map(src => `<a href="${src}" target="_blank" rel="noopener">${src}</a>`).join('<br>');
-            referencesDiv.innerHTML = `<strong>References:</strong><br>${refLinks}`;
-            holderEl.appendChild(referencesDiv);
+            const sourcesDiv = document.createElement("div");
+            sourcesDiv.style.marginBottom = "15px";
+            sourcesDiv.style.fontSize = "0.9em";
+            sourcesDiv.style.color = "#555";
+            const order = Object.keys(sourceKinds);
+            const items = [...data.sources]
+                .sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))
+                .map(src => {
+                    const label = src.kind.charAt(0).toUpperCase() + src.kind.slice(1);
+                    return `<li><span class="source-kind-badge source-kind-${escapeHtml(src.kind)}" title="${escapeHtml(sourceKinds[src.kind] || '')}">${escapeHtml(label)}</span> ` +
+                        `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener">${escapeHtml(src.title)}</a></li>`;
+                }).join('');
+            sourcesDiv.innerHTML = `<strong>Sources:</strong><ul style="margin: 4px 0 0 0; list-style: none; padding-left: 0;">${items}</ul>`;
+            holderEl.appendChild(sourcesDiv);
         }
 
         // Crosswalks to external frameworks (if any)

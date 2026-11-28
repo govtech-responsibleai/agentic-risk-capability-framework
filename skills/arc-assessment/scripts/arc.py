@@ -709,6 +709,11 @@ def applicable_risks(reg, present, profile=None):
     return baseline, single, combination
 
 
+def risk_sources(risk):
+    """A risk's sources as {title, url, kind}. Registers before 2.0 list bare links, which give {url} alone."""
+    return [dict(s) if isinstance(s, dict) else {"url": str(s)} for s in risk.get("sources") or []]
+
+
 def risk_record(reg, rid, elements, detail=False, profile=None):
     r = reg["risks"][rid]
     harms = reg["harms"] or {}
@@ -1060,7 +1065,7 @@ def cmd_show(reg, source, args):
             out.append({"id": eid, "statement": (reg["risks"].get(eid) or reg["controls"][eid]).get("statement", ""),
                         "superseded_by": retired})
         elif eid in reg["risks"]:
-            out.append({**risk_record(reg, eid, elements, detail=True), "sources": reg["risks"][eid].get("sources", [])})
+            out.append({**risk_record(reg, eid, elements, detail=True), "sources": risk_sources(reg["risks"][eid])})
         elif eid in reg["controls"]:
             c = reg["controls"][eid]
             out.append({"id": eid, "level": c.get("level"), "statement": c.get("statement", ""),
@@ -1094,7 +1099,9 @@ def cmd_show(reg, source, args):
             for c in e["controls"]:
                 print(f"- {c['id']} [{LEVELS.get(c['level'], c['level'])}] {c['statement']}")
             if e.get("sources"):
-                print("\nSources: " + ", ".join(map(str, e["sources"])))
+                print("\nSources:\n" + "\n".join(
+                    "- " + (f"[{s['kind']}] " if s.get("kind") else "") + (f"{s['title']}: " if s.get("title") else "") + s["url"]
+                    for s in e["sources"]))
         else:
             print(f"## {e['id']} · {e['statement']}\n\n{LEVELS.get(e['level'], e['level'])} · Mitigates: "
                   f"{', '.join(e['risks'])}\n\n{e['recommendations'] or '(no guidance recorded)'}")
