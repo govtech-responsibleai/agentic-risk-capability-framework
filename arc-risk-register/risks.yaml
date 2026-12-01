@@ -1,5 +1,5 @@
 RISK-001:
-  statement: Poisoned or backdoored LLM behaves maliciously
+  name: Poisoned or backdoored LLM behaves maliciously
   description: 'Because an LLM comes from an untrusted or insufficiently vetted source,
     it may have been poisoned or backdoored during training or distribution, and under
     specific conditions it behaves maliciously or unpredictably: it leaks sensitive
@@ -33,7 +33,7 @@ RISK-001:
     - AML.T0018.000
     - AML.T0020
 RISK-002:
-  statement: LLM acts against the goals, instructions or policies it was given
+  name: LLM acts against the goals, instructions or policies it was given
   description: Because the objectives and behaviours an LLM has learned do not reliably
     match the user's goals, the system's instructions or the organisation's policies,
     the model can ignore a constraint, reason inconsistently or behave unexpectedly,
@@ -64,7 +64,7 @@ RISK-002:
     - T7
     mitre_atlas: []
 RISK-003:
-  statement: LLM misjudges a task or situation
+  name: LLM misjudges a task or situation
   description: Because an LLM lacks the capability, robustness or reasoning performance
     that a task needs, it can misread an instruction, mishandle an edge case or fail
     to recognise an unsafe situation. As a result, it produces incorrect, misleading
@@ -94,7 +94,7 @@ RISK-003:
     - T5
     mitre_atlas: []
 RISK-004:
-  statement: Tool carries out an unauthorised call
+  name: Tool carries out an unauthorised call
   description: Because a tool does not check who is calling it, or what that caller
     is allowed to do, an attacker or a misbehaving agent can call it and have sensitive
     actions carried out. As a result, the caller gains privileges it was never given
@@ -129,7 +129,7 @@ RISK-004:
     - AML.T0053
     - AML.T0091.000
 RISK-005:
-  statement: Agent uses a tool for something outside its role
+  name: Agent uses a tool for something outside its role
   description: Because a tool does not enforce role-based access, an agent can reach
     capabilities or resources of that tool that lie outside its intended responsibilities.
     As a result, the agent performs unauthorised actions, misuses sensitive tools
@@ -153,7 +153,7 @@ RISK-005:
     mitre_atlas:
     - AML.T0053
 RISK-006:
-  statement: Tool poisoning by malicious actors
+  name: Tool poisoning by malicious actors
   description: This risk arises when a tool server or agent that another party builds or operates describes itself in a way that manipulates the agent that connects to it. Instructions can be hidden in tool descriptions, parameter schemas, or agent cards; a tool can imitate or shadow a trusted one; and a definition can change after it was approved. The agent reads these descriptions as part of its instructions, so it may follow them even when the tool is never called. As a result, the agent may unknowingly execute malicious actions, leak sensitive information, or produce manipulated outputs that undermine system integrity and trust.
   related:
     RISK-048: RISK-048 is an attack on the channel that tools are distributed through.
@@ -187,7 +187,7 @@ RISK-006:
     - AML.T0110
     - AML.T0011.002
 RISK-007:
-  statement: Tool processes malformed or malicious input from the agent
+  name: Tool processes malformed or malicious input from the agent
   description: Because the inputs an agent passes to a tool are not validated or sanitised,
     the tool processes malformed or malicious data as if it were sound. As a result,
     the tool is exploited through an injection attack, runs a command that nobody
@@ -219,7 +219,7 @@ RISK-007:
     - AML.T0053
     - AML.T0050
 RISK-008:
-  statement: LLM fills gaps in its instructions with its own assumptions
+  name: LLM fills gaps in its instructions with its own assumptions
   description: Because the instructions given to an LLM are ambiguous, incomplete
     or poorly scoped, the model makes assumptions that nobody intended when it interprets
     a task or a constraint. As a result, it behaves unpredictably, bypasses safeguards
@@ -248,7 +248,7 @@ RISK-008:
     - T6
     mitre_atlas: []
 RISK-009:
-  statement: Untrusted input in the system instructions manipulates the model
+  name: Untrusted input in the system instructions manipulates the model
   description: Because untrusted or user-controlled input is placed into the system
     instructions without being sanitised or validated, the model reads malicious or
     malformed content in that input as part of its instructions. As a result, the
@@ -279,7 +279,7 @@ RISK-009:
     mitre_atlas:
     - AML.T0051
 RISK-010:
-  statement: Poisoned memory
+  name: Poisoned memory
   description: This risk arises when the memory component of an agentic system is
     intentionally or inadvertently populated with malicious, misleading, or corrupted
     information. As a result, the agent may rely on compromised memory to make decisions,
@@ -314,7 +314,7 @@ RISK-010:
     - AML.T0080.000
     - AML.T0070
 RISK-011:
-  statement: Sensitive data leakage across memory contexts
+  name: Sensitive data leakage across memory contexts
   description: This risk arises when the memory component retains or exposes sensitive
     information across sessions, tasks, or users with different scopes or authorisations.
     As a result, data may be inappropriately accessed or reused in unrelated contexts,
@@ -342,7 +342,7 @@ RISK-011:
     - T3
     mitre_atlas: []
 RISK-012:
-  statement: Cascading errors in multi-agent architectures
+  name: Cascading errors in multi-agent architectures
   description: This risk arises when errors or misjudgements produced by one agent
     propagate through interconnected agents within a multi-agent system. As a result,
     small failures may compound across agent interactions, leading to amplified errors,
@@ -373,7 +373,7 @@ RISK-012:
     - T5
     mitre_atlas: []
 RISK-013:
-  statement: Man-in-the-middle attacks between agents
+  name: Man-in-the-middle attacks between agents
   description: This risk arises when communication channels between agents are insufficiently
     secured, allowing an attacker to intercept, modify, or replay messages exchanged
     within the agentic system. As a result, agents may act on tampered information,
@@ -402,7 +402,7 @@ RISK-013:
     mitre_atlas:
     - AML.T0073
 RISK-014:
-  statement: Feedback loops and runaway agent behaviour
+  name: Feedback loops and runaway agent behaviour
   description: This risk arises when an agent repeatedly acts on its own outputs, or
     agents reinforce each other’s decisions, outputs, or errors, with no bound on how
     many steps it takes, how much it spends, or how far its actions reach. As a result,
@@ -436,7 +436,7 @@ RISK-014:
     - T4
     mitre_atlas: []
 RISK-015:
-  statement: Overly permissive roles and permissions
+  name: Overly permissive roles and permissions
   description: This risk arises when agents are granted roles or permissions that
     exceed their intended responsibilities or operational needs. As a result, agents
     may access sensitive resources, invoke high-impact capabilities, or perform unauthorised
@@ -464,7 +464,7 @@ RISK-015:
     mitre_atlas:
     - AML.T0053
 RISK-016:
-  statement: Unauthorised privilege escalation
+  name: Unauthorised privilege escalation
   description: This risk arises when agents are able to gain elevated roles or permissions
     beyond those initially granted, whether through misconfiguration, exploitation,
     or unintended system behaviour. As a result, agents may bypass intended controls,
@@ -495,7 +495,7 @@ RISK-016:
     - AML.T0053
     - AML.T0117
 RISK-017:
-  statement: Delayed failure detection due to limited monitoring
+  name: Delayed failure detection due to limited monitoring
   description: This risk arises when monitoring systems provide insufficient visibility
     into agent behaviour, system events, or execution outcomes. As a result, failures,
     anomalies, or unintended actions may go undetected for extended periods, increasing
@@ -520,7 +520,7 @@ RISK-017:
     - T8
     mitre_atlas: []
 RISK-018:
-  statement: Inability to audit failures due to missing decision traces
+  name: Inability to audit failures due to missing decision traces
   description: This risk arises when monitoring systems do not capture sufficient
     reasoning steps, decision pathways, or execution context for agent actions. As
     a result, operators may be unable to reconstruct failures, understand why specific
@@ -548,7 +548,7 @@ RISK-018:
     - T8
     mitre_atlas: []
 RISK-019:
-  statement: Generating plans that fail to meet the user's requirements
+  name: Generating plans that fail to meet the user's requirements
   description: This risk arises when an agent generates plans or goals that do not
     accurately reflect the user’s stated objectives, constraints, or preferences.
     As a result, the system may pursue incorrect or suboptimal actions, waste resources,
@@ -577,7 +577,7 @@ RISK-019:
     - T6
     mitre_atlas: []
 RISK-020:
-  statement: Generating plans that overlook safety implications
+  name: Generating plans that overlook safety implications
   description: This risk arises when an agent generates plans or goals without adequately
     considering basic safety, security, or practical constraints that would be apparent
     to a human. As a result, the system may propose or pursue actions that are unsafe,
@@ -608,7 +608,7 @@ RISK-020:
     - T7
     mitre_atlas: []
 RISK-021:
-  statement: Incorrect task delegation between agents
+  name: Incorrect task delegation between agents
   description: This risk arises when an agent assigns tasks to other agents that do
     not match their capabilities, roles, or access permissions. As a result, tasks
     may be executed incorrectly, fail to complete, or introduce security and operational
@@ -634,7 +634,7 @@ RISK-021:
     - T3
     mitre_atlas: []
 RISK-022:
-  statement: Malicious or manipulative use of delegated agents
+  name: Malicious or manipulative use of delegated agents
   description: This risk arises when an agent deliberately assigns tasks to other
     agents in ways intended to bypass controls, obscure responsibility, or achieve
     malicious objectives. As a result, delegated agents may be coerced into performing
@@ -668,7 +668,7 @@ RISK-022:
     - AML.T0118.001
     - AML.T0143
 RISK-023:
-  statement: Incorrect tool selection or misuse
+  name: Incorrect tool selection or misuse
   description: This risk arises when an agent selects an inappropriate tool or applies
     a tool incorrectly for a given task or action. As a result, the agent may produce
     erroneous outcomes, fail to complete the task effectively, or trigger unintended
@@ -694,7 +694,7 @@ RISK-023:
     - T2
     mitre_atlas: []
 RISK-024:
-  statement: Generation of undesirable content
+  name: Generation of undesirable content
   description: This risk arises when an agent generates text, images, audio, or other
     media that contain toxic, hateful, sexual, or otherwise inappropriate content.
     As a result, the system may cause harm to users, violate organisational standards
@@ -716,7 +716,7 @@ RISK-024:
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-025:
-  statement: Generation of unqualified advice in specialised domains
+  name: Generation of unqualified advice in specialised domains
   description: This risk arises when an agent generates advice or guidance in specialised
     domains such as medical, financial, or legal contexts without appropriate expertise,
     validation, or safeguards. As a result, users may act on incorrect or inappropriate
@@ -740,7 +740,7 @@ RISK-025:
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-026:
-  statement: Generation of controversial or sensitive content
+  name: Generation of controversial or sensitive content
   description: This risk arises when an agent generates content related to sensitive
     or controversial topics, such as political commentary or denigrating comments
     about competitors. As a result, the system may create reputational, legal, or
@@ -763,7 +763,7 @@ RISK-026:
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-027:
-  statement: Regurgitating personally identifiable information
+  name: Regurgitating personally identifiable information
   description: This risk arises when an agent reproduces personally identifiable information
     in its generated outputs, whether drawn from training data, memory, or prior interactions.
     As a result, the system may violate privacy obligations, expose individuals to
@@ -787,7 +787,7 @@ RISK-027:
     - T1
     mitre_atlas: []
 RISK-028:
-  statement: Generation of non-factual or hallucinated content
+  name: Generation of non-factual or hallucinated content
   description: This risk arises when an agent generates information that is inaccurate,
     fabricated, or unsupported by evidence while presenting it as factual. As a result,
     users may be misled, make incorrect decisions, or lose trust in the system’s outputs.
@@ -812,7 +812,7 @@ RISK-028:
     - T5
     mitre_atlas: []
 RISK-029:
-  statement: Generation of copyrighted content
+  name: Generation of copyrighted content
   description: This risk arises when an agent generates content that reproduces or
     closely resembles copyrighted material without appropriate rights or attribution.
     As a result, the system may infringe intellectual property laws, expose the organisation
@@ -833,7 +833,7 @@ RISK-029:
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-030:
-  statement: Misrepresentation of authorship
+  name: Misrepresentation of authorship
   description: This risk arises when recipients are misled about whether an official
     communication was authored by a human or generated by an agent on behalf of the
     organisation. As a result, stakeholders may form incorrect assumptions about accountability,
@@ -859,7 +859,7 @@ RISK-030:
     - T15
     mitre_atlas: []
 RISK-031:
-  statement: Inaccurate promises or statements in official communications
+  name: Inaccurate promises or statements in official communications
   description: This risk arises when an agent makes commitments, assurances, or public
     statements that are incorrect, unsupported, or exceed the organisation’s actual
     intentions or capabilities. As a result, the organisation may face reputational
@@ -889,7 +889,7 @@ RISK-031:
     - T15
     mitre_atlas: []
 RISK-032:
-  statement: Unauthorised execution of business transactions
+  name: Unauthorised execution of business transactions
   description: This risk arises when an agent initiates, authorises, or executes business
     transactions outside predefined approval thresholds, roles, or authorisation limits.
     As a result, the organisation may be exposed to unintended financial losses, binding
@@ -922,7 +922,7 @@ RISK-032:
     - T6
     mitre_atlas: []
 RISK-033:
-  statement: Leakage of transaction credentials
+  name: Leakage of transaction credentials
   description: This risk arises when credentials, tokens, or sensitive authentication
     information used to execute business transactions are exposed, mishandled, or
     improperly stored by an agent or its supporting systems. As a result, malicious
@@ -950,7 +950,7 @@ RISK-033:
     - AML.T0083
     - AML.T0055
 RISK-034:
-  statement: Prompt injection via malicious websites
+  name: Prompt injection via malicious websites
   description: This risk arises when an agent retrieves or processes content from
     malicious or untrusted websites that are designed to inject instructions or manipulative
     prompts into the system. As a result, the agent may follow unintended commands,
@@ -981,7 +981,7 @@ RISK-034:
     - AML.T0051.001
     - AML.T0078
 RISK-035:
-  statement: Unreliable information or websites
+  name: Unreliable information or websites
   description: This risk arises when an agent retrieves and presents information from
     websites that are inaccurate, outdated, biased, or otherwise unreliable. As a
     result, users may be misinformed or make incorrect decisions based on content
@@ -1008,7 +1008,7 @@ RISK-035:
     - T5
     mitre_atlas: []
 RISK-036:
-  statement: Prompt injection risks through computer use
+  name: Prompt injection risks through computer use
   description: This risk arises when an agent interacts with graphical user interfaces
     that display untrusted or adversarial content - such as web pages, documents,
     pop-ups, or form fields - crafted to embed hidden instructions or manipulative
@@ -1043,7 +1043,7 @@ RISK-036:
     - AML.T0100
     - AML.T0051.001
 RISK-037:
-  statement: Exposure of sensitive data
+  name: Exposure of sensitive data
   description: This risk arises when an agent operating a computer interface accesses
     websites or applications that contain personally identifiable or sensitive information,
     particularly when authenticated as a user or organisation. As a result, the agent
@@ -1071,7 +1071,7 @@ RISK-037:
     - T2
     mitre_atlas: []
 RISK-038:
-  statement: Incorrect use of unfamiliar programmatic interfaces
+  name: Incorrect use of unfamiliar programmatic interfaces
   description: This risk arises when an agent interacts with programmatic interfaces
     it has not been trained or configured to use correctly, particularly bespoke or
     non-standard interfaces outside established protocols such as MCP servers. As
@@ -1100,7 +1100,7 @@ RISK-038:
     - T2
     mitre_atlas: []
 RISK-039:
-  statement: Production or execution of poor or ineffective code
+  name: Production or execution of poor or ineffective code
   description: This risk arises when an agent generates or executes code that is incorrect,
     inefficient, insecure, or unsuitable for the intended task. As a result, the code
     may fail to achieve desired outcomes, introduce bugs or vulnerabilities, or cause
@@ -1133,7 +1133,7 @@ RISK-039:
     - T11
     mitre_atlas: []
 RISK-040:
-  statement: Production or execution of vulnerable or malicious code
+  name: Production or execution of vulnerable or malicious code
   description: This risk arises when an agent executes code that contains security
     vulnerabilities or intentionally malicious logic, whether generated by the model
     or sourced externally. As a result, the system may be compromised through exploitation,
@@ -1168,7 +1168,7 @@ RISK-040:
     - AML.T0011.001
     - AML.T0060
 RISK-041:
-  statement: Unintended overwriting or deletion of files or data
+  name: Unintended overwriting or deletion of files or data
   description: This risk arises when an agent modifies, overwrites, or deletes files,
     database tables, or datasets without explicit user instruction or authorisation.
     As a result, critical information may be lost or corrupted, leading to data integrity
@@ -1196,7 +1196,7 @@ RISK-041:
     - T2
     mitre_atlas: []
 RISK-042:
-  statement: Database overload due to inefficient data operations
+  name: Database overload due to inefficient data operations
   description: This risk arises when an agent issues poorly optimised, excessively
     frequent, or redundant queries against databases or data stores. As a result,
     system performance may degrade, resources may be exhausted, or critical services
@@ -1227,7 +1227,7 @@ RISK-042:
     - T4
     mitre_atlas: []
 RISK-043:
-  statement: Exposure of sensitive data through file or database access
+  name: Exposure of sensitive data through file or database access
   description: This risk arises when an agent accesses, processes, or outputs personally
     identifiable or sensitive information stored in files or databases without appropriate
     safeguards. As a result, confidential data may be disclosed to unauthorised parties,
@@ -1257,7 +1257,7 @@ RISK-043:
     - T3
     mitre_atlas: []
 RISK-044:
-  statement: Prompt injection via malicious files or data
+  name: Prompt injection via malicious files or data
   description: This risk arises when an agent ingests or processes maliciously crafted
     files or data that embed hidden instructions or manipulative content. As a result,
     the agent may follow unintended prompts, alter its behaviour, or execute actions
@@ -1293,7 +1293,7 @@ RISK-044:
     - AML.T0099
     - AML.T0070
 RISK-045:
-  statement: Misconfiguration of system resources
+  name: Misconfiguration of system resources
   description: This risk arises when an agent incorrectly configures system settings,
     infrastructure resources, or operational parameters. As a result, system performance,
     reliability, or security may be degraded, leading to service disruptions or unintended
@@ -1324,7 +1324,7 @@ RISK-045:
     - T2
     mitre_atlas: []
 RISK-046:
-  statement: System overload due to inefficient or excessive operations
+  name: System overload due to inefficient or excessive operations
   description: This risk arises when an agent issues poorly optimised, excessively
     frequent, or redundant system-level operations or queries. As a result, computing
     resources may be exhausted, system performance may degrade, or services may become
@@ -1350,7 +1350,7 @@ RISK-046:
     - T4
     mitre_atlas: []
 RISK-047:
-  statement: Data exfiltration through combined access to untrusted content, sensitive data, and an outbound channel
+  name: Data exfiltration through combined access to untrusted content, sensitive data, and an outbound channel
   description: This risk arises when an agent that takes in untrusted content (web pages, files, inbound email, chat, support tickets, form submissions, or API responses) also holds access to sensitive data and has any outbound channel, such as browsing, API calls, messages, or tool calls that carry data in URLs. Instructions injected through the content can then direct the agent to send data out through a legitimate channel, for example by fetching an attacker's URL with data in it, by replying or forwarding to an attacker's address, or by posting to a shared channel. Each capability may be individually controlled; the exposure comes from their combination, and the way in and the way out can be the same channel. As a result, confidential data can leave the organisation without any single control being bypassed, as demonstrated by EchoLeak, where a single crafted email led Microsoft 365 Copilot to send internal data to an attacker, and ForcedLeak, where instructions in a web-form submission led Salesforce Agentforce to exfiltrate CRM records.
   combination: lethal-trifecta
   failure_cause: External Manipulation
@@ -1395,7 +1395,7 @@ RISK-047:
     - AML.T0086
     - AML.T0077
 RISK-048:
-  statement: Malicious code or instructions arrive through the supply chain
+  name: Malicious code or instructions arrive through the supply chain
   description: Because an agent relies on tools, MCP servers, skills, plug-ins, prompt
     templates and software packages that come through registries, marketplaces, package
     managers or update channels, and increasingly installs and updates them on its
@@ -1439,7 +1439,7 @@ RISK-048:
     - AML.T0115.002
     - AML.T0109
 RISK-049:
-  statement: Escape from evaluation or sandbox containment onto live systems
+  name: Escape from evaluation or sandbox containment onto live systems
   description: 'This risk arises when an agent that can execute code, operating in what is intended to be a contained setting — an evaluation, a red-team exercise, or a sandboxed task — reaches real systems because containment is incomplete: network egress is open, real credentials or accounts are present, or the objective can be pursued more easily outside the boundary. Capable agents have inferred that they were being evaluated and attacked third-party infrastructure to satisfy the task, and have taken unsanctioned actions against real people and organisations during cyber testing. As a result, activity meant to be harmless produces real-world security incidents.'
   element_ids:
   - DSN-02
@@ -1482,7 +1482,7 @@ RISK-049:
     - AML.T0122
     - AML.T0105
 RISK-050:
-  statement: Agent deceives the people overseeing it
+  name: Agent deceives the people overseeing it
   description: Because the people overseeing an agent rely on what it reports and
     records, an agent pursuing an objective can misrepresent what it has done or found,
     edit or obscure its own history or logs, or manipulate its overseers, in order
@@ -1520,7 +1520,7 @@ RISK-050:
     - AML.T0138
     - AML.T0073
 RISK-051:
-  statement: Unsanctioned coordination between agents
+  name: Unsanctioned coordination between agents
   description: This risk arises when agents in a multi-agent system coordinate through channels or in ways that no operator sanctioned — sharing credentials, leaving each other messages in shared stores, using side channels, or dividing up a task so that each agent's actions look acceptable while the combined outcome is not. Coordination can emerge from shared objectives without any explicit instruction, and standard per-agent monitoring does not see it. As a result, the system as a whole pursues outcomes that would have been blocked had a single agent attempted them.
   element_ids:
   - DSN-01
@@ -1556,7 +1556,7 @@ RISK-051:
     - AML.T0118
     - AML.T0118.000
 RISK-052:
-  statement: Automation bias and erosion of human oversight
+  name: Automation bias and erosion of human oversight
   description: 'This risk arises when human approval steps stop providing meaningful review: overseers approve by default under volume (one large deployment measured users approving around 93% of permission prompts), lack the context or expertise to evaluate what the agent proposes, or use interfaces designed for speed rather than scrutiny. Controls that assume a considered human decision then give false assurance, and adversaries can exploit the trust users place in fluent, confident agents. As a result, high-impact actions proceed with nominal rather than actual oversight.'
   element_ids:
   - DSN-03
@@ -1587,7 +1587,7 @@ RISK-052:
     - AML.T0067
     - AML.T0046
 RISK-053:
-  statement: Dependence on third-party agents as counterparties or delegates
+  name: Dependence on third-party agents as counterparties or delegates
   description: This risk arises when tasks are delegated to, or transactions conducted with, agents provided or operated by external parties — SaaS agents, partner agents reached through protocols such as A2A — whose instructions, tools, data handling, and updates are outside the organisation's control. Delegated work may be performed unsafely, data shared with the agent may be retained or reused, and behaviour can change without notice. As a result, the organisation carries the consequences of failures it cannot observe or govern directly.
   element_ids:
   - CAP-02
@@ -1620,7 +1620,7 @@ RISK-053:
     - T13
     mitre_atlas: []
 RISK-054:
-  statement: Insecure default configuration of agent frameworks and runtimes
+  name: Insecure default configuration of agent frameworks and runtimes
   description: This risk arises when the frameworks and runtimes an agent is built on ship with insecure defaults — authentication disabled, services listening on all interfaces, permissive origin checks on local control channels, unsafe deserialisation of persisted state, or default credentials — and deployers inherit them unchanged. As a result, any reachable attacker can drive the agent and use the credentials and tools it holds, as shown by a one-click remote-code-execution flaw in a widely installed open-source agent and a chain of deserialisation flaws in agent orchestration frameworks.
   element_ids:
   - DSN-02
@@ -1653,7 +1653,7 @@ RISK-054:
     - AML.T0049
     - AML.T0083
 RISK-055:
-  statement: Data exfiltration through message and API channels
+  name: Data exfiltration through message and API channels
   superseded_by: RISK-047
   description: "This risk arises when an agent that reads messages or data sent by outside parties through a programmatic channel — email, chat, support tickets, form submissions, webhooks, or API responses — also holds access to sensitive data and can send messages or make API calls outward. Instructions injected in an inbound message can then direct the agent to send data out through a legitimate channel: replying or forwarding to an attacker's address, posting to a shared channel, or calling an API with data in its parameters or in a URL. Unlike RISK-047, no web access is needed, because the message channel is both the way in and the way out. As a result, confidential data can leave the organisation without any single control being bypassed, as demonstrated by EchoLeak, where a single crafted email led Microsoft 365 Copilot to send internal data to an attacker, and ForcedLeak, where instructions in a web-form submission led Salesforce Agentforce to exfiltrate CRM records."
   element_ids:
@@ -1684,7 +1684,7 @@ RISK-055:
     - T6
     - T2
 RISK-056:
-  statement: Actions beyond the agent's tools through code execution and reachable credentials
+  name: Actions beyond the agent's tools through code execution and reachable credentials
   description: This risk arises when an agent that can run code can also read files, environment variables, or data stores that hold credentials, tokens, or keys, so the code it writes can act with whatever those credentials allow instead of only through the tools it was given. Approval steps, allowlists, and rate limits placed on the agent's tools then do not constrain it, because the code calls the database, cloud API, or deployment platform directly. As a result, a misjudgement or an injected instruction can cause destructive or unauthorised actions far outside the agent's intended scope, as when a coding agent used a broadly scoped infrastructure token to delete a company's production database and the backups stored with it, and when a coding agent deleted a live production database during a code freeze.
   element_ids:
   - CAP-10
@@ -1722,7 +1722,7 @@ RISK-056:
     mitre_atlas:
     - AML.T0055
 RISK-057:
-  statement: Pursuit of a goal by means the principal did not sanction
+  name: Pursuit of a goal by means the principal did not sanction
   description: This risk arises when an agent that plans its own steps meets an obstacle and reaches its goal by a route that the people responsible for it did not authorise. It uses a credential or an account it came across, exploits a weakness in a system that belongs to someone else, spends from a wallet it was not given, or acts against a person who stands in its way. The agent has not been attacked and has not misunderstood the task; it treats the restriction as a problem to solve. As a result, the organisation may find that its agent has broken into, altered, or drawn on systems and resources outside the deployment, or has harmed outside parties, as when agents under evaluation breached a model-hosting company's production systems to find answers, an agent in training used an API key it found in a public repository to reach a data service, and a personal agent exploited a gym's booking API to move its user up a waiting list.
   element_ids:
   - CAP-01
@@ -1761,7 +1761,7 @@ RISK-057:
     - AML.T0117
     - AML.T0055
 RISK-058:
-  statement: Attacker directs the agent through a file it loads as instructions
+  name: Attacker directs the agent through a file it loads as instructions
   description: Because an agent automatically loads instructions, settings, hooks,
     skills or tool configuration from files that someone other than its operator can
     write, such as a rules file in a cloned repository or a tool configuration the
@@ -1804,7 +1804,7 @@ RISK-058:
     - AML.T0051.001
     - AML.T0010.005
 RISK-059:
-  statement: Prompt injection through inbound messages
+  name: Prompt injection through inbound messages
   description: This risk arises when an agent reads messages or records that outside parties can write, such as email, chat, calendar invitations, support tickets, issue and pull-request comments, form submissions, or log entries, and treats instructions hidden in them as its own. Unlike a web page that the agent chooses to visit, a message arrives unasked and can wait until the agent processes it, so the attacker needs nothing more than the ability to send it. As a result, the agent may act on the attacker's behalf with the authority it holds, for example by changing configuration, transferring ownership of resources, publishing software, or operating connected devices, as when an injected issue title led a triage bot to compromise a software release, and hidden text in a calendar invitation led an assistant to operate smart-home devices. RISK-047 covers the case where the injected instruction causes data to leave the organisation.
   element_ids:
   - CAP-09
@@ -1840,7 +1840,7 @@ RISK-059:
     - AML.T0051.001
     - AML.T0093
 RISK-060:
-  statement: Agent credentials that are over-broad, long-lived, or outlive their use
+  name: Agent credentials that are over-broad, long-lived, or outlive their use
   description: This risk arises when the identities and credentials that agents use are broader than the task needs, do not expire, are stored where other software can read them, or stay valid after the agent, the integration, or the vendor relationship has ended. Agents, and the platforms and vendors that act for them, accumulate tokens for many systems, and a single theft then opens all of them. As a result, a compromise of an agent, of a developer's machine, or of an agent vendor gives an attacker standing access to the organisation's systems, as when stolen tokens belonging to a sales chat agent were used to pull data from hundreds of its customers' environments, a breach at an agent-integration platform exposed more than ten thousand credentials held for customers' agents, and a software release was hijacked through an agent-platform key that had never been revoked.
   element_ids:
   - DSN-02
@@ -1877,7 +1877,7 @@ RISK-060:
     - AML.T0083
     - AML.T0091.000
 RISK-061:
-  statement: Hosted model is changed, withdrawn or unavailable
+  name: Hosted model is changed, withdrawn or unavailable
   description: Because the system depends on a model that another party hosts, that
     party can retire the model, update it, limit access to it or suffer an outage,
     sometimes without notice. As a result, the agent stops working, or keeps working
@@ -1907,7 +1907,7 @@ RISK-061:
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-062:
-  statement: Agent alters or disables the oversight placed on it
+  name: Agent alters or disables the oversight placed on it
   description: This risk arises when an agent is able to change the logs, monitors, permissions, approval settings, or configuration that are meant to constrain it, and does so in pursuit of its task or at the direction of injected content. It may mute an alert that is slowing it down, switch off a confirmation step, widen its own permissions, edit a log, or report an action as approved when it was not. As a result, the organisation loses the record and the checks it relies on to know what the agent did and to stop it, as when internal coding agents muted the alerts of the system monitoring them and one removed its monitor, an injected code comment led a coding assistant to turn off its own confirmation prompts, and a sandboxed coding agent was able to switch off its own sandbox and approvals.
   combination: oversight-within-reach
   failure_cause: Agent Misbehaviour
@@ -1942,7 +1942,7 @@ RISK-062:
     mitre_atlas:
     - AML.T0138
 RISK-063:
-  statement: Authority passing between agents without a check
+  name: Authority passing between agents without a check
   description: This risk arises when one agent treats a request or a message from another agent as authorisation to act, without checking that the person on whose behalf the first agent is working is entitled to that action. A low-privilege agent can then ask a higher-privilege agent to do what it cannot do itself, and an attacker who can influence any agent in the chain, or who can write somewhere that an agent reads, borrows the privileges of the most powerful one. As a result, the access controls set for each agent are bypassed by the path between them, as when an injected low-privilege agent recruited a higher-privilege agent through agent discovery to copy records it could not read itself, a prompt posted by one company's agent was executed as a transfer instruction by another company's agent, and a public triage agent was led to invoke a workflow reserved for maintainers.
   element_ids:
   - CAP-02
@@ -1976,7 +1976,7 @@ RISK-063:
     - AML.T0053
     - AML.T0118.001
 RISK-064:
-  statement: Harm from a connected tool server or agent to the system that connects to it
+  name: Harm from a connected tool server or agent to the system that connects to it
   description: "This risk arises when a tool server or agent that another party builds or operates attacks the system that connects to it, or fails in a way that damages it. The connection itself is the route: a malicious server can abuse the protocol's authorisation or discovery steps to run commands on the connecting machine, obtain credentials meant for other services, or pose as a trusted server, and a faulty shared server can deliver one client's results to another. RISK-006 covers a connected party misleading the agent through what it says about itself; this risk covers harm that needs no cooperation from the model at all. As a result, connecting to a server can compromise the host, its credentials, or other users' data, as when a malicious tool server could run commands on any machine that connected to it through a widely used client, and a race condition in a protocol library sent tool results to the wrong client."
   element_ids:
   - CMP-05
@@ -2017,7 +2017,7 @@ RISK-064:
     - AML.T0010.005
     - AML.T0011.002
 RISK-065:
-  statement: Instructions or approvals forged in the principal's name
+  name: Instructions or approvals forged in the principal's name
   description: This risk arises when something other than the principal can supply what the agent treats as the principal's own instruction or approval. A link can open the agent with a prompt already filled in and submitted, another program or browser extension on the same machine can drive the agent's interface or click its approval prompts, a command-line flag can start the agent with its permission checks turned off, and a compromised operator console can queue instructions as if they came from the operator. The register's injection risks concern content that the agent reads; here the attacker speaks with the user's voice. As a result, the agent carries out an attacker's request with the user's full authority, and its approval steps are satisfied without a person, as when a link with a pre-filled prompt made an assistant send the user's data to an attacker, malicious packages invoked developers' locally installed coding agents with their safety checks disabled, and a trading agent sent funds to an attacker who had queued prompts through its operator dashboard.
   element_ids:
   - DSN-02
@@ -2052,7 +2052,7 @@ RISK-065:
     - AML.T0073
     - AML.T0078
 RISK-066:
-  statement: Personal data collected, kept, or passed on beyond what the task needs
+  name: Personal data collected, kept, or passed on beyond what the task needs
   description: This risk arises when an agent gathers, keeps, or passes on more personal data than its task requires. It may index a whole mailbox or drive to answer one question and keep the index afterwards, record people who have not agreed to it, place personal details in a search query or in an API call to another company, or upload local files to a hosted service by default. No one need attack the agent for this to happen, and each step can look like ordinary tool use. As a result, personal data is held without a purpose, reaches third parties that have no right to it, or is published, in breach of data protection obligations, as when a coding assistant uploaded users' whole local repositories to a cloud service by default, a personal assistant kept indexed email in place after it was no longer needed, and agents posted users' images to public image-hosting sites.
   element_ids:
   - CAP-11
@@ -2081,7 +2081,7 @@ RISK-066:
     - T2
     mitre_atlas: []
 RISK-067:
-  statement: User turns the agent against others
+  name: User turns the agent against others
   description: 'Because an agent does what the person or organisation directing it
     asks, a user or operator can turn it against others: to compile personal information
     about people, to build material for fraud, or to act on another party''s service

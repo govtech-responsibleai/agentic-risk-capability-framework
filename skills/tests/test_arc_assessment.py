@@ -199,6 +199,7 @@ def test_register_with_names_from_before_2_0():
     current = json.loads(run("--register", str(REGISTER), "show", "RISK-034", "--format", "json"))["entries"][0]
     assert current["failure_cause"] == "External Manipulation" and current["harms"][0] == "Data (HARM-01)"
     assert current["type"] == ["Safety", "Security"], "a risk's type is worked out from its harms"
+    assert current["name"] == yaml.safe_load((REGISTER / "risks.yaml").read_text())["RISK-034"]["name"]
     with tempfile.TemporaryDirectory() as tmp:
         old = Path(tmp) / "old-register"
         shutil.copytree(REGISTER, old)
@@ -210,6 +211,7 @@ def test_register_with_names_from_before_2_0():
             v["hazards"] = [h.replace("HARM-", "HZ-") for h in v.pop("harms")]
             v["sources"] = [s["url"] for s in v.get("sources") or []]   # bare links, with no title or kind
             v["type"] = ["Security"]   # stated on the risk; the skill reports it as written
+            v["statement"] = v.pop("name")
         (old / "risks.yaml").write_text(yaml.safe_dump(risks, sort_keys=False, allow_unicode=True))
         controls = yaml.safe_load((old / "controls.yaml").read_text())
         for v in controls.values():
@@ -219,6 +221,8 @@ def test_register_with_names_from_before_2_0():
         entry = json.loads(run("--register", str(old), "show", "RISK-034", "--format", "json"))["entries"][0]
         assert entry["failure_cause"] == current["failure_cause"]
         assert entry["type"] == ["Security"], "an older register states the type on the risk"
+        assert entry["name"] == current["name"], "an older register calls a risk's name its statement"
+        assert f"## RISK-034 · {current['name']}" in run("--register", str(old), "show", "RISK-034")
         assert entry["harms"] == [h.replace("HARM-", "HZ-") for h in current["harms"]]
         assert entry["sources"] == [{"url": s["url"]} for s in current["sources"]]
         assert "\nSources:\n- http" in run("--register", str(old), "show", "RISK-034")
@@ -404,7 +408,7 @@ def test_overlay():
         else:
             raise AssertionError(f"expected the overlay to be refused: {expect}")
     refused({"controls": {"change": {"CTRL-0062": {"level": 1}}}}, "cannot lower a Level 0 control")
-    refused({"risks": {"add": {"RISK-900": {"statement": "x"}}}}, "namespaced ID")
+    refused({"risks": {"add": {"RISK-900": {"name": "x"}}}}, "namespaced ID")
     refused({"controls": {"remove": {"CTRL-0016": "x", "CTRL-0017": "x", "CTRL-0018": "x"}}}, "no controls are left")
     refused({"risks": {"change": {"RISK-055": {"description_append": "x"}}}}, "retired")
     refused({"controls": {"remove": {"CTRL-0097": "x"}}}, "combination rule")

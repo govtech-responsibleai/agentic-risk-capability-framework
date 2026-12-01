@@ -145,7 +145,7 @@ risks:
       description_append: "For the agency, this includes case files classified Confidential and above."
   add:
     EXA-RISK-001:           # your own entries carry your prefix
-      statement: Disclosure of case information to the wrong applicant
+      name: Disclosure of case information to the wrong applicant
       # ... the same fields as any risk
 
 controls:

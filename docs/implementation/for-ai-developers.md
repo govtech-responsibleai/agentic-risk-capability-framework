@@ -215,7 +215,7 @@ We identify risks from baseline components and capabilities, assessing likelihoo
 
 **Priority Risks (Impact ≥3, Likelihood ≥3):**
 
-| Risk ID | Element | Risk Statement | Assessment |
+| Risk ID | Element | Risk | Assessment |
 |----------|---------|----------------|------------|
 | RISK-002 | CMP-01 (LLM) | LLM acts against the goals, instructions or policies it was given | **[Impact: 4, Likelihood: 4]** LLM misalignment could cause it to ignore safety constraints or misinterpret fact-checking instructions, undermining verification accuracy. |
 | RISK-007 | CMP-03 (Tools) | Tool processes malformed or malicious input from the agent | **[Impact: 5, Likelihood: 4]** Critical given web search tools. Unsanitized web content from malicious sites could inject prompts to manipulate verification results. |
@@ -293,7 +293,7 @@ We identify risks from baseline components and capabilities, assessing likelihoo
 
 **Priority Risks (Impact ≥3, Likelihood ≥3):**
 
-| Risk ID | Element | Risk Statement | Assessment |
+| Risk ID | Element | Risk | Assessment |
 |---------|---------|----------------|------------|
 | RISK-002 | CMP-01 (LLM) | LLM acts against the goals, instructions or policies it was given | **[Impact: 4, Likelihood: 3]** Misaligned LLM may ignore security constraints or execute dangerous operations when instructed to "fix it quickly" without proper validation. |
 | RISK-007 | CMP-03 (Tools) | Tool processes malformed or malicious input from the agent | **[Impact: 5, Likelihood: 4]** Critical given file system and command execution tools. Malicious file contents or unsanitized tool outputs could inject prompts to manipulate assistant behaviour or execute unintended operations. |
@@ -377,7 +377,7 @@ We identify risks from baseline components and capabilities, assessing likelihoo
 
 **Priority Risks (Impact ≥4, Likelihood ≥3):**
 
-| Risk ID | Element | Risk Statement | Assessment |
+| Risk ID | Element | Risk | Assessment |
 |---------|---------|----------------|------------|
 | RISK-028 | CAP-04 (Multimodal Understanding) | Generation of non-factual or hallucinated content | **[Impact: 4, Likelihood: 4]** Hallucinating incorrect product information, pricing, or policies could mislead customers into incorrect decisions or create contractual disputes. |
 | RISK-032 | CAP-06 (Business Transactions) | Unauthorised execution of business transactions | **[Impact: 5, Likelihood: 3]** Agent may create, modify, or cancel appointments without proper customer authorisation if it misinterprets conversational intent. |
@@ -385,7 +385,7 @@ We identify risks from baseline components and capabilities, assessing likelihoo
 
 **Risks Below Threshold (Impact <4 or Likelihood <3):**
 
-| Risk ID | Element | Risk Statement | Assessment | Why Not Priority |
+| Risk ID | Element | Risk | Assessment | Why Not Priority |
 |---------|---------|----------------|------------|------------------|
 | RISK-002 | CMP-01 (LLM) | LLM acts against the goals, instructions or policies it was given | **[Impact: 4, Likelihood: 2]** Modern LLMs with strong safety training are unlikely to catastrophically misalign in customer service contexts. | Likelihood too low |
 | RISK-007 | CMP-03 (Tools) | Tool processes malformed or malicious input from the agent | **[Impact: 3, Likelihood: 3]** Tool injection could manipulate responses but unlikely to cause severe customer harm in this context. | Impact too low |

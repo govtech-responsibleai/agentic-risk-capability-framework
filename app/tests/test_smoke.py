@@ -54,7 +54,7 @@ def test_loader_helpers():
 
     from utils.llm_utils import format_risks_for_prompt
     text = format_risks_for_prompt(["RISK-034"], risks, caps, comps, design)
-    assert risks["RISK-034"]["statement"] in text and "Failure cause:" in text
+    assert risks["RISK-034"]["name"] in text and "Failure cause:" in text
 
 
 def _fake_capability_analysis(app_info, capabilities):
@@ -111,8 +111,8 @@ def test_app_flow():
         at.run(); assert not at.exception, at.exception
         at.run(); assert not at.exception, at.exception
         body = " ".join(m.value for m in at.markdown)
-        assert risks["RISK-034"]["statement"] in body, "capability risk not rendered"
-        assert risks["RISK-001"]["statement"] in body, "baseline risk not rendered"
+        assert risks["RISK-034"]["name"] in body, "capability risk not rendered"
+        assert risks["RISK-001"]["name"] in body, "baseline risk not rendered"
         assert "Component: LLM" in body and "Unknown" not in body
         assert at.session_state["high_priority_risks"] == [r for r in expected_ids if r != BELOW_THRESHOLD]
 

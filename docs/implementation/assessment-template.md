@@ -49,7 +49,7 @@ For each capability that acts on the world, record how the system uses it (see [
 
 List **every applicable risk**: all baseline risks (those arising only from components and design elements that every agentic system has), the risks of each conditional component marked present, each capability risk for a capability marked present, and each composite risk whose capabilities are *all* present. Score each; a risk is a **priority** when it meets the threshold. A risk below the threshold stays on the list — its Level 0 controls still apply.
 
-| Risk ID | Statement | Element(s) | Contextualised description (how it would materialise here) | Impact (1–5) | Likelihood (1–5) | Priority? |
+| Risk ID | Risk | Element(s) | Contextualised description (how it would materialise here) | Impact (1–5) | Likelihood (1–5) | Priority? |
 | --- | --- | --- | --- | --- | --- | --- |
 | RISK-001 | | CMP-01 | | | | |
 | … | | | | | | |

@@ -333,8 +333,8 @@ document.addEventListener('DOMContentLoaded', async function() {
                 vertAlign: "middle"
             },
             {
-                title: "Risk Statement",
-                field: "statement",
+                title: "Risk",
+                field: "name",
                 minWidth: 300,
                 widthGrow: 4,
                 responsive: 0,
@@ -465,10 +465,10 @@ document.addEventListener('DOMContentLoaded', async function() {
             
             // Search filter
             if (searchTerm) {
-                const statement = (data.statement || '').toLowerCase();
+                const name = (data.name || '').toLowerCase();
                 const description = (data.description || '').toLowerCase();
                 const id = (data.id || '').toLowerCase();
-                if (!statement.includes(searchTerm) && 
+                if (!name.includes(searchTerm) && 
                     !description.includes(searchTerm) && 
                     !id.includes(searchTerm)) {
                     return false;

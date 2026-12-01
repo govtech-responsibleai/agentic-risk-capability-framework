@@ -85,10 +85,13 @@ def build_report():
     live = {r: v for r, v in risks.items() if not v.get('superseded_by')}
     for risk_id in sorted(live, key=lambda r: (-len(by_risk[r]), r)):
         if by_risk[risk_id]:
-            lines.append(f"| {risk_id} {live[risk_id]['statement']} | {len(by_risk[risk_id])} | {kinds(by_risk[risk_id], cases)} |")
+            lines.append(f"| {risk_id} {live[risk_id]['name']} | {len(by_risk[risk_id])} | {kinds(by_risk[risk_id], cases)} |")
     without = [r for r in live if not by_risk[r]]
     lines += ['', f'## Risks with no case ({len(without)} of {len(live)})', '']
-    lines += [f"- {r} {live[r]['statement']} ({' + '.join(live[r]['element_ids'])})" for r in without] or ['None.']
+    # a risk arises from elements or, for a few, from a combination rule
+    lines += [f"- {r} {live[r]['name']} "
+              f"({' + '.join(live[r].get('element_ids') or ['rule: ' + str(live[r].get('combination'))])})"
+              for r in without] or ['None.']
 
     lines += ['', '## Elements, by number of cases', '', '| Element | Cases | Kinds |', '| --- | ---: | --- |']
     for element_id, element in elements.items():

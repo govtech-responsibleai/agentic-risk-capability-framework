@@ -478,7 +478,7 @@ def risk_assessment_page():
                         col_risk, col_likelihood, col_impact = st.columns([1, 1, 1])
                         
                         with col_risk:
-                            st.markdown(f"**{risk_data['statement']}** ({risk_category_info})")
+                            st.markdown(f"**{risk_data['name']}** ({risk_category_info})")
                             st.caption(risk_data['description'])
                             if SessionKeys.RISK_ASSESSMENTS in st.session_state and risk_id in st.session_state[SessionKeys.RISK_ASSESSMENTS]:
                                 assessment = st.session_state[SessionKeys.RISK_ASSESSMENTS][risk_id]
@@ -574,7 +574,7 @@ def risk_assessment_page():
                         col_risk, col_likelihood, col_impact = st.columns([1, 1, 1])
                     
                         with col_risk:
-                            st.markdown(f"**{risk_data['statement']}** ({describe_risk_element(risk_data, capabilities, components, design)})")
+                            st.markdown(f"**{risk_data['name']}** ({describe_risk_element(risk_data, capabilities, components, design)})")
                             st.caption(risk_data['description'])
                             if SessionKeys.RISK_ASSESSMENTS in st.session_state and risk_id in st.session_state[SessionKeys.RISK_ASSESSMENTS]:
                                 assessment = st.session_state[SessionKeys.RISK_ASSESSMENTS][risk_id]
@@ -791,7 +791,7 @@ def controls_page():
                 risk_category = describe_risk_element(risk_data, capabilities, components, design)
 
                 # Minimal risk header (always visible)
-                st.markdown(f"**{risk_id}: {risk_data['statement']}**")
+                st.markdown(f"**{risk_id}: {risk_data['name']}**")
                 if risk_category:
                     st.caption(f"📌 {risk_category}")
                 st.caption(risk_data.get('description', ''))

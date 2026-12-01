@@ -69,6 +69,11 @@ def live(entries):
     return {k: v for k, v in entries.items() if not v.get('superseded_by')}
 
 
+def _text(entry):
+    """The short text of a register entry: a risk's name or a control's statement."""
+    return entry.get('name') or entry['statement']
+
+
 def _crosswalk_labels(crosswalks, references):
     """Resolve crosswalk IDs to {framework: [{id, title}]} for display."""
     resolved = {}
@@ -92,11 +97,11 @@ def build_crosswalks_page(risks, controls, references, register):
     """Render the Crosswalks page (arc_framework/crosswalks.md) from the register."""
     risks, controls = live(risks), live(controls)
     def entries_for(section, framework):
-        """external ID -> list of (entry_id, statement)"""
+        """external ID -> list of (entry_id, the risk's name or the control's statement)"""
         table = {str(k): [] for k in references[framework]['ids']}
         for entry_id, entry in section.items():
             for ext in (entry.get('crosswalks') or {}).get(framework, []) or []:
-                table[str(ext)].append((entry_id, entry['statement']))
+                table[str(ext)].append((entry_id, _text(entry)))
         return table
 
     def cell(items):
@@ -158,7 +163,7 @@ def build_crosswalks_page(risks, controls, references, register):
                   '| --- |' + ' --- |' * len(frameworks)]
         for entry_id, entry in section.items():
             cw = entry.get('crosswalks') or {}
-            lines.append(f"| **{entry_id}** {entry['statement']} | "
+            lines.append(f"| **{entry_id}** {_text(entry)} | "
                          + ' | '.join(', '.join(map(str, cw.get(fw, []))) or '—' for fw in frameworks) + ' |')
     return '\n'.join(lines) + '\n'
 
@@ -176,8 +181,9 @@ def build_risk_register_data():
     harms = load_yaml('harms.yaml')
     register = load_yaml('register.yaml')
     rules = combination_rules(load_combinations())
-    retired = [{'id': k, 'statement': v.get('statement', ''), 'superseded_by': v['superseded_by']}
-               for section in (risks, controls) for k, v in section.items() if v.get('superseded_by')]
+    retired = [{'id': k, field: v.get(field, ''), 'superseded_by': v['superseded_by']}
+               for section, field in ((risks, 'name'), (controls, 'statement'))
+               for k, v in section.items() if v.get('superseded_by')]
     risks, controls = live(risks), live(controls)
 
     # Create element lookup (components + design + capabilities)
@@ -249,7 +255,7 @@ def build_risk_register_data():
         rule = rules.get(risk_data.get('combination'))
         enriched_risk = {
             'id': risk_id,
-            'statement': risk_data.get('statement', ''),
+            'name': risk_data.get('name', ''),
             'description': risk_data.get('description', ''),
             'element_ids': [e['id'] for e in risk_elements],
             'element_names': [rule['name']] if rule else [e['name'] for e in risk_elements],
@@ -405,7 +411,7 @@ def build_full_text_page(risks, controls, capabilities, components, design, harm
             harm_names = ', '.join(f"{harms[h]['name']} ({h})" for h in r.get('harms', []) if h in harms)
             lines += [
                 '',
-                f"#### {rid} · {r['statement']} {{ #{rid} }}",
+                f"#### {rid} · {r['name']} {{ #{rid} }}",
                 '',
                 ("**Arises from:** the combination rule \"" + rules[r['combination']]['name']
                  + "\" (roles: " + ', '.join(leg['name'].lower() for leg in rules[r['combination']]['legs'].values()) + ")  "
@@ -437,7 +443,7 @@ def build_full_text_page(risks, controls, capabilities, components, design, harm
     if retired_risks:
         lines += ['', '### Retired risks', '', 'These IDs are kept so that older assessments and citations still resolve.']
         for rid, r in retired_risks.items():
-            lines += ['', f"#### {rid} · {r['statement']} {{ #{rid} }}", '',
+            lines += ['', f"#### {rid} · {r['name']} {{ #{rid} }}", '',
                       f"Retired. Superseded by [{r['superseded_by']}](#{r['superseded_by']})."]
 
     lines += ['', '## Controls { #controls }', '',
@@ -493,11 +499,11 @@ def build_combinations_page(source, risks, controls, capabilities, components, d
             ids = r.get('element_ids') or []
             if r.get('combination') in rules:
                 rule = rules[r['combination']]
-                rows.append(f"| [{rid}](register-full-text.md#{rid}) {r['statement']} | The rule \"{rule['name']}\" is "
+                rows.append(f"| [{rid}](register-full-text.md#{rid}) {r['name']} | The rule \"{rule['name']}\" is "
                             'present or possible: the system\'s capabilities can supply '
                             + ', '.join(leg['name'].lower() for leg in rule['legs'].values()) + ' |')
             elif len(ids) > 1:
-                rows.append(f"| [{rid}](register-full-text.md#{rid}) {r['statement']} | The system has all of: "
+                rows.append(f"| [{rid}](register-full-text.md#{rid}) {r['name']} | The system has all of: "
                             + ' + '.join(f'{names[e]} ({e})' for e in ids) + ' |')
         return rows
 

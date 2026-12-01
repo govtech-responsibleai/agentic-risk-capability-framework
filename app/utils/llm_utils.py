@@ -30,13 +30,13 @@ def model_for(step: str) -> str:
 
 def format_risks_for_prompt(risk_ids: List[str], risks: Dict[str, Any], capabilities: Dict[str, Any],
                             components: Dict[str, Any], design: Dict[str, Any]) -> str:
-    """Render register risks as prompt text: statement, description, origin, failure cause, type."""
+    """Render register risks as prompt text: name, description, origin, failure cause, type."""
     lines = []
     for risk_id in risk_ids:
         risk = risks.get(risk_id)
         if not risk:
             continue
-        lines.append(f"- {risk_id}: {risk['statement']}")
+        lines.append(f"- {risk_id}: {risk['name']}")
         lines.append(f"  Description: {risk['description']}")
         lines.append(f"  Arises from: {describe_risk_element(risk, capabilities, components, design)}")
         if risk.get('failure_cause'):

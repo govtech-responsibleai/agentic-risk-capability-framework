@@ -720,6 +720,11 @@ def risk_sources(risk):
     return sorted(sources, key=lambda s: order.get(s.get("kind"), len(order)))
 
 
+def risk_name(risk):
+    """A risk's short text. Registers before 2.0 call the field statement."""
+    return risk.get("name") or risk.get("statement", "")
+
+
 def control_references(control):
     """A control's references as {title, url}. Registers before 2.0 list bare links, which give {url} alone."""
     return [dict(ref) if isinstance(ref, dict) else {"url": str(ref)} for ref in control.get("references") or []]
@@ -743,7 +748,7 @@ def risk_record(reg, rid, elements, detail=False, profile=None):
             controls.append(rec)
     return {
         "id": rid,
-        "statement": r.get("statement", ""),
+        "name": risk_name(r),
         "description": (r.get("description") or "").strip(),
         "elements": ([f"Combination: {combination_rules(reg).get(r['combination'], {}).get('name', r['combination'])}"]
                      if r.get("combination") else
@@ -990,7 +995,7 @@ def cmd_assess(reg, source, args):
         print("The context in brackets is how each capability is used. Unstated context is assumed to be the most "
               "cautious case; give it with CAP-xx=<authority>, --reversible, --internal or --profile.\n")
     for rid, (cap, minimum) in too_low.items():
-        print(f"**Left out:** {rid} {reg['risks'][rid].get('statement', '')}. It needs {cap} at {minimum} or above.\n")
+        print(f"**Left out:** {rid} {risk_name(reg['risks'][rid])}. It needs {cap} at {minimum} or above.\n")
     for e in conditional.values():
         state = ("assumed present, because the assessment does not say (pass `--components none`, or list the ones "
                  "the system has)" if stated is None else
@@ -1007,7 +1012,7 @@ def cmd_assess(reg, source, args):
         print(f"## {title}\n")
         for rid in ids:
             rec = records[rid]
-            print(f"### {rid} · {rec['statement']}\n")
+            print(f"### {rid} · {rec['name']}\n")
             print(f"Arises from: {' + '.join(rec['elements'])} · Failure cause: {rec['failure_cause']} · "
                   f"Harms: {', '.join(rec['harms'])}\n")
             print(f"{rec['description']}\n")
@@ -1075,7 +1080,8 @@ def cmd_show(reg, source, args):
         eid = raw_id.upper()
         retired = (reg["risks"].get(eid) or reg["controls"].get(eid) or {}).get("superseded_by")
         if retired:
-            out.append({"id": eid, "statement": (reg["risks"].get(eid) or reg["controls"][eid]).get("statement", ""),
+            out.append({"id": eid, **({"name": risk_name(reg["risks"][eid])} if eid in reg["risks"] else
+                                      {"statement": reg["controls"][eid].get("statement", "")}),
                         "superseded_by": retired})
         elif eid in reg["risks"]:
             out.append({**risk_record(reg, eid, elements, detail=True), "sources": risk_sources(reg["risks"][eid])})
@@ -1098,14 +1104,14 @@ def cmd_show(reg, source, args):
         return
     for e in out:
         if "superseded_by" in e:
-            print(f"## {e['id']} · {e['statement']}\n\nRetired. Superseded by {e['superseded_by']}; "
+            print(f"## {e['id']} · {e.get('name') or e.get('statement', '')}\n\nRetired. Superseded by {e['superseded_by']}; "
                   f"run `arc.py show {e['superseded_by']}`.\n")
             continue
         if "kind" in e:
             print(f"## {e['id']} · {e['name']} ({e['kind']}{', ' + e['category'] if e['category'] else ''})\n\n"
                   f"{e['description']}\n\nRisks arising from it: {', '.join(e['risks']) or 'none'}")
         elif "controls" in e:
-            print(f"## {e['id']} · {e['statement']}\n\nArises from: {' + '.join(e['elements'])} · Failure cause: "
+            print(f"## {e['id']} · {e['name']}\n\nArises from: {' + '.join(e['elements'])} · Failure cause: "
                   f"{e['failure_cause']} · Harms: {', '.join(e['harms'])}\n\n{e['description']}\n")
             if e.get("related"):
                 print("Related risks:\n" + "\n".join(f"- {s}" for s in e["related"].values()) + "\n")

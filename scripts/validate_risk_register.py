@@ -9,7 +9,7 @@ built or deployed silently.
 
 Checks:
   - IDs are well-formed (RISK-###, CTRL-####, CMP/DSN/CAP-##)
-  - every risk has statement, description, element_ids, failure_cause, harms, controls
+  - every risk has name, description, element_ids, failure_cause, harms, controls
   - element_ids is a non-empty list of distinct, defined components, design elements,
     or capabilities (a risk with several elements arises from their combination)
   - a component or design element may carry `present_when`, a sentence saying when a system
@@ -60,7 +60,7 @@ DATA_DIR = Path(__file__).parent.parent / 'arc-risk-register'
 FAILURE_CAUSES = {'Agent Error', 'Agent Misbehaviour', 'External Manipulation', 'Tool or Resource Malfunction',
                   'Safeguard Failure', 'User Misuse'}
 RISK_TYPES = {'Safety', 'Security'}
-RENAMED_FIELDS = {'failure_mode': 'failure_cause', 'hazards': 'harms'}   # renamed in register 2.0
+RENAMED_FIELDS = {'failure_mode': 'failure_cause', 'hazards': 'harms', 'statement': 'name'}   # risk fields renamed in register 2.0
 # What a source shows. The first three match the kinds of case in the incident file (harm, vulnerability, research).
 SOURCE_KINDS = {
     'incident': 'An account of something that happened in a system in use: a post-mortem, news report, '
@@ -315,8 +315,9 @@ def validate():
                 errors.append(f'{risk_id}: superseded_by must name a live risk (got {risk["superseded_by"]!r})')
             if risk.get('controls'):
                 errors.append(f'{risk_id}: a retired risk lists no controls')
-            if not risk.get('statement'):
-                errors.append(f'{risk_id}: missing statement')
+            if not risk.get('name'):
+                errors.append(f'{risk_id}: missing name' + ('; the field "statement" is called "name" from register 2.0'
+                                                           if risk.get('statement') else ''))
             continue
         origin = 'combination' if 'combination' in risk else 'element_ids'
         if 'combination' in risk:
@@ -329,7 +330,7 @@ def validate():
         for old, new in RENAMED_FIELDS.items():
             if old in risk:
                 errors.append(f'{risk_id}: the field "{old}" is called "{new}" from register 2.0')
-        for field in ('statement', 'description', origin, 'failure_cause', 'harms', 'controls'):
+        for field in ('name', 'description', origin, 'failure_cause', 'harms', 'controls'):
             if not risk.get(field):
                 errors.append(f'{risk_id}: missing or empty field "{field}"')
         element_ids = risk.get('element_ids') or []
