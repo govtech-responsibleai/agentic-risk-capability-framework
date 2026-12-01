@@ -751,7 +751,9 @@ def risk_record(reg, rid, elements, detail=False, profile=None):
                       for e in risk_elements(r)]),
         # registers before 2.0 call these fields failure_mode and hazards
         "failure_cause": r.get("failure_cause") or r.get("failure_mode", ""),
-        "type": r.get("type", []),
+        # Safety, Security or both: the types of the risk's harms (registers before 2.0 state it on the risk)
+        "type": r.get("type") or sorted({harms[h]["type"] for h in (r.get("harms") or r.get("hazards") or [])
+                                         if h in harms and harms[h].get("type")}),
         "harms": [f"{harms[h]['name']} ({h})" if h in harms else h
                   for h in (r.get("harms") or r.get("hazards") or [])],
         # how this risk differs from its neighbours: {other risk: a sentence that names it}

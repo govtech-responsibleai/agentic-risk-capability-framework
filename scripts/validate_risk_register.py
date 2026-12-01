@@ -9,15 +9,15 @@ built or deployed silently.
 
 Checks:
   - IDs are well-formed (RISK-###, CTRL-####, CMP/DSN/CAP-##)
-  - every risk has statement, description, element_ids, failure_cause, type, harms, controls
+  - every risk has statement, description, element_ids, failure_cause, harms, controls
   - element_ids is a non-empty list of distinct, defined components, design elements,
     or capabilities (a risk with several elements arises from their combination)
   - a component or design element may carry `present_when`, a sentence saying when a system
     has it; such an element is conditional, and its risks apply only to systems that have it.
     Capabilities are always chosen per system, so they may not carry it
-  - failure_cause and type values come from the allowed sets
-  - every risk lists at least one harm from harms.yaml, and the harm types
-    (Safety/Security) agree exactly with the risk's type
+  - failure_cause values come from the allowed set
+  - every risk lists at least one harm from harms.yaml. A risk carries no `type` field: whether it is a
+    Safety risk, a Security risk or both is worked out from the types of its harms (`risk_types`)
   - every control has a statement, a valid level (0/1/2), and at least one risk
   - every control says where it is enforced (`enforcement`: one or two of prompt, model, harness,
     infrastructure, organisation), who owns it (`owner`), when in the lifecycle it applies
@@ -185,6 +185,11 @@ def _check_combinations(combinations, risks, controls, capabilities, errors):
         _check_marks(f'combinations.yaml implies {cap_id}', implied, capabilities, errors, allow_any=True)
 
 
+def risk_types(risk, harms):
+    """Whether a risk is a Safety risk, a Security risk or both: the types of the harms it can lead to."""
+    return sorted({harms[h]['type'] for h in risk.get('harms') or [] if h in harms})
+
+
 def _check_title(where, link, owner, errors, titles):
     """A link carries one title across the register. `titles` maps each link to where it was first seen."""
     if not isinstance(link['title'], str) or not link['title'].strip():
@@ -301,6 +306,9 @@ def validate():
         if not RISK_ID.match(risk_id):
             errors.append(f'{risk_id}: malformed risk ID')
         _check_sources(risk_id, risk, errors, link_titles, source_kinds)
+        if 'type' in risk:
+            errors.append(f'{risk_id}: from register 2.0 a risk has no "type" field; '
+                          f'its type is worked out from its harms')
         if 'superseded_by' in risk:   # retired: kept so that old citations resolve, and nothing else
             target = risks.get(risk['superseded_by'])
             if target is None or target.get('superseded_by'):
@@ -321,7 +329,7 @@ def validate():
         for old, new in RENAMED_FIELDS.items():
             if old in risk:
                 errors.append(f'{risk_id}: the field "{old}" is called "{new}" from register 2.0')
-        for field in ('statement', 'description', origin, 'failure_cause', 'type', 'harms', 'controls'):
+        for field in ('statement', 'description', origin, 'failure_cause', 'harms', 'controls'):
             if not risk.get(field):
                 errors.append(f'{risk_id}: missing or empty field "{field}"')
         element_ids = risk.get('element_ids') or []
@@ -354,9 +362,6 @@ def validate():
                 errors.append(f'{risk_id}: the related entry for {other_id} must be a sentence that names {other_id}')
         if risk.get('failure_cause') and risk['failure_cause'] not in FAILURE_CAUSES:
             errors.append(f'{risk_id}: unknown failure_cause "{risk["failure_cause"]}"')
-        for t in risk.get('type') or []:
-            if t not in RISK_TYPES:
-                errors.append(f'{risk_id}: unknown type "{t}"')
         risk_harms = risk.get('harms') or []
         if not isinstance(risk_harms, list):
             errors.append(f'{risk_id}: harms must be a list')
@@ -366,10 +371,6 @@ def validate():
                 renamed = re.sub(r'^HZ-', 'HARM-', str(harm_id))
                 errors.append(f'{risk_id}: unknown harm "{harm_id}"'
                               + (f'; it is called {renamed} from register 2.0' if renamed in harms else ''))
-        harm_types = {harms[h]['type'] for h in risk_harms if h in harms}
-        if risk_harms and harm_types != set(risk.get('type') or []):
-            errors.append(f'{risk_id}: type {sorted(risk.get("type") or [])} does not match '
-                          f'the types of its harms {sorted(harm_types)}')
         for ctrl_id in risk.get('controls') or []:
             if ctrl_id not in controls:
                 errors.append(f'{risk_id}: references undefined control {ctrl_id}')

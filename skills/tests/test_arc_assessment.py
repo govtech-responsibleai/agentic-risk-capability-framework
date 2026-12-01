@@ -198,6 +198,7 @@ def test_register_with_names_from_before_2_0():
     """A register from before 2.0 has hazards.yaml, the risk fields failure_mode and hazards, and IDs HZ-01 onwards."""
     current = json.loads(run("--register", str(REGISTER), "show", "RISK-034", "--format", "json"))["entries"][0]
     assert current["failure_cause"] == "External Manipulation" and current["harms"][0] == "Data (HARM-01)"
+    assert current["type"] == ["Safety", "Security"], "a risk's type is worked out from its harms"
     with tempfile.TemporaryDirectory() as tmp:
         old = Path(tmp) / "old-register"
         shutil.copytree(REGISTER, old)
@@ -208,6 +209,7 @@ def test_register_with_names_from_before_2_0():
             v["failure_mode"] = v.pop("failure_cause")
             v["hazards"] = [h.replace("HARM-", "HZ-") for h in v.pop("harms")]
             v["sources"] = [s["url"] for s in v.get("sources") or []]   # bare links, with no title or kind
+            v["type"] = ["Security"]   # stated on the risk; the skill reports it as written
         (old / "risks.yaml").write_text(yaml.safe_dump(risks, sort_keys=False, allow_unicode=True))
         controls = yaml.safe_load((old / "controls.yaml").read_text())
         for v in controls.values():
@@ -216,6 +218,7 @@ def test_register_with_names_from_before_2_0():
         (old / "controls.yaml").write_text(yaml.safe_dump(controls, sort_keys=False, allow_unicode=True))
         entry = json.loads(run("--register", str(old), "show", "RISK-034", "--format", "json"))["entries"][0]
         assert entry["failure_cause"] == current["failure_cause"]
+        assert entry["type"] == ["Security"], "an older register states the type on the risk"
         assert entry["harms"] == [h.replace("HARM-", "HZ-") for h in current["harms"]]
         assert entry["sources"] == [{"url": s["url"]} for s in current["sources"]]
         assert "\nSources:\n- http" in run("--register", str(old), "show", "RISK-034")

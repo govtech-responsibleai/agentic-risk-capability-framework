@@ -26,8 +26,6 @@ risks:
       element_ids:
       - CAP-11
       failure_cause: Agent Error
-      type:
-      - Security
       harms:
       - HARM-01
       controls:

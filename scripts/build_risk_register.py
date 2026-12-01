@@ -258,7 +258,7 @@ def build_risk_register_data():
             'combination': risk_data.get('combination', ''),
             'min_authority': risk_data.get('min_authority', {}),
             'failure_cause': risk_data.get('failure_cause', ''),
-            'type': risk_data.get('type', []),
+            'type': validate_risk_register.risk_types(risk_data, harms),   # worked out from the harms
             'harms': [{'id': h, 'name': harms[h]['name'], 'type': harms[h]['type']}
                         for h in risk_data.get('harms', []) if h in harms],
             'controls': control_details,
@@ -411,7 +411,7 @@ def build_full_text_page(risks, controls, capabilities, components, design, harm
                  + "\" (roles: " + ', '.join(leg['name'].lower() for leg in rules[r['combination']]['legs'].values()) + ")  "
                  if r.get('combination') in rules else
                  f"**Arises from:** {' + '.join(element_label(e) for e in r.get('element_ids', []))}  "),
-                f"**Failure cause:** {r.get('failure_cause', '')} · **Type:** {', '.join(r.get('type', []))} · **Harms:** {harm_names}",
+                f"**Failure cause:** {r.get('failure_cause', '')} · **Type:** {', '.join(validate_risk_register.risk_types(r, harms))} · **Harms:** {harm_names}",
             ]
             for cap_id, minimum in (r.get('min_authority') or {}).items():
                 lines += ['', f"**Applies when:** {elements[cap_id][1]['name']} ({cap_id}) is used at "
