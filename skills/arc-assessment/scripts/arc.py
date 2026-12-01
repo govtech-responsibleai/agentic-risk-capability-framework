@@ -709,9 +709,15 @@ def applicable_risks(reg, present, profile=None):
     return baseline, single, combination
 
 
+SOURCE_KINDS = ("incident", "vulnerability", "research", "guidance", "commentary")   # the order sources are listed in
+
+
 def risk_sources(risk):
-    """A risk's sources as {title, url, kind}. Registers before 2.0 list bare links, which give {url} alone."""
-    return [dict(s) if isinstance(s, dict) else {"url": str(s)} for s in risk.get("sources") or []]
+    """A risk's sources as {title, url, kind}, listed by kind as on the register page. Registers before 2.0 list
+    bare links, which give {url} alone."""
+    sources = [dict(s) if isinstance(s, dict) else {"url": str(s)} for s in risk.get("sources") or []]
+    order = {kind: n for n, kind in enumerate(SOURCE_KINDS)}
+    return sorted(sources, key=lambda s: order.get(s.get("kind"), len(order)))
 
 
 def risk_record(reg, rid, elements, detail=False, profile=None):

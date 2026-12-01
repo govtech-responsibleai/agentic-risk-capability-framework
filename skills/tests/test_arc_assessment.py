@@ -169,6 +169,8 @@ def test_show_and_elements():
     assert "Related risks:\n- RISK-006 is" in run("--register", str(REGISTER), "show", "RISK-048")
     assert all(set(s) == {"title", "url", "kind"} for s in pair[0]["sources"]), "a source has a title, a link and a kind"
     assert "\nSources:\n- [" in run("--register", str(REGISTER), "show", "RISK-048")
+    kinds = [s["kind"] for s in pair[0]["sources"]]
+    assert kinds == sorted(kinds, key=arc.SOURCE_KINDS.index) and len(set(kinds)) > 1   # listed by kind, as on the site
     elements = json.loads(run("--register", str(REGISTER), "elements", "--format", "json"))
     assert sum(e["kind"] == "Capability" for e in elements["elements"]) == 12
 
