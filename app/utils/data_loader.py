@@ -213,7 +213,8 @@ def get_controls_for_risk(risk_id: str, risks: Dict[str, Any],
     """Controls recommended for a risk, in register order.
 
     Returns:
-        List of dicts with id, statement, recommendations, level, level_label, references.
+        List of dicts with id, statement, recommendations, level, level_label, references
+        (each reference a dict with title and url).
     """
     risk = risks.get(risk_id)
     if risk is None:
@@ -232,7 +233,9 @@ def get_controls_for_risk(risk_id: str, risks: Dict[str, Any],
             "recommendations": control.get("recommendations") or "",
             "level": control.get("level"),
             "level_label": control_level_label(control.get("level")),
-            "references": control.get("references") or [],
+            # Each reference is {title, url}; a register from before 2.0 lists bare links
+            "references": [ref if isinstance(ref, dict) else {"title": str(ref), "url": str(ref)}
+                           for ref in control.get("references") or []],
         })
     return risk_controls
 

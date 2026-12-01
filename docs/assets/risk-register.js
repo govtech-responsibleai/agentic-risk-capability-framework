@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                     const ctrlRefDiv = document.createElement("div");
                     ctrlRefDiv.style.fontSize = "0.85em";
                     ctrlRefDiv.style.color = "#555";
-                    const ctrlRefLinks = ctrl.references.map(ref => `<a href="${ref}" target="_blank" rel="noopener">${ref}</a>`).join('<br>');
+                    const ctrlRefLinks = ctrl.references.map(ref => `<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener">${escapeHtml(ref.title)}</a>`).join('<br>');
                     ctrlRefDiv.innerHTML = `<strong>References:</strong><br>${ctrlRefLinks}`;
                     controlDetails.appendChild(ctrlRefDiv);
                 }

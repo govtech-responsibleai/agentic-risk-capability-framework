@@ -25,6 +25,8 @@ Checks:
   - risk->control and control->risk mappings are exactly inverse-consistent
   - every source of a risk has a title, a link (`url`) and a `kind`: incident, vulnerability, research,
     guidance or commentary; a link that several risks cite carries the same title and kind each time
+  - every reference of a control has a title and a link (`url`); a link carries the same title wherever
+    it appears, in a control's references or a risk's sources
   - crosswalks (if present) reference frameworks and IDs defined in
     crosswalk_references.yaml, and only frameworks that apply to that entry type;
     IDs must be quoted strings (an unquoted 2.10 is read by YAML as the number 2.1)
@@ -183,8 +185,44 @@ def _check_combinations(combinations, risks, controls, capabilities, errors):
         _check_marks(f'combinations.yaml implies {cap_id}', implied, capabilities, errors, allow_any=True)
 
 
-def _check_sources(risk_id, risk, errors, seen):
-    """A source is a title, a link and one of SOURCE_KINDS. `seen` maps each link to how it was first described."""
+def _check_title(where, link, owner, errors, titles):
+    """A link carries one title across the register. `titles` maps each link to where it was first seen."""
+    if not isinstance(link['title'], str) or not link['title'].strip():
+        return   # reported already as a missing title
+    first = titles.setdefault(link['url'], (owner, link['title']))
+    if first[1] != link['title']:
+        errors.append(f'{where}: {link["url"]} has a different title under {first[0]}')
+
+
+def _check_references(ctrl_id, ctrl, errors, titles):
+    """A control's reference is a title and a link."""
+    references = ctrl.get('references') or []
+    if not isinstance(references, list):
+        errors.append(f'{ctrl_id}: references must be a list')
+        return
+    urls = []
+    for i, reference in enumerate(references, 1):
+        where = f'{ctrl_id}: reference {i}'
+        if isinstance(reference, str):
+            errors.append(f'{where}: from register 2.0 a reference is written as title and url, '
+                          f'not as a bare link ({reference})')
+            continue
+        if not isinstance(reference, dict) or set(reference) != {'title', 'url'}:
+            errors.append(f'{where}: a reference has exactly the fields title and url')
+            continue
+        if not isinstance(reference['title'], str) or not reference['title'].strip():
+            errors.append(f'{where}: missing title')
+        if not isinstance(reference['url'], str) or not re.match(r'https?://\S+$', reference['url']):
+            errors.append(f'{where}: url must be an http(s) link')
+            continue
+        urls.append(reference['url'])
+        _check_title(where, reference, ctrl_id, errors, titles)
+    if len(set(urls)) != len(urls):
+        errors.append(f'{ctrl_id}: the same link is listed twice in references')
+
+
+def _check_sources(risk_id, risk, errors, titles, kinds):
+    """A source is a title, a link and one of SOURCE_KINDS. `kinds` maps each link to the kind it was first given."""
     sources = risk.get('sources') or []
     if not isinstance(sources, list):
         errors.append(f'{risk_id}: sources must be a list')
@@ -207,9 +245,10 @@ def _check_sources(risk_id, risk, errors, seen):
         if source['kind'] not in SOURCE_KINDS:
             errors.append(f'{where}: kind must be one of {list(SOURCE_KINDS)} (got {source["kind"]!r})')
         urls.append(source['url'])
-        first = seen.setdefault(source['url'], (risk_id, source['title'], source['kind']))
-        if first[1:] != (source['title'], source['kind']):
-            errors.append(f'{where}: {source["url"]} has a different title or kind under {first[0]}')
+        _check_title(where, source, risk_id, errors, titles)
+        first = kinds.setdefault(source['url'], (risk_id, source['kind']))
+        if first[1] != source['kind']:
+            errors.append(f'{where}: {source["url"]} has a different kind under {first[0]}')
     if len(set(urls)) != len(urls):
         errors.append(f'{risk_id}: the same link is listed twice in sources')
 
@@ -257,11 +296,11 @@ def validate():
     combinations = load('combinations.yaml') if (DATA_DIR / 'combinations.yaml').exists() else {}
     rules = (combinations or {}).get('rules') or {}
 
-    seen_sources = {}
+    link_titles, source_kinds = {}, {}
     for risk_id, risk in risks.items():
         if not RISK_ID.match(risk_id):
             errors.append(f'{risk_id}: malformed risk ID')
-        _check_sources(risk_id, risk, errors, seen_sources)
+        _check_sources(risk_id, risk, errors, link_titles, source_kinds)
         if 'superseded_by' in risk:   # retired: kept so that old citations resolve, and nothing else
             target = risks.get(risk['superseded_by'])
             if target is None or target.get('superseded_by'):
@@ -343,6 +382,7 @@ def validate():
     for ctrl_id, ctrl in controls.items():
         if not CTRL_ID.match(ctrl_id):
             errors.append(f'{ctrl_id}: malformed control ID')
+        _check_references(ctrl_id, ctrl, errors, link_titles)
         if 'superseded_by' in ctrl:   # retired
             target = controls.get(ctrl['superseded_by'])
             if target is None or target.get('superseded_by'):

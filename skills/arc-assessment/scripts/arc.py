@@ -720,6 +720,11 @@ def risk_sources(risk):
     return sorted(sources, key=lambda s: order.get(s.get("kind"), len(order)))
 
 
+def control_references(control):
+    """A control's references as {title, url}. Registers before 2.0 list bare links, which give {url} alone."""
+    return [dict(ref) if isinstance(ref, dict) else {"url": str(ref)} for ref in control.get("references") or []]
+
+
 def risk_record(reg, rid, elements, detail=False, profile=None):
     r = reg["risks"][rid]
     harms = reg["harms"] or {}
@@ -1076,7 +1081,7 @@ def cmd_show(reg, source, args):
             c = reg["controls"][eid]
             out.append({"id": eid, "level": c.get("level"), "statement": c.get("statement", ""),
                         "recommendations": (c.get("recommendations") or "").strip(), "risks": c.get("risks", []),
-                        "references": c.get("references") or [],
+                        "references": control_references(c),
                         **{k: c[k] for k in ("enforcement", "owner", "phase", "evidence", "test", "provided_by")
                            if c.get(k)}})
         elif eid in elements:
@@ -1119,7 +1124,8 @@ def cmd_show(reg, source, args):
             if e.get("provided_by"):
                 print(f"\nProvided by: {e['provided_by'].get('platform', '')}. {e['provided_by'].get('evidence', '')}")
             if e["references"]:
-                print("\nReferences: " + ", ".join(map(str, e["references"])))
+                print("\nReferences:\n" + "\n".join(
+                    "- " + (f"{ref['title']}: " if ref.get("title") else "") + ref["url"] for ref in e["references"]))
         print()
 
 

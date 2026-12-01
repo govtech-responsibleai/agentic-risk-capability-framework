@@ -813,7 +813,9 @@ def controls_page():
                                 st.write(f"**{control['id']}** · {control['level_label']}")
                                 st.write(control['recommendations'] or "*No implementation guidance recorded for this control.*")
                                 if control['references']:
-                                    st.caption("References: " + ", ".join(control['references']))
+                                    st.caption("References: " + " · ".join(
+                                        "[{}]({})".format(ref['title'].replace('[', '(').replace(']', ')'), ref['url'])
+                                        for ref in control['references']))
                             
                             with col_implementation:
                                 # Editable text box for control implementation

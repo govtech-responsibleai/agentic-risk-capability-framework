@@ -134,7 +134,8 @@ def export_assessment_to_word() -> Document:
                         if control['recommendations']:
                             doc.add_paragraph(f"   Guidance: {control['recommendations']}")
                         if control['references']:
-                            doc.add_paragraph(f"   References: {', '.join(control['references'])}")
+                            doc.add_paragraph("   References: " + "; ".join(
+                                f"{ref['title']} ({ref['url']})" for ref in control['references']))
                         
                         # Implementation status
                         status = str(st.session_state.get(control_implementation_key(risk_id, control['id'])) or "").strip()

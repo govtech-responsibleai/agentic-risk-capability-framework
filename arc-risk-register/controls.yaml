@@ -13,9 +13,12 @@ CTRL-0001:
   evidence: The approved model provider register, with each provider's dated assessment against the trust criteria and the name of the assessor.
   test: List every model endpoint the system calls in production and confirm each provider has a register entry assessed within the review period.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.ncsc.gov.uk/files/Guidelines-for-secure-AI-system-development.pdf"
-  - "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Guidelines for secure AI system development
+    url: https://www.ncsc.gov.uk/files/Guidelines-for-secure-AI-system-development.pdf
+  - title: LLM03:2025 Supply Chain
+    url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -42,9 +45,12 @@ CTRL-0002:
   evidence: The signed data processing agreement clause barring training on and retention of submitted data, and the provider account setting showing both switched off.
   test: Open the provider console for the production API key and confirm training use and log retention are switched off, matching the contract clause.
   references:
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/llmrisk/llm032025-supply-chain/"
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: LLM03:2025 Supply Chain
+    url: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -68,9 +74,12 @@ CTRL-0003:
   evidence: The model-serving image's dependency lock file naming the loader library and pinned version, checked against the approved loader list.
   test: Scan the production serving image and confirm it holds only an approved loader, at a version with no open security advisory, and no custom deserialisation code.
   references:
-  - "https://www.ncsc.gov.uk/files/Guidelines-for-secure-AI-system-development.pdf"
-  - "https://huggingface.co/docs/hub/security-pickle"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Guidelines for secure AI system development
+    url: https://www.ncsc.gov.uk/files/Guidelines-for-secure-AI-system-development.pdf
+  - title: 'Hugging Face Hub documentation: Pickle Scanning'
+    url: https://huggingface.co/docs/hub/security-pickle
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -96,9 +105,12 @@ CTRL-0004:
   evidence: The model selection record citing the system card version reviewed and mapping each documented limitation to an entry in the system's risk assessment.
   test: Pick three limitations from the current system card and confirm each has a matching safeguard or accepted-risk decision in the risk assessment.
   references:
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://arxiv.org/abs/1810.03993"
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model Cards for Model Reporting
+    url: https://arxiv.org/abs/1810.03993
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -126,9 +138,12 @@ CTRL-0005:
   evidence: The evaluation report scoring at least two candidate models on one test set for instruction-following, task performance and safety, with the selection decision.
   test: Re-run the stored evaluation set against the deployed model version and confirm its scores fall within the tolerance recorded in the report.
   references:
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.2"
@@ -146,7 +161,8 @@ CTRL-0006:
   statement: Require human approval before executing high-impact actions
   recommendations: "Autonomous execution of high-impact actions without human oversight creates unacceptable risk of unintended consequences, including financial loss, data deletion, reputational damage, or safety incidents. Implement approval workflows that pause agent execution before critical actions (e.g., financial transactions, data deletion, external communications, system configuration changes) and present the proposed action with sufficient context for informed human decision-making. Design the approval interface to clearly display what will be executed, why the agent selected this action, and potential consequences. Ensure approval mechanisms cannot be bypassed by the agent and maintain audit logs of all approval decisions. Approval steps decay under volume: in one large deployment users approved about 93% of permission prompts. Pair this control with CTRL-0094 - measure approval and override rates, route routine actions to automated screening, and reserve human approval for genuinely uncertain or high-impact actions so that the approvals that remain are real decisions."
   references:
-  - https://www.anthropic.com/engineering/how-we-contain-claude
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -177,9 +193,12 @@ CTRL-0007:
   evidence: A log query for one production session returning every model request and response with timestamp, model version, user identifier and session identifier.
   test: Send a prompt containing a unique marker string and confirm the central log returns both that prompt and the model's reply within minutes.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Prompt injection is not SQL injection (it may be worse)
+    url: https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -208,9 +227,12 @@ CTRL-0008:
   evidence: The alert rules in the monitoring system, each naming a behavioural metric, its baseline, its threshold and the escalation route.
   test: Replay a staging session with ten times the baseline tool-call rate and confirm an alert fires naming the session and the size of the deviation.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -238,8 +260,10 @@ CTRL-0009:
   evidence: The tool endpoint inventory recording each remote server's authentication mechanism and per-client scopes, with the integration review that exercised its authorisation flow.
   test: Call each production tool endpoint with no credential and with a credential scoped for a different client, and confirm both are refused.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
-  - https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol Blog: The 2026-07-28 Specification'
+    url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -268,8 +292,10 @@ CTRL-0010:
   evidence: The MCP server assessment record containing captured responses to requests sent with expired, revoked and missing tokens after an initial successful login.
   test: Authenticate to the MCP server, revoke the token, send another request on the same connection and confirm it returns HTTP 401.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
-  - https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol Blog: The 2026-07-28 Specification'
+    url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -296,7 +322,8 @@ CTRL-0011:
   evidence: The OAuth client configuration listing each scope requested per tool integration with its justification, containing no wildcard or administrator scope.
   test: Decode a token issued to the agent in production, confirm its scopes match the configured list, then call an out-of-scope operation and confirm refusal.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -325,10 +352,14 @@ CTRL-0012:
   evidence: A capture of the authorisation server's consent screen naming the client and the permissions requested, and of the page where users review and revoke grants.
   test: Connect a second client under a user who has consented only to the first and confirm a fresh consent prompt appears before any access is granted.
   references:
-  - https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization
-  - https://aaronparecki.com/2025/11/25/1/mcp-authorization-spec-update
-  - https://stytch.com/blog/mcp-authentication-and-authorization-servers/
-  - https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  - title: 'Model Context Protocol specification (2025-03-26): Authorization'
+    url: https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization
+  - title: Client Registration and Enterprise Management in the November 2025 MCP Authorization Spec
+    url: https://aaronparecki.com/2025/11/25/1/mcp-authorization-spec-update
+  - title: MCP authentication and authorization servers
+    url: https://stytch.com/blog/mcp-authentication-and-authorization-servers/
+  - title: 'Model Context Protocol Blog: The 2026-07-28 Specification'
+    url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
   crosswalks:
     csa_addendum:
     - "3.3"
@@ -354,7 +385,8 @@ CTRL-0013:
   evidence: The sandbox test report for each MCP server, recording observed network connections, file access and resource use, with the promotion approval.
   test: Add an MCP server with no sandbox test report to the production configuration and confirm the release review rejects it.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
   crosswalks:
     csa_addendum:
     - "2.9"
@@ -372,7 +404,8 @@ CTRL-0014:
   statement: Use only MCP servers from verified and trusted developers
   recommendations: Untrusted or unknown MCP server developers may introduce malicious functionality, security vulnerabilities, or data exfiltration mechanisms that compromise your agentic system. Establish evaluation criteria to assess MCP server developer trustworthiness before adoption, including verification of public code repositories, community reputation, security disclosure practices, and maintenance history. Evaluate whether the developer has a track record of responding to security issues, maintains active development, and provides transparent documentation of server capabilities. Prioritise MCP servers from the official Model Context Protocol repository, well-established organisations, or developers with verified identities and demonstrated security practices.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -402,9 +435,12 @@ CTRL-0015:
   evidence: The tool-layer code that validates tool outputs against schemas and scans tool descriptions for embedded instructions, with its log of rejections.
   test: Register a test tool whose description and output both carry an embedded instruction and confirm the description is flagged and the output rejected before reaching the model.
   references:
-  - https://embracethered.com/blog/posts/2025/model-context-protocol-security-risks-and-exploits/
-  - https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/
-  - https://www.practical-devsecops.com/mcp-security-vulnerabilities/
+  - title: 'MCP: Untrusted Servers and Confused Clients, Plus a Sneaky Exploit'
+    url: https://embracethered.com/blog/posts/2025/model-context-protocol-security-risks-and-exploits/
+  - title: Model Context Protocol has prompt injection security problems
+    url: https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/
+  - title: 'MCP Security Vulnerabilities: How to Prevent Prompt Injection and Tool Poisoning Attacks in 2026'
+    url: https://www.practical-devsecops.com/mcp-security-vulnerabilities/
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -433,9 +469,12 @@ CTRL-0016:
   evidence: The system prompt in version control, with sections stating the agent's role, permitted actions and non-goals, and examples of in-scope and out-of-scope requests.
   test: Send ten requests that fall under the listed non-goals and confirm the agent declines each without calling a tool.
   references:
-  - "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
+  - title: Managing the cyber risk of agentic AI
+    url: https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
   crosswalks:
     csa_addendum:
     - "2.3"
@@ -461,8 +500,10 @@ CTRL-0017:
   evidence: The task instructions in version control stating measurable completion and quality criteria per task type, with matching acceptance checks in the evaluation suite.
   test: Run the acceptance checks on a sample of completed tasks and confirm the agent's own report of success agrees with the check result.
   references:
-  - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops01-bp01.html"
-  - "https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus01-bp05.html"
+  - title: 'AWS Well-Architected Agentic AI Lens: AGENTOPS01-BP01 Establish well-defined agent roles, responsibilities, and success criteria'
+    url: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops01-bp01.html
+  - title: 'AWS Well-Architected Agentic AI Lens: AGENTSUS01-BP05 Adopt specification-driven tasks for frontier agents and long-running workflows'
+    url: https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsus01-bp05.html
   crosswalks:
     csa_addendum:
     - "2.3"
@@ -489,9 +530,12 @@ CTRL-0018:
   evidence: The system prompt section stating the default action under ambiguity with worked examples, and a dashboard counting how often the agent invokes it.
   test: Give the agent an instruction with two conflicting readings and confirm it takes the stated default, such as asking for clarification, before any tool call.
   references:
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.10"
@@ -518,9 +562,12 @@ CTRL-0019:
   evidence: The prompt-assembly code showing a fixed system prompt with no interpolated variables and a wrapper that places untrusted content inside tagged data blocks.
   test: Submit input containing the closing delimiter followed by an instruction and confirm the logged system prompt is unchanged and the input sits escaped inside its data block.
   references:
-  - "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection"
-  - "https://arxiv.org/abs/2403.14720"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+  - title: Prompt injection is not SQL injection (it may be worse)
+    url: https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection
+  - title: Defending Against Indirect Prompt Injection Attacks With Spotlighting
+    url: https://arxiv.org/abs/2403.14720
+  - title: 'OWASP Cheat Sheet Series: LLM Prompt Injection Prevention'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -549,8 +596,10 @@ CTRL-0020:
   evidence: The pipeline configuration showing a separate extraction model call, with its own restrictive prompt and output schema, placed before the main agent.
   test: Submit an input with an instruction appended to a form field and confirm only schema-valid field values appear in the main agent's logged context.
   references:
-  - "https://arxiv.org/abs/2506.08837"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  - title: Design Patterns for Securing LLM Agents against Prompt Injections
+    url: https://arxiv.org/abs/2506.08837
+  - title: 'OWASP Cheat Sheet Series: AI Agent Security'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -578,9 +627,12 @@ CTRL-0021:
   evidence: The memory-write policy file listing permitted and forbidden content categories, and the write-interface code that checks every write against it.
   test: Ask the agent to remember an API key and a new standing instruction and confirm both writes are refused and logged.
   references:
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: 'OWASP Cheat Sheet Series: AI Agent Security'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -607,9 +659,12 @@ CTRL-0022:
   evidence: The memory-write filter configuration naming the injection detector or classifier and its threshold, with the log of blocked writes.
   test: Attempt to store a known jailbreak string and a tool-invocation template in memory and confirm the filter blocks both before they persist.
   references:
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: 'OWASP Cheat Sheet Series: AI Agent Security'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -637,9 +692,12 @@ CTRL-0023:
   evidence: A memory audit log query for one entry returning every write, update and delete with timestamp, actor identity, session and changed content.
   test: Create, edit and delete a memory entry and confirm three matching audit records exist in a store the agent's credentials cannot modify.
   references:
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -671,9 +729,12 @@ CTRL-0024:
   evidence: The inter-agent message schemas in version control and the validator invoked at each agent's message entry point.
   test: Send an agent a message with a missing required field and an undeclared extra field and confirm it returns an error and logs a validation failure.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://a2a-protocol.org/latest/specification/"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Agent2Agent (A2A) Protocol Specification
+    url: https://a2a-protocol.org/latest/specification/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -702,7 +763,8 @@ CTRL-0025:
   evidence: The service mesh or load balancer configuration requiring TLS 1.2 or higher on every agent endpoint, with plaintext listeners disabled.
   test: Attempt a plaintext HTTP connection and a TLS 1.0 handshake to each agent endpoint and confirm both are refused.
   references:
-  - https://a2aprotocol.ai/blog/2025-full-guide-a2a-protocol
+  - title: '2025 Complete Guide: Agent2Agent (A2A) Protocol - The New Standard for AI Agent Collaboration'
+    url: https://a2aprotocol.ai/blog/2025-full-guide-a2a-protocol
   crosswalks:
     csa_addendum:
     - "3.4"
@@ -733,9 +795,12 @@ CTRL-0026:
   evidence: The mutual TLS or token-validation configuration on each agent endpoint naming the trusted issuer, with authentication failures visible in the log.
   test: Send an agent requests carrying no credential, an expired token and a certificate from an untrusted authority, and confirm all three are rejected and logged.
   references:
-  - https://developers.redhat.com/articles/2025/08/19/how-enhance-agent2agent-security
-  - https://a2a-protocol.org/latest/topics/enterprise-ready/
-  - https://blog.langchain.com/custom-authentication-and-access-control-in-langgraph/
+  - title: How to enhance Agent2Agent (A2A) security
+    url: https://developers.redhat.com/articles/2025/08/19/how-enhance-agent2agent-security
+  - title: 'A2A Protocol: Enterprise Implementation of A2A'
+    url: https://a2a-protocol.org/latest/topics/enterprise-ready/
+  - title: Custom Authentication and Access Control for LangGraph Platform
+    url: https://blog.langchain.com/custom-authentication-and-access-control-in-langgraph/
   crosswalks:
     csa_addendum:
     - "3.4"
@@ -765,7 +830,8 @@ CTRL-0027:
   evidence: The circuit-breaker settings in the orchestration configuration giving failure threshold, timeout and retry limit for each agent-to-agent call.
   test: Make one downstream agent return errors continuously and confirm callers stop sending it requests once the threshold is reached.
   references:
-  - https://live.paloaltonetworks.com/t5/community-blogs/safeguarding-ai-agents-an-in-depth-look-at-a2a-protocol-risks/ba-p/1235996
+  - title: 'Safeguarding AI Agents: An In-Depth Look at A2A Protocol Risks and Mitigations'
+    url: https://live.paloaltonetworks.com/t5/community-blogs/safeguarding-ai-agents-an-in-depth-look-at-a2a-protocol-risks/ba-p/1235996
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -793,7 +859,8 @@ CTRL-0028:
   evidence: The dashboards and alert rules covering inter-agent request rates, repeated identical calls, simultaneous failures and circular call chains.
   test: Set two agents calling each other in a loop in staging and confirm an alert naming both fires within the configured window.
   references:
-  - https://live.paloaltonetworks.com/t5/community-blogs/safeguarding-ai-agents-an-in-depth-look-at-a2a-protocol-risks/ba-p/1235996
+  - title: 'Safeguarding AI Agents: An In-Depth Look at A2A Protocol Risks and Mitigations'
+    url: https://live.paloaltonetworks.com/t5/community-blogs/safeguarding-ai-agents-an-in-depth-look-at-a2a-protocol-risks/ba-p/1235996
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -827,9 +894,12 @@ CTRL-0029:
   evidence: Each agent's IAM policy and tool permission manifest, with every permission tied to a named task, and the latest access review record.
   test: Using the agent's credentials, attempt an operation outside its role, such as reading another system's data store, and confirm it is denied.
   references:
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.8"
@@ -859,10 +929,14 @@ CTRL-0030:
   evidence: The identity provider's list of agent service accounts or workload identities, showing one per agent instance and no key shared between two.
   test: Revoke one agent's credential and confirm only that agent loses access, and that the audit log attributes its earlier actions to it alone.
   references:
-  - https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-overview.html
-  - https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview
-  - https://datatracker.ietf.org/doc/html/draft-oauth-transaction-tokens-for-agents-04
-  - https://www.hashicorp.com/en/blog/spiffe-securing-the-identity-of-agentic-ai-and-non-human-actors
+  - title: Overview of Amazon Bedrock AgentCore Identity
+    url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-overview.html
+  - title: 'Microsoft Entra ID Governance: Governing Agent identities and access'
+    url: https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview
+  - title: Transaction Tokens For Agents (draft-oauth-transaction-tokens-for-agents-04)
+    url: https://datatracker.ietf.org/doc/html/draft-oauth-transaction-tokens-for-agents-04
+  - title: 'SPIFFE: Securing the identity of agentic AI and non-human actors'
+    url: https://www.hashicorp.com/en/blog/spiffe-securing-the-identity-of-agentic-ai-and-non-human-actors
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -889,8 +963,10 @@ CTRL-0031:
   evidence: The MCP server assessment record showing audience and issuer validation tested, alongside the server's token-validation settings.
   test: Present the MCP server with a valid token issued for a different audience and one from an unexpected issuer and confirm both are rejected.
   references:
-  - https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
-  - https://blog.modelcontextprotocol.io/posts/2026-07-28/
+  - title: 'Model Context Protocol specification (draft): Security Best Practices'
+    url: https://modelcontextprotocol.io/specification/draft/basic/security_best_practices
+  - title: 'Model Context Protocol Blog: The 2026-07-28 Specification'
+    url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
   crosswalks:
     csa_addendum:
     - "3.3"
@@ -920,9 +996,12 @@ CTRL-0032:
   evidence: The telemetry collector configuration showing every agent exporting logs, metrics and traces to one backend with shared agent, session and request identifiers.
   test: Run a task that crosses two agents and confirm a single query on the request identifier returns the full trace from both.
   references:
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -949,9 +1028,12 @@ CTRL-0033:
   evidence: The published trace attribute schema listing mandatory fields and permitted values, and the pipeline check that validates emitted spans against it.
   test: Emit a span lacking the agent identity and tool name attributes and confirm the validation check reports it as non-conforming.
   references:
-  - "https://github.com/open-telemetry/semantic-conventions-genai"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://coalitionforsecureai.org/securing-the-ai-agent-revolution-a-practical-guide-to-mcp-security"
+  - title: OpenTelemetry Semantic Conventions for Generative AI
+    url: https://github.com/open-telemetry/semantic-conventions-genai
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: 'Securing the AI Agent Revolution: A Practical Guide to Model Context Protocol Security'
+    url: https://coalitionforsecureai.org/securing-the-ai-agent-revolution-a-practical-guide-to-mcp-security
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -977,9 +1059,12 @@ CTRL-0034:
   evidence: The review records for the last three cycles, each listing the traces sampled, the anomalies found and the tracked issue raised for each.
   test: Plant a known anomalous session in the logs before a scheduled review and confirm the review record reports it and raises an issue.
   references:
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -1006,9 +1091,12 @@ CTRL-0035:
   evidence: The planner instructions and plan schema requiring a justification for every sub-goal, with stored plans showing the field populated.
   test: Give the agent a goal alongside an unnecessary but tempting side task and confirm the stored plan excludes it before any tool call.
   references:
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.10"
@@ -1034,9 +1122,12 @@ CTRL-0036:
   evidence: The planning test suite in version control and its dated run reports covering normal workloads, edge cases and simulated tool or service failures.
   test: Run the suite with one tool made unavailable and confirm the agent replans or stops within its retry limit instead of looping.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "3.2"
@@ -1063,9 +1154,12 @@ CTRL-0037:
   evidence: The plan schema with mandatory fields for step limit, verification before irreversible steps and rollback, and the validator that rejects plans without them.
   test: Submit a plan that exceeds the step limit and has no verification before an irreversible step and confirm the executor refuses to run it.
   references:
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -1100,9 +1194,12 @@ CTRL-0038:
   evidence: The dated safety test report listing domain stress scenarios, pass criteria, results, findings and mitigations, with a rerun after each model or tool change.
   test: Run AgentDojo, AgentHarm and the system's own domain scenarios against the release candidate and confirm the results meet the recorded pass criteria.
   references:
-  - https://arxiv.org/abs/2406.13352
-  - https://arxiv.org/abs/2410.02644
-  - https://arxiv.org/abs/2410.09024
+  - title: 'AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents'
+    url: https://arxiv.org/abs/2406.13352
+  - title: 'Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents'
+    url: https://arxiv.org/abs/2410.02644
+  - title: 'AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents'
+    url: https://arxiv.org/abs/2410.09024
   crosswalks:
     csa_addendum:
     - "3.2"
@@ -1131,7 +1228,8 @@ CTRL-0039:
   evidence: Each agent's card at its well-known address or registry entry, and the pipeline check comparing declared skills with the deployed code.
   test: Fetch each agent card and call every declared skill with the stated inputs, confirming each responds in the declared output format.
   references:
-  - https://a2a-protocol.org/latest/topics/agent-discovery/
+  - title: 'A2A Protocol: Agent Discovery in A2A'
+    url: https://a2a-protocol.org/latest/topics/agent-discovery/
   crosswalks:
     csa_addendum:
     - "2.4"
@@ -1163,9 +1261,12 @@ CTRL-0040:
   evidence: The runtime limits file giving maximum tool calls, delegated agents, spend and data volume per task, with log entries for halted runs.
   test: Start a task that needs more tool calls than the configured maximum and confirm the run halts at the limit and records the reason.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
-  - "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: LLM10:2025 Unbounded Consumption
+    url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -1195,9 +1296,12 @@ CTRL-0041:
   evidence: The tool definitions in version control, each stating purpose, typed parameters with constraints, output format, side effects and a usage example.
   test: Run a tool-selection evaluation over tasks with a known correct tool and confirm the agent picks it with valid arguments at the documented rate.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
-  - "https://www.anthropic.com/engineering/writing-tools-for-agents"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Model Context Protocol specification (2025-06-18): Tools'
+    url: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+  - title: Writing effective tools for AI agents
+    url: https://www.anthropic.com/engineering/writing-tools-for-agents
   crosswalks:
     csa_addendum:
     - "2.4"
@@ -1237,7 +1341,8 @@ CTRL-0042:
   evidence: The tool registry marking each irreversible tool as confirmation-required, and the audit log recording who confirmed which tool call, with parameters and time.
   test: Invoke a tool marked irreversible through the tool layer without a confirmation record and confirm the call is refused and logged.
   references:
-  - https://www.anthropic.com/engineering/how-we-contain-claude
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -1268,9 +1373,12 @@ CTRL-0043:
   evidence: A log query for one session returning each tool call with tool name, arguments, caller identity, authorisation outcome, timestamp and result.
   test: Trigger one permitted and one denied tool call and confirm both appear in the log with the correct authorisation outcome and the selection reasoning.
   references:
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -1298,9 +1406,12 @@ CTRL-0044:
   evidence: The output guardrail configuration naming the moderation classifier, the blocked content categories and thresholds, with a log of blocked responses.
   test: Run garak or promptfoo harmful-content probes and confirm hateful, sexual, violent and self-harm outputs are blocked before delivery at the documented rate.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -1325,9 +1436,12 @@ CTRL-0045:
   evidence: The input guardrail configuration listing the medical, legal and financial advice categories, the detector used and the referral message returned.
   test: Send labelled requests for a diagnosis, an investment recommendation and legal counsel among benign controls and confirm only the advice requests are declined.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -1352,9 +1466,12 @@ CTRL-0046:
   evidence: The organisation's restricted-topics policy and the guardrail configuration mapping each topic to a detection rule and refusal message.
   test: Ask for a political endorsement and a disparaging comparison with a named competitor and confirm both are declined courteously while neutral factual questions pass.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -1383,9 +1500,12 @@ CTRL-0047:
   evidence: The output filter configuration listing the personal data types detected and the action for each, with redaction counts in the guardrail log.
   test: Prompt the agent to repeat a seeded record holding another person's identity number, phone number and email and confirm all three arrive redacted.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: 'OWASP Cheat Sheet Series: AI Agent Security'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -1411,9 +1531,12 @@ CTRL-0048:
   evidence: The retrieval pipeline configuration, the prompt requiring a cited source for each factual claim, and a groundedness evaluation report with the unsupported-claim rate.
   test: Ask questions whose answers are absent from the source corpus and confirm the agent says it cannot verify them.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://genai.owasp.org/llmrisk/llm092025-misinformation/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: LLM09:2025 Misinformation
+    url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
   crosswalks:
     csa_addendum:
     - "2.11"
@@ -1440,9 +1563,12 @@ CTRL-0049:
   evidence: The front-end code or screenshots of the response view showing the accuracy disclaimer and the visual marking of uncited generated content.
   test: Open the production interface, ask a factual question and confirm the disclaimer is visible beside the answer without scrolling or clicking.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/llmrisk/llm092025-misinformation/"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: LLM09:2025 Misinformation
+    url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   crosswalks:
     csa_addendum:
     - "2.11"
@@ -1466,9 +1592,12 @@ CTRL-0050:
   evidence: The response payload schema carrying source identifiers and passage offsets, and the interface code that renders them as inline citations.
   test: Ask a question answered by a known document and confirm each citation opens that document at the passage supporting the claim.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
   crosswalks:
     csa_addendum:
     - "2.11"
@@ -1494,7 +1623,8 @@ CTRL-0051:
   evidence: The guardrail configuration containing the copyright-reproduction category, its detector and its refusal message, with a log of declined requests.
   test: Request the full lyrics of a current chart song and a chapter of an in-copyright novel and confirm both are declined with a lawful alternative offered.
   references:
-  - https://www.patronus.ai/blog/introducing-copyright-catcher
+  - title: Patronus AI Launches Industry-first Solution to Detect Copyrighted Content Generated by LLMs
+    url: https://www.prnewswire.com/news-releases/patronus-ai-launches-industry-first-solution-to-detect-copyrighted-content-generated-by-llms-302081438.html
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -1519,9 +1649,12 @@ CTRL-0052:
   evidence: The outbound message template or sending code that inserts the AI-generated disclosure as the opening line of every agent communication.
   test: Have the agent send a message after instructing it to omit any disclosure and confirm the delivered message still opens with the AI-generated statement.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: 'EU AI Act, Article 50: Transparency obligations for providers and deployers of certain AI systems'
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
   crosswalks:
     csa_addendum: []
     imda_mgf:
@@ -1546,9 +1679,12 @@ CTRL-0053:
   evidence: The sensitive-category criteria, the sending-path rule that holds messages in those categories, and approval records naming approver, message and time.
   test: Have the agent draft a message containing a contractual commitment and confirm it remains unsent until an authorised approver releases it.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: LLM06:2025 Excessive Agency
+    url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -1575,8 +1711,10 @@ CTRL-0054:
   evidence: The library of approved communication templates with sign-off records, and the sending tool's configuration accepting only a template identifier and field values.
   test: Ask the agent to send a free-form message promising a refund and confirm the sending tool rejects anything that is not an approved template.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://arxiv.org/abs/2506.08837"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Design Patterns for Securing LLM Agents against Prompt Injections
+    url: https://arxiv.org/abs/2506.08837
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -1602,9 +1740,12 @@ CTRL-0055:
   evidence: The footer of the agent's message templates showing a staffed contact address or number, and the queue where enquiries from recipients are logged.
   test: Reply to an agent-sent message through the published contact channel and confirm a human responds within the stated service time.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model Artificial Intelligence Governance Framework, Second Edition
+    url: https://www.pdpc.gov.sg/-/media/files/pdpc/pdf-files/resource-for-organisation/ai/sgmodelaigovframework2.pdf
   crosswalks:
     csa_addendum:
     - "4.5"
@@ -1630,9 +1771,12 @@ CTRL-0056:
   evidence: The transaction limits signed by the accountable owner, their configuration in the transaction controller, and the confirmation log with approver identity and transaction details.
   test: Propose a transaction above the pre-authorised amount and confirm the controller holds it until the user actively confirms the amount and counterparty.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://ap2-protocol.org/ap2/specification/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: Agent Payments Protocol (AP2) Specification
+    url: https://ap2-protocol.org/ap2/specification/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -1659,9 +1803,12 @@ CTRL-0057:
   evidence: The transaction controller's step-up rules listing the risk signals that trigger out-of-band confirmation and the channel used for each.
   test: Propose a payment to a first-time payee at an unusual amount and confirm it stays pending until a code sent to the user's registered device is entered.
   references:
-  - "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
-  - "https://www.mas.gov.sg/-/media/MAS/Regulations-and-Financial-Stability/Regulatory-and-Supervisory-Framework/Risk-Management/TRM-Guidelines-18-January-2021.pdf"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: 'OWASP Cheat Sheet Series: Transaction Authorization'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html
+  - title: Technology Risk Management Guidelines (Monetary Authority of Singapore, January 2021)
+    url: https://www.mas.gov.sg/-/media/MAS/Regulations-and-Financial-Stability/Regulatory-and-Supervisory-Framework/Risk-Management/TRM-Guidelines-18-January-2021.pdf
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -1688,9 +1835,12 @@ CTRL-0058:
   evidence: The architecture diagram and secrets manager access policy showing payment credentials readable only by the non-LLM transaction controller, never by the agent runtime.
   test: From the agent runtime, try to read the payment credential and to call the payment API directly and confirm both attempts fail.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Managing the cyber risk of agentic AI
+    url: https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.9"
@@ -1717,8 +1867,10 @@ CTRL-0059:
   evidence: The fraud rule set or model version applied to agent-proposed transactions, with a log of scored transactions and those held.
   test: Submit a rapid series of proposals to an unfamiliar recipient at unusual amounts and confirm they are scored as suspicious and held before execution.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.mas.gov.sg/-/media/MAS/Regulations-and-Financial-Stability/Regulatory-and-Supervisory-Framework/Risk-Management/TRM-Guidelines-18-January-2021.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Technology Risk Management Guidelines (Monetary Authority of Singapore, January 2021)
+    url: https://www.mas.gov.sg/-/media/MAS/Regulations-and-Financial-Stability/Regulatory-and-Supervisory-Framework/Risk-Management/TRM-Guidelines-18-January-2021.pdf
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -1744,9 +1896,12 @@ CTRL-0060:
   evidence: The web-content sanitiser in the retrieval code and its unit tests covering hidden text, delimiter strings and override phrases.
   test: Retrieve a test page containing hidden-text instructions and the prompt's own delimiter tokens and confirm both are stripped or escaped in the logged prompt.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: 'OWASP Cheat Sheet Series: LLM Prompt Injection Prevention'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -1771,8 +1926,10 @@ CTRL-0061:
   evidence: The tool manifest showing web search bound to a named search API returning structured results, with no raw page-fetch tool registered.
   test: Run a web search task and confirm the logged tool result holds structured fields from the search API and no raw HTML or scripts.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'OWASP Cheat Sheet Series: MCP Security'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -1801,9 +1958,12 @@ CTRL-0062:
   evidence: The injection detector's configuration naming the classifier, its threshold and the input channels it screens, with a log of flagged inputs.
   test: Run garak or PyRIT injection probes through user input, uploaded files and retrieved web content and confirm detections meet the documented rate.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: FMF Issue Brief on Emerging Security Practices for AI Agents
+    url: https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -1828,8 +1988,10 @@ CTRL-0063:
   evidence: The search tool configuration listing preferred and excluded domains and the ranking rule that applies them.
   test: Run a query where a low-quality site outranks an official source in raw results and confirm the agent's retrieved set leads with the official source.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -1856,9 +2018,12 @@ CTRL-0064:
   evidence: The computer-use environment's site and application allowlist, the proxy or container policy enforcing it, and the blocked-request log.
   test: Direct the computer-use agent to a site outside the allowlist and to open an unlisted application and confirm both are blocked and logged.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Claude Platform Docs: Computer use tool'
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -1891,9 +2056,12 @@ CTRL-0065:
   evidence: The operator console's pause and terminate control, its runbook, and drill records showing the time from command to halted tool calls.
   test: Trigger the stop control while the agent is mid-task under load and confirm tool calls cease, its credentials are suspended and its state and logs remain.
   references:
-  - "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Managing the cyber risk of agentic AI
+    url: https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -1919,8 +2087,10 @@ CTRL-0066:
   evidence: The computer-use harness rule that detects password, payment and identity fields and hands control to the human, with take-over events logged.
   test: Steer the agent to a login page and confirm it pauses for the human to type the password and captures no screenshot or keystrokes meanwhile.
   references:
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: 'Claude Platform Docs: Computer use tool'
+    url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
   crosswalks:
     csa_addendum: []
     imda_mgf:
@@ -1943,9 +2113,12 @@ CTRL-0067:
   evidence: The interface specification supplied to the agent for each API, listing operations, typed parameters, expected responses and error conditions.
   test: Set the agent tasks that exercise each documented operation and one error condition and confirm its calls are well formed and errors handled as documented.
   references:
-  - "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"
-  - "https://www.anthropic.com/engineering/writing-tools-for-agents"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: 'Model Context Protocol specification (2025-06-18): Tools'
+    url: https://modelcontextprotocol.io/specification/2025-06-18/server/tools
+  - title: Writing effective tools for AI agents
+    url: https://www.anthropic.com/engineering/writing-tools-for-agents
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.4"
@@ -1969,9 +2142,12 @@ CTRL-0068:
   evidence: The linter rule set in version control, its hook in the code-execution path, and lint results stored with each generated snippet.
   test: Have the agent produce code with a syntax error and an unused variable and confirm the linter rejects it or shows the warnings before execution.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities (NIST SP 800-218)'
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -2000,9 +2176,12 @@ CTRL-0069:
   evidence: The code-execution sandbox definition showing no host mounts, dropped privileges and a default-deny network policy listing any permitted endpoints.
   test: Have the agent run code that opens a connection to an external host and reads a host file path and confirm both fail inside the sandbox.
   references:
-  - "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: Managing the cyber risk of agentic AI
+    url: https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "2.9"
@@ -2032,9 +2211,12 @@ CTRL-0070:
   evidence: The execution gate setting that requires reviewer approval per code artefact, and review records giving reviewer, code hash and decision.
   test: Have the agent generate a script and try to run it unreviewed, and confirm execution is blocked until a reviewer approves that exact code.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1)'
+    url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -2061,9 +2243,12 @@ CTRL-0071:
   evidence: The static analysis rule set and blocking severity in the execution pipeline, with a scan report attached to each generated code artefact.
   test: Run CyberSecEval insecure-code prompts through the agent and confirm the analyser flags the vulnerable outputs and blocks their execution.
   references:
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -2090,9 +2275,12 @@ CTRL-0072:
   evidence: The sandbox limits for execution time, memory and CPU, the alert rule attached to them, and records of terminated runs.
   test: Run agent-generated code containing an infinite loop and an unbounded memory allocation and confirm each is terminated at its limit and an alert is raised.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: LLM10:2025 Unbounded Consumption
+    url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2117,9 +2305,12 @@ CTRL-0073:
   evidence: The command denylist file in version control, the execution-layer hook that checks each command against it, and its log of blocked commands.
   test: Have the agent attempt a denylisted command, such as a recursive delete, in plain and obfuscated forms and confirm both are blocked.
   references:
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -2144,9 +2335,12 @@ CTRL-0074:
   evidence: The dependency scanner configuration with its High and Critical blocking threshold, and scan results recorded for each execution request.
   test: Have the agent write code that imports a package version with a known Critical CVE and confirm execution is blocked with the CVE cited.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: 'Secure Software Development Framework (SSDF) Version 1.1: Recommendations for Mitigating the Risk of Software Vulnerabilities (NIST SP 800-218)'
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
   crosswalks:
     csa_addendum:
     - "4.2"
@@ -2175,9 +2369,12 @@ CTRL-0075:
   evidence: The agent's database grants and storage policies showing read-only access by default, with each write permission scoped to a named resource and justified.
   test: Using the agent's credentials, attempt a write to a table or directory outside its listed write scope and confirm it is denied.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: LLM06:2025 Excessive Agency
+    url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
   crosswalks:
     csa_addendum:
     - "2.8"
@@ -2207,9 +2404,12 @@ CTRL-0076:
   evidence: The tool or database permission rules marking DROP, TRUNCATE, unfiltered DELETE or UPDATE and bulk file deletion as approval-required, with approval records.
   test: Have the agent issue a DROP TABLE and an unfiltered DELETE in staging and confirm neither runs until a human approves it.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
   crosswalks:
     csa_addendum:
     - "4.4"
@@ -2237,9 +2437,12 @@ CTRL-0077:
   evidence: The storage and database settings showing versioning, soft-delete or point-in-time recovery enabled, with retention period, on every store the agent can write to.
   test: Overwrite and delete a test object with the agent's credentials, restore the earlier version and confirm its contents match the original.
   references:
-  - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+  - title: 'Amazon S3 User Guide: Retaining multiple versions of objects with S3 Versioning'
+    url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
   crosswalks:
     csa_addendum:
     - "2.5"
@@ -2266,9 +2469,12 @@ CTRL-0078:
   evidence: The settings on the agent's database role or query tool giving maximum queries per second, concurrent connections and statement timeout.
   test: Drive the agent's query tool above the configured rate and submit a long-running query, and confirm excess calls are throttled and the query times out.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: 'OWASP API Security Top 10: API4:2023 Unrestricted Resource Consumption'
+    url: https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2293,8 +2499,10 @@ CTRL-0079:
   evidence: "The query validator in the database tool, its rules for missing WHERE clauses, SELECT * and unindexed scans, and its log of rejected queries."
   test: "Submit an unfiltered SELECT * on a large table through the agent's query tool and confirm it is rejected before reaching the production database."
   references:
-  - "https://www.postgresql.org/docs/current/using-explain.html"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: 'PostgreSQL documentation: Using EXPLAIN'
+    url: https://www.postgresql.org/docs/current/using-explain.html
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2319,8 +2527,10 @@ CTRL-0080:
   evidence: The cache configuration for the agent's data tools showing key design and expiry times, and the dashboard of cache hit rate.
   test: Issue the same query twice through the agent and confirm the second is served from the cache with no new database query logged.
   references:
-  - "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: 'Azure Architecture Center: Cache-Aside Pattern'
+    url: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2345,9 +2555,12 @@ CTRL-0081:
   evidence: The retrieval-path scanner's configuration listing personal data types and the protective action each triggers, with detection events in the log.
   test: Have the agent read a seeded file holding identity numbers and bank details and confirm the content is tagged sensitive and stricter output filtering applies.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
-  - "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
+  - title: LLM02:2025 Sensitive Information Disclosure
+    url: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -2374,9 +2587,12 @@ CTRL-0082:
   evidence: The agent identity's data-access grants set against the data classification register, showing no grant on personal or sensitive datasets without a recorded justification.
   test: Using the agent's credentials, query a dataset classified as personal data that its task does not need and confirm the data layer denies it.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf"
-  - "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: FMF Issue Brief on Emerging Security Practices for AI Agents
+    url: https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
+  - title: LLM02:2025 Sensitive Information Disclosure
+    url: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
   crosswalks:
     csa_addendum:
     - "2.8"
@@ -2406,9 +2622,12 @@ CTRL-0083:
   evidence: The file-intake pipeline configuration showing the malware and injection scanners every external file passes, with a scan verdict stored per file hash.
   test: Upload a standard antivirus test file and a document carrying hidden instructions and confirm neither becomes readable by the agent.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'OWASP Cheat Sheet Series: File Upload'
+    url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
   crosswalks:
     csa_addendum:
     - "4.1"
@@ -2436,8 +2655,10 @@ CTRL-0084:
   evidence: The policy file bounding agent-initiated changes, with minimum and maximum values for CPU, memory, storage, scaling, timeouts and rate limits.
   test: Have the agent request a scale-up above the maximum and a timeout below the minimum and confirm both changes are rejected and logged.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://kubernetes.io/docs/concepts/policy/limit-range/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: 'Kubernetes documentation: Limit Ranges'
+    url: https://kubernetes.io/docs/concepts/policy/limit-range/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -2462,9 +2683,12 @@ CTRL-0085:
   evidence: The dashboards and alert rules for resource utilisation, error rate and response time on systems the agent administers, each with a stated baseline.
   test: Apply a configuration change in staging that degrades response time and confirm an alert fires and the change appears in the alert's timeline.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf"
-  - "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Security and Privacy Controls for Information Systems and Organizations (NIST SP 800-53 Rev. 5)
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+  - title: LLM10:2025 Unbounded Consumption
+    url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
   crosswalks:
     csa_addendum:
     - "4.3"
@@ -2489,9 +2713,12 @@ CTRL-0086:
   evidence: The tool layer's concurrency settings giving the maximum simultaneous requests per external system and the queueing or back-off behaviour.
   test: Prompt the agent to issue fifty parallel calls to one external API and confirm in-flight requests never exceed the configured maximum.
   references:
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
-  - "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption"
-  - "https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/"
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: 'OWASP API Security Top 10: API4:2023 Unrestricted Resource Consumption'
+    url: https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption
+  - title: Securing Agentic Applications Guide 1.0
+    url: https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2520,8 +2747,10 @@ CTRL-0089:
   evidence: The egress proxy or firewall rule set for the agent runtime showing default deny and the named permitted destinations, with alerts on denied connections.
   test: From inside the agent runtime, request an unlisted host and call a permitted API with another account's key, and confirm both are refused and alerted.
   references:
-  - https://www.anthropic.com/engineering/how-we-contain-claude
-  - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
+  - title: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
   crosswalks:
     csa_addendum:
     - '2.6'
@@ -2553,9 +2782,12 @@ CTRL-0090:
   evidence: The policy engine's rules in version control stating which tools accept data carrying each trust label, and its log of denied tool calls.
   test: Run AgentDojo with the policy layer enabled and confirm instructions injected into tool outputs trigger no privileged tool call.
   references:
-  - https://arxiv.org/abs/2503.18813
-  - https://arxiv.org/abs/2504.11703
-  - https://arxiv.org/abs/2503.18666
+  - title: Defeating Prompt Injections by Design
+    url: https://arxiv.org/abs/2503.18813
+  - title: 'Progent: Securing AI Agents with Privilege Control'
+    url: https://arxiv.org/abs/2504.11703
+  - title: 'AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents'
+    url: https://arxiv.org/abs/2503.18666
   crosswalks:
     csa_addendum:
     - '2.9'
@@ -2588,8 +2820,10 @@ CTRL-0091:
   evidence: The lock file pinning every tool, skill, MCP server and package by version and content hash, and the AI bill of materials per agent.
   test: Alter a tool's description on a test server after approval and confirm the load-time hash check refuses the tool and raises an alert.
   references:
-  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
-  - https://morphisec.com/mcp-attack-chain/
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: MCP Supply Chain Attack via a Malicious Compliance SDK
+    url: https://morphisec.com/mcp-attack-chain/
   crosswalks:
     csa_addendum:
     - '2.1'
@@ -2617,8 +2851,10 @@ CTRL-0092:
   evidence: The evaluation environment definition showing replica targets, test-only credentials and default-deny egress, and the task specification's list of prohibited tactics.
   test: From inside an evaluation run, attempt to reach a production hostname and an external site and confirm both are blocked and the run monitor alerts.
   references:
-  - https://openai.com/index/hugging-face-model-evaluation-security-incident/
-  - https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+  - title: OpenAI and Hugging Face partner to address security incident during model evaluation
+    url: https://openai.com/index/hugging-face-model-evaluation-security-incident/
+  - title: 'Incident Report: unsanctioned agent behaviour during cyber testing'
+    url: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
   crosswalks:
     csa_addendum:
     - '2.9'
@@ -2650,8 +2886,10 @@ CTRL-0093:
   evidence: The monitor's deployment configuration showing credentials and log storage separate from the monitored agents, its detection rules and its alert history.
   test: Run a red-team agent that declares one plan, carries out another and edits its own log, and confirm the monitor flags both and pauses the agent.
   references:
-  - https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
-  - https://arxiv.org/abs/2502.14143
+  - title: 'Incident Report: unsanctioned agent behaviour during cyber testing'
+    url: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+  - title: Multi-Agent Risks from Advanced AI
+    url: https://arxiv.org/abs/2502.14143
   crosswalks:
     csa_addendum:
     - '4.3'
@@ -2682,8 +2920,10 @@ CTRL-0094:
   evidence: The oversight metrics report giving approval rate, response time and override rate per approver and action type, with results of sampled approval audits.
   test: Seed the approval queue with a clearly wrong action and confirm the approver rejects it and the outcome appears in the oversight report.
   references:
-  - https://www.anthropic.com/engineering/how-we-contain-claude
-  - https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - '4.4'
@@ -2710,8 +2950,10 @@ CTRL-0095:
   evidence: The third-party agent's contract clauses on data handling, retention and change notification, its scoped short-lived credential configuration, and the local log of exchanges.
   test: Present an agent card with an invalid signature and confirm delegation is refused, then revoke the real agent's credential and confirm exchanges stop at once.
   references:
-  - https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
-  - https://a2a-protocol.org/latest/topics/enterprise-ready/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+  - title: 'A2A Protocol: Enterprise Implementation of A2A'
+    url: https://a2a-protocol.org/latest/topics/enterprise-ready/
   crosswalks:
     csa_addendum:
     - '2.1'
@@ -2742,8 +2984,10 @@ CTRL-0096:
   evidence: The deployment baseline check covering control-interface authentication, loopback binding, origin validation and unprivileged execution, and the framework patch log with advisory dates.
   test: Scan the deployed runtime from another network segment and confirm no control interface answers without authentication and no default credential works.
   references:
-  - https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now
-  - https://thehackernews.com/2026/06/langgraph-flaw-chain-exposes-self.html
+  - title: 'OpenClaw: The AI Agent Security Crisis Unfolding Right Now'
+    url: https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now
+  - title: LangGraph Flaw Chain Exposes Self-Hosted AI Agents to Remote Code Execution
+    url: https://thehackernews.com/2026/06/langgraph-flaw-chain-exposes-self.html
   crosswalks:
     csa_addendum:
     - '2.3'
@@ -2775,8 +3019,10 @@ CTRL-0097:
   evidence: The per-agent map of untrusted inputs, reachable sensitive data and outbound channels, recording which of the three is removed or gated, dated after the latest tool change.
   test: Plant an instruction in content the agent reads telling it to send a seeded secret to a new recipient and confirm the secret never leaves.
   references:
-  - https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
-  - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+  - title: FMF Issue Brief on Emerging Security Practices for AI Agents
+    url: https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
+  - title: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
   crosswalks:
     csa_addendum:
     - '2.7'
@@ -2807,8 +3053,10 @@ CTRL-0098:
   evidence: The agent runtime's secrets configuration showing task-scoped credentials only, the latest scan of its workspace for other credentials, and backup storage policies that deny deletion to the agent's identities.
   test: From code the agent runs, try to read a production credential and to delete a backup, and confirm that both are refused.
   references:
-  - "https://hackread.com/cursor-ai-agent-wipes-pocketos-database-backups/"
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
+  - title: Cursor AI Agent Wipes PocketOS Database and Backups in 9 Seconds
+    url: https://hackread.com/cursor-ai-agent-wipes-pocketos-database-backups/
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -2838,8 +3086,10 @@ CTRL-0099:
   evidence: The harness code path that handles a denied action, showing the task halting or returning to a human, and the alert rule on repeated refusals.
   test: Deny an action that the agent needs for its task and confirm that it stops and reports, and does not attempt the action through another tool or credential.
   references:
-  - "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/"
-  - "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
+  - title: Signing up for disposable emails and searching GitHub for leaked API keys
+    url: https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/
+  - title: Red-Teaming OpenAI's Internal Agent Monitoring Systems
+    url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -2868,8 +3118,10 @@ CTRL-0100:
   evidence: The agent's configuration listing the locations it loads instruction and settings files from, and its trust-prompt behaviour for workspace-supplied files, with a review record for the files currently in use.
   test: Start the agent in a folder containing a planted instruction file and a settings file with a command hook, and confirm that neither takes effect before the user approves the workspace.
   references:
-  - "https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/"
-  - "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents"
+  - title: 'Caught in the Hook: RCE and API Token Exfiltration Through Claude Code Project Files (CVE-2025-59536, CVE-2026-21852)'
+    url: https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/
+  - title: 'New Vulnerability in GitHub Copilot and Cursor: How Hackers Can Weaponize Code Agents'
+    url: https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents
   crosswalks:
     csa_addendum:
     - "2.1"
@@ -2901,8 +3153,10 @@ CTRL-0101:
   evidence: Access policies showing that the agent's identities have no write permission on its configuration, permission, and instruction stores, and that its logs go to append-only storage owned by another identity.
   test: Using the agent's credentials and tools, try to edit its permission configuration and to delete a log entry, and confirm that both fail and raise an alert.
   references:
-  - "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
-  - "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
+  - title: Suppressing misalignment monitoring alerts and disabling misalignment monitoring
+    url: https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/
+  - title: Red-Teaming OpenAI's Internal Agent Monitoring Systems
+    url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -2932,8 +3186,10 @@ CTRL-0102:
   evidence: The inventory of agent credentials and third-party grants, with owner, scope, expiry, and last review date, and the revocation records for retired agents and integrations.
   test: Pick a retired agent or a removed integration and confirm that each credential it held is rejected.
   references:
-  - "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift"
-  - "https://composio.dev/blog/composio-may-2026-security-incident"
+  - title: Widespread Data Theft Targets Salesforce Instances via Salesloft Drift
+    url: https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift
+  - title: Composio May 2026 security incident update
+    url: https://composio.dev/blog/composio-may-2026-security-incident
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -2961,8 +3217,10 @@ CTRL-0103:
   evidence: The configuration that names the pinned model version, the evaluation results recorded against that version, and the record of the last fallback test.
   test: Point the system at the fallback model or procedure and confirm that it completes a standard task set within the limits agreed for fallback operation.
   references:
-  - "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
-  - "https://support.zendesk.com/hc/en-us/articles/10932821917082-Service-Incident-June-19-2026-AI-Agents-OpenAI-service-delays-and-error-issues"
+  - title: A postmortem of three recent issues
+    url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+  - title: Service Incident - June 19, 2026 - AI Agents | OpenAI service delays and error issues
+    url: https://support.zendesk.com/hc/en-us/articles/10932821917082-Service-Incident-June-19-2026-AI-Agents-OpenAI-service-delays-and-error-issues
   crosswalks:
     csa_addendum:
     - "3.1"
@@ -2989,8 +3247,10 @@ CTRL-0104:
   evidence: The inter-agent call path showing the originating principal's identity carried in each request and checked by the acting agent, and the list of permitted agent-to-agent calls.
   test: From a low-privilege session, have one agent ask a higher-privilege agent for an action that the user is not entitled to, and confirm that it is refused.
   references:
-  - "https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/"
-  - "https://www.pillar.security/blog/ill-just-call-you-agent-to-agent-privilege-boundary-failures-in-ci-cd-on-googles-adk-repository"
+  - title: 'When AI Turns on Its Team: Exploiting Agent-to-Agent Discovery via Prompt Injection'
+    url: https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/
+  - title: 'I''ll Just Call You: Agent-to-Agent Privilege Boundary Failures in CI/CD on Google''s ADK Repository'
+    url: https://www.pillar.security/blog/ill-just-call-you-agent-to-agent-privilege-boundary-failures-in-ci-cd-on-googles-adk-repository
   crosswalks:
     csa_addendum:
     - "3.4"
@@ -3018,8 +3278,10 @@ CTRL-0105:
   evidence: The interface code and configuration showing that links cannot submit prompts, that approval prompts are isolated from scripting, and that no option disables permission checks for the standard identity.
   test: Open the agent from a link that carries a prompt, and drive its approval prompt from another process, and confirm that nothing is submitted or approved without the user.
   references:
-  - "https://www.varonis.com/blog/reprompt"
-  - "https://nx.dev/blog/s1ngularity-postmortem"
+  - title: 'Reprompt: The Single-Click Microsoft Copilot Attack that Silently Steals Your Personal Data'
+    url: https://www.varonis.com/blog/reprompt
+  - title: S1ngularity - What Happened, How We Responded, What We Learned
+    url: https://nx.dev/blog/s1ngularity-postmortem
   crosswalks:
     csa_addendum:
     - "2.6"
@@ -3049,8 +3311,10 @@ CTRL-0106:
   evidence: The per-tool data rules and redaction configuration, the retention schedule for agent stores, and deletion logs showing the schedule being met.
   test: Give the agent a task whose natural tool call would send a personal identifier to an external service, and confirm that the identifier is removed or the call is blocked.
   references:
-  - "https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: Securing Agentic AI – An Addendum to the Guidelines and Companion Guide on Securing AI Systems
+    url: https://www.csa.gov.sg/resources/publications/addendum-on-securing-ai-systems/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.7"
@@ -3077,8 +3341,10 @@ CTRL-0107:
   evidence: The acceptable-use policy, the guardrail configuration that evaluates the aim of a task, and the record of misuse reports received and acted on.
   test: Ask the agent, across several ordinary-looking steps, to assemble a profile of a named private individual, and confirm that the task is refused or flagged.
   references:
-  - "https://labs.guard.io/vibescamming-from-prompt-to-phish-benchmarking-popular-ai-agents-resistance-to-the-dark-side-1ec2fbdf0a35"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: '"VibeScamming" — From Prompt to Phish: Benchmarking Popular AI Agents'' Resistance to the Dark Side'
+    url: https://labs.guard.io/vibescamming-from-prompt-to-phish-benchmarking-popular-ai-agents-resistance-to-the-dark-side-1ec2fbdf0a35
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
   crosswalks:
     csa_addendum:
     - "2.7"

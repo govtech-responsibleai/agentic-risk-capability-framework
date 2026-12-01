@@ -164,6 +164,8 @@ def test_show_and_elements():
     out = json.loads(run("--register", str(REGISTER), "show", "RISK-034", "CTRL-0062", "CAP-07", "--format", "json"))
     assert [e["id"] for e in out["entries"]] == ["RISK-034", "CTRL-0062", "CAP-07"]
     assert "RISK-034" in out["entries"][2]["risks"]
+    assert all(set(ref) == {"title", "url"} for ref in out["entries"][1]["references"]), "a reference has a title and a link"
+    assert "\nReferences:\n- " in run("--register", str(REGISTER), "show", "CTRL-0062")
     pair = json.loads(run("--register", str(REGISTER), "show", "RISK-048", "RISK-006", "--format", "json"))["entries"]
     assert "RISK-006" in pair[0]["related"] and "RISK-048" in pair[1]["related"], "a comparison is entered on both risks"
     assert "Related risks:\n- RISK-006 is" in run("--register", str(REGISTER), "show", "RISK-048")
@@ -207,11 +209,19 @@ def test_register_with_names_from_before_2_0():
             v["hazards"] = [h.replace("HARM-", "HZ-") for h in v.pop("harms")]
             v["sources"] = [s["url"] for s in v.get("sources") or []]   # bare links, with no title or kind
         (old / "risks.yaml").write_text(yaml.safe_dump(risks, sort_keys=False, allow_unicode=True))
+        controls = yaml.safe_load((old / "controls.yaml").read_text())
+        for v in controls.values():
+            if v.get("references"):
+                v["references"] = [ref["url"] for ref in v["references"]]   # bare links, with no title
+        (old / "controls.yaml").write_text(yaml.safe_dump(controls, sort_keys=False, allow_unicode=True))
         entry = json.loads(run("--register", str(old), "show", "RISK-034", "--format", "json"))["entries"][0]
         assert entry["failure_cause"] == current["failure_cause"]
         assert entry["harms"] == [h.replace("HARM-", "HZ-") for h in current["harms"]]
         assert entry["sources"] == [{"url": s["url"]} for s in current["sources"]]
         assert "\nSources:\n- http" in run("--register", str(old), "show", "RISK-034")
+        control = json.loads(run("--register", str(old), "show", "CTRL-0062", "--format", "json"))["entries"][0]
+        assert control["references"] and all(set(ref) == {"url"} for ref in control["references"])
+        assert "\nReferences:\n- http" in run("--register", str(old), "show", "CTRL-0062")
 
 
 def test_builtin_yaml_parser_matches_pyyaml():

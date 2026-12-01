@@ -242,7 +242,7 @@ def build_risk_register_data():
                     'phase': ctrl.get('phase', []),
                     'evidence': ctrl.get('evidence', ''),
                     'test': ctrl.get('test', ''),
-                    'references': ctrl.get('references', []) if ctrl.get('references') else [],
+                    'references': [{'title': ref['title'], 'url': ref['url']} for ref in ctrl.get('references') or []],
                     'crosswalks': _crosswalk_labels(ctrl.get('crosswalks') or {}, references),
                 })
 
@@ -460,7 +460,8 @@ def build_full_text_page(risks, controls, capabilities, components, design, harm
                       '', f"**Evidence that it is in place:** {c.get('evidence', '')}",
                       '', f"**Test that it works:** {c.get('test', '')}"]
         if c.get('references'):
-            lines += ['', '**References:** ' + ' · '.join(f'<{u}>' if str(u).startswith('http') else str(u) for u in c['references'])]
+            lines += ['', '**References:**', '']
+            lines += [f"- [{_md_text(ref['title'])}]({_md_url(ref['url'])})" for ref in c['references']]
         cw = _crosswalk_line(c.get('crosswalks'), references)
         if cw:
             lines += ['', f"**Crosswalks:** {cw}"]
