@@ -8,7 +8,7 @@ from datetime import datetime
 
 
 def _add_risk_assessment(doc: Document, risk_id: str, risk_data, assessment, origin: str) -> None:
-    doc.add_heading(f"{risk_id}: {risk_data['statement']}", level=3)
+    doc.add_heading(f"{risk_id}: {risk_data['name']}", level=3)
     doc.add_paragraph(f"Arises from: {origin}")
     doc.add_paragraph(f"Description: {risk_data['description']}")
     doc.add_paragraph(f"Contextualization: {assessment.context}")
@@ -117,7 +117,7 @@ def export_assessment_to_word() -> Document:
         for i, (risk_id, risk_controls) in enumerate(controls_by_risk(applicable_risks, above_threshold, risks, controls), 1):
             if risk_id in risks:
                 risk_data = risks[risk_id]
-                doc.add_heading(f"4.{i} {risk_id}: {risk_data['statement']}", level=2)
+                doc.add_heading(f"4.{i} {risk_id}: {risk_data['name']}", level=2)
                 
                 # Risk assessment summary
                 if risk_id in st.session_state.risk_assessments:
@@ -134,7 +134,8 @@ def export_assessment_to_word() -> Document:
                         if control['recommendations']:
                             doc.add_paragraph(f"   Guidance: {control['recommendations']}")
                         if control['references']:
-                            doc.add_paragraph(f"   References: {', '.join(control['references'])}")
+                            doc.add_paragraph("   References: " + "; ".join(
+                                f"{ref['title']} ({ref['url']})" for ref in control['references']))
                         
                         # Implementation status
                         status = str(st.session_state.get(control_implementation_key(risk_id, control['id'])) or "").strip()

@@ -13,7 +13,8 @@ Commands:
   elements                       components, design elements and capabilities, with definitions
   assess --capabilities IDS      applicable risks and their controls for a system, and a check for
          [--components IDS]      capability combinations such as the lethal trifecta; --components names
-                                 the conditional components the system has (e.g. CMP-04 for persistent memory)
+                                 the conditional components the system has (e.g. CMP-04 for persistent memory),
+                                 or `none`. If omitted, the system is assumed to have them all
          [--priority IDS|all]    ...and the controls in scope once priority risks are known
          [--profile FILE]        ...for a system described in a YAML file (capabilities with their
                                  authority, whether their effects are irreversible or external, and
@@ -62,7 +63,8 @@ except ImportError:
 
 REPO_RAW = "https://raw.githubusercontent.com/govtech-responsibleai/agentic-risk-capability-framework"
 SITE = "https://govtech-responsibleai.github.io/agentic-risk-capability-framework/"
-REGISTER_FILES = ("register", "risks", "controls", "capabilities", "components", "design", "hazards")
+REGISTER_FILES = ("register", "risks", "controls", "capabilities", "components", "design", "harms")
+OLD_FILE_NAMES = {"harms": "hazards"}  # registers before 2.0 call the file hazards.yaml
 OPTIONAL_FILES = ("combinations",)  # older registers and organisation registers may lack them
 TEMPLATE_PATH = "docs/implementation/assessment-template.md"
 LEVELS = {0: "Level 0 · Cardinal", 1: "Level 1 · Standard", 2: "Level 2 · Best Practice"}
@@ -396,19 +398,24 @@ def load_base_register(args):
     if args.register:
         src = args.register
         for name in REGISTER_FILES:
-            if src.startswith(("http://", "https://")):
-                try:
-                    data[name] = load_yaml_text(http_get(f"{src.rstrip('/')}/{name}.yaml"), f"{name}.yaml")
-                except urllib.error.HTTPError:
-                    data[name] = None
-            else:
-                p = Path(src) / f"{name}.yaml"
-                data[name] = load_yaml_text(p.read_text(), str(p)) if p.exists() else None
-        missing = [n for n in REGISTER_FILES if data[n] is None and n not in ("hazards", "register")]
+            data[name] = None
+            for file_name in filter(None, (name, OLD_FILE_NAMES.get(name))):
+                if data[name] is not None:
+                    break
+                if src.startswith(("http://", "https://")):
+                    try:
+                        data[name] = load_yaml_text(http_get(f"{src.rstrip('/')}/{file_name}.yaml"), f"{file_name}.yaml")
+                    except urllib.error.HTTPError:
+                        pass
+                else:
+                    p = Path(src) / f"{file_name}.yaml"
+                    if p.exists():
+                        data[name] = load_yaml_text(p.read_text(), str(p))
+        missing = [n for n in REGISTER_FILES if data[n] is None and n not in ("harms", "register")]
         if missing:
             raise ArcError(f"{src} is missing {', '.join(f'{m}.yaml' for m in missing)}; an organisation's "
                            "register must use the same file layout as arc-risk-register/.")
-        data["hazards"] = data["hazards"] or {}
+        data["harms"] = data["harms"] or {}
         data["register"] = data["register"] or {"version": "unversioned", "released": ""}
         for name in OPTIONAL_FILES:
             data[name] = None
@@ -427,6 +434,14 @@ def load_base_register(args):
         try:
             data[name] = load_yaml_text(cached_get(url, ref, f"{name}.yaml", args.refresh), f"{name}.yaml")
         except urllib.error.HTTPError as e:
+            if e.code == 404 and name in OLD_FILE_NAMES:   # a release before 2.0
+                old = OLD_FILE_NAMES[name]
+                try:
+                    data[name] = load_yaml_text(cached_get(f"{REPO_RAW}/{ref}/arc-risk-register/{old}.yaml", ref,
+                                                           f"{old}.yaml", args.refresh), f"{old}.yaml")
+                    continue
+                except urllib.error.HTTPError as e2:
+                    e = e2
             if e.code == 404:
                 raise ArcError(f"release {ref} not found in the ARC repository"
                                + ("; check --version" if args.version else "; pass --version to choose one"))
@@ -514,6 +529,11 @@ def apply_overlay(reg, overlay):
         if gone:
             del reg["risks"][rid]
             notes.append(f"{rid} is left out because the overlay removes {', '.join(gone)}")
+    for r in reg["risks"].values():   # a comparison with a risk that is no longer in the register goes with it
+        if r.get("related"):
+            r["related"] = {k: v for k, v in r["related"].items() if k in reg["risks"]}
+            if not r["related"]:
+                del r["related"]
     combinations = reg.get("combinations") or {}
     for role in (combinations.get("roles") or {}).values():
         for cap in removed["capabilities"]:
@@ -689,9 +709,30 @@ def applicable_risks(reg, present, profile=None):
     return baseline, single, combination
 
 
+SOURCE_KINDS = ("incident", "vulnerability", "research", "guidance", "commentary")   # the order sources are listed in
+
+
+def risk_sources(risk):
+    """A risk's sources as {title, url, kind}, listed by kind as on the register page. Registers before 2.0 list
+    bare links, which give {url} alone."""
+    sources = [dict(s) if isinstance(s, dict) else {"url": str(s)} for s in risk.get("sources") or []]
+    order = {kind: n for n, kind in enumerate(SOURCE_KINDS)}
+    return sorted(sources, key=lambda s: order.get(s.get("kind"), len(order)))
+
+
+def risk_name(risk):
+    """A risk's short text. Registers before 2.0 call the field statement."""
+    return risk.get("name") or risk.get("statement", "")
+
+
+def control_references(control):
+    """A control's references as {title, url}. Registers before 2.0 list bare links, which give {url} alone."""
+    return [dict(ref) if isinstance(ref, dict) else {"url": str(ref)} for ref in control.get("references") or []]
+
+
 def risk_record(reg, rid, elements, detail=False, profile=None):
     r = reg["risks"][rid]
-    hazards = reg["hazards"] or {}
+    harms = reg["harms"] or {}
     controls = []
     for cid in r.get("controls", []) or []:
         c = reg["controls"].get(cid)
@@ -707,15 +748,21 @@ def risk_record(reg, rid, elements, detail=False, profile=None):
             controls.append(rec)
     return {
         "id": rid,
-        "statement": r.get("statement", ""),
+        "name": risk_name(r),
         "description": (r.get("description") or "").strip(),
         "elements": ([f"Combination: {combination_rules(reg).get(r['combination'], {}).get('name', r['combination'])}"]
                      if r.get("combination") else
                      [f"{elements[e]['kind']}: {elements[e]['name']} ({e})" if e in elements else e
                       for e in risk_elements(r)]),
-        "failure_mode": r.get("failure_mode", ""),
-        "type": r.get("type", []),
-        "hazards": [f"{hazards[h]['name']} ({h})" if h in hazards else h for h in r.get("hazards", []) or []],
+        # registers before 2.0 call these fields failure_mode and hazards
+        "failure_cause": r.get("failure_cause") or r.get("failure_mode", ""),
+        # Safety, Security or both: the types of the risk's harms (registers before 2.0 state it on the risk)
+        "type": r.get("type") or sorted({harms[h]["type"] for h in (r.get("harms") or r.get("hazards") or [])
+                                         if h in harms and harms[h].get("type")}),
+        "harms": [f"{harms[h]['name']} ({h})" if h in harms else h
+                  for h in (r.get("harms") or r.get("hazards") or [])],
+        # how this risk differs from its neighbours: {other risk: a sentence that names it}
+        **({"related": dict(r["related"])} if r.get("related") else {}),
         "controls": controls,
     }
 
@@ -813,7 +860,9 @@ def parse_capabilities(text):
 
 
 def read_profile(path):
-    """A system profile file -> (capabilities, authority, reversible, internal, components)."""
+    """A system profile file -> (capabilities, authority, reversible, internal, components).
+
+    `components` is None when the file does not say which conditional components the system has."""
     data = load_yaml_text(Path(path).read_text(), path) or {}
     entries = data.get("capabilities") or {}
     if isinstance(entries, list):
@@ -823,7 +872,8 @@ def read_profile(path):
     authority = {c: str(v["authority"]).lower() for c, v in entries.items() if v.get("authority")}
     reversible = [c for c, v in entries.items() if v.get("irreversible") is False]
     internal = [c for c, v in entries.items() if v.get("external") is False]
-    return caps, authority, reversible, internal, [str(c).upper() for c in data.get("components") or []]
+    components = [str(c).upper() for c in data.get("components") or []] if "components" in data else None
+    return caps, authority, reversible, internal, components
 
 
 def describe_context(context):
@@ -862,7 +912,7 @@ def cmd_assess(reg, source, args):
     elements = element_index(reg)
     caps, authority = parse_capabilities(args.capabilities)
     reversible, internal = parse_ids(args.reversible), parse_ids(args.internal)
-    profile_components = []
+    profile_components = None
     if args.profile:
         if caps:
             raise ArcError("--profile and --capabilities are alternatives")
@@ -871,10 +921,14 @@ def cmd_assess(reg, source, args):
     if unknown:
         valid = ", ".join(f"{e['id']} {e['name']}" for e in elements.values() if e["kind"] == "Capability")
         raise ArcError(f"unknown capability ID(s): {', '.join(unknown)}. Valid: {valid}")
-    components = parse_ids(getattr(args, "components", "") or "") or profile_components
+    # Conditional components: the flag wins over the profile; "none" or an empty value says the system has none.
+    # When neither says, the system is assumed to have them all, so that nothing drops out unnoticed.
+    flag = getattr(args, "components", None)
+    stated = (parse_ids("" if flag.strip().lower() == "none" else flag) if flag is not None else profile_components)
     profile = build_profile(reg, caps, authority, reversible, internal)
     too_low = {rid: below_authority(r, profile) for rid, r in reg["risks"].items() if below_authority(r, profile)}
     conditional = {e["id"]: e for e in elements.values() if e["present_when"]}
+    components = list(conditional) if stated is None else stated
     stray = [c for c in components if c not in conditional]
     if stray:
         valid = ", ".join(f"{e['id']} {e['name']}" for e in conditional.values()) or "none in this register"
@@ -914,11 +968,13 @@ def cmd_assess(reg, source, args):
     v = reg["register"].get("version")
     if args.format == "json":
         out = {"register_version": v, "source": source, "capabilities": caps, "components": components,
+               "components_stated": stated is not None,
                "context": profile,
                "below_authority": [{"id": rid, "capability": cap, "needs": minimum}
                                    for rid, (cap, minimum) in too_low.items()],
                "conditional_components": [{"id": e["id"], "name": e["name"], "present_when": e["present_when"],
-                                           "present": e["id"] in components} for e in conditional.values()],
+                                           "present": e["id"] in components, "assumed": stated is None}
+                                          for e in conditional.values()],
                "risks": {"baseline": [records[r] for r in baseline], "capability": [records[r] for r in single],
                          "combination": [records[r] for r in combination]},
                "level0_controls": [{"id": k, **val} for k, val in level0.items()],
@@ -939,9 +995,11 @@ def cmd_assess(reg, source, args):
         print("The context in brackets is how each capability is used. Unstated context is assumed to be the most "
               "cautious case; give it with CAP-xx=<authority>, --reversible, --internal or --profile.\n")
     for rid, (cap, minimum) in too_low.items():
-        print(f"**Left out:** {rid} {reg['risks'][rid].get('statement', '')}. It needs {cap} at {minimum} or above.\n")
+        print(f"**Left out:** {rid} {risk_name(reg['risks'][rid])}. It needs {cap} at {minimum} or above.\n")
     for e in conditional.values():
-        state = "present" if e["id"] in components else "not present (its risks are left out; pass --components to include them)"
+        state = ("assumed present, because the assessment does not say (pass `--components none`, or list the ones "
+                 "the system has)" if stated is None else
+                 "present" if e["id"] in components else "not present (its risks are left out)")
         print(f"**{e['id']} {e['name']}:** {state}. Present when: {e['present_when']}\n")
     print(f"**{len(applicable)} applicable risks:** {len(baseline)} baseline, {len(single)} from single "
           f"capabilities, {len(combination)} from combinations of elements. Between them they list "
@@ -954,9 +1012,9 @@ def cmd_assess(reg, source, args):
         print(f"## {title}\n")
         for rid in ids:
             rec = records[rid]
-            print(f"### {rid} · {rec['statement']}\n")
-            print(f"Arises from: {' + '.join(rec['elements'])} · Failure mode: {rec['failure_mode']} · "
-                  f"Hazards: {', '.join(rec['hazards'])}\n")
+            print(f"### {rid} · {rec['name']}\n")
+            print(f"Arises from: {' + '.join(rec['elements'])} · Failure cause: {rec['failure_cause']} · "
+                  f"Harms: {', '.join(rec['harms'])}\n")
             print(f"{rec['description']}\n")
             for c in rec["controls"]:
                 raised = (f"; Level {c['level_outside_this_context']} outside this context"
@@ -1022,15 +1080,16 @@ def cmd_show(reg, source, args):
         eid = raw_id.upper()
         retired = (reg["risks"].get(eid) or reg["controls"].get(eid) or {}).get("superseded_by")
         if retired:
-            out.append({"id": eid, "statement": (reg["risks"].get(eid) or reg["controls"][eid]).get("statement", ""),
+            out.append({"id": eid, **({"name": risk_name(reg["risks"][eid])} if eid in reg["risks"] else
+                                      {"statement": reg["controls"][eid].get("statement", "")}),
                         "superseded_by": retired})
         elif eid in reg["risks"]:
-            out.append({**risk_record(reg, eid, elements, detail=True), "sources": reg["risks"][eid].get("sources", [])})
+            out.append({**risk_record(reg, eid, elements, detail=True), "sources": risk_sources(reg["risks"][eid])})
         elif eid in reg["controls"]:
             c = reg["controls"][eid]
             out.append({"id": eid, "level": c.get("level"), "statement": c.get("statement", ""),
                         "recommendations": (c.get("recommendations") or "").strip(), "risks": c.get("risks", []),
-                        "references": c.get("references") or [],
+                        "references": control_references(c),
                         **{k: c[k] for k in ("enforcement", "owner", "phase", "evidence", "test", "provided_by")
                            if c.get(k)}})
         elif eid in elements:
@@ -1045,19 +1104,23 @@ def cmd_show(reg, source, args):
         return
     for e in out:
         if "superseded_by" in e:
-            print(f"## {e['id']} · {e['statement']}\n\nRetired. Superseded by {e['superseded_by']}; "
+            print(f"## {e['id']} · {e.get('name') or e.get('statement', '')}\n\nRetired. Superseded by {e['superseded_by']}; "
                   f"run `arc.py show {e['superseded_by']}`.\n")
             continue
         if "kind" in e:
             print(f"## {e['id']} · {e['name']} ({e['kind']}{', ' + e['category'] if e['category'] else ''})\n\n"
                   f"{e['description']}\n\nRisks arising from it: {', '.join(e['risks']) or 'none'}")
         elif "controls" in e:
-            print(f"## {e['id']} · {e['statement']}\n\nArises from: {' + '.join(e['elements'])} · Failure mode: "
-                  f"{e['failure_mode']} · Hazards: {', '.join(e['hazards'])}\n\n{e['description']}\n")
+            print(f"## {e['id']} · {e['name']}\n\nArises from: {' + '.join(e['elements'])} · Failure cause: "
+                  f"{e['failure_cause']} · Harms: {', '.join(e['harms'])}\n\n{e['description']}\n")
+            if e.get("related"):
+                print("Related risks:\n" + "\n".join(f"- {s}" for s in e["related"].values()) + "\n")
             for c in e["controls"]:
                 print(f"- {c['id']} [{LEVELS.get(c['level'], c['level'])}] {c['statement']}")
             if e.get("sources"):
-                print("\nSources: " + ", ".join(map(str, e["sources"])))
+                print("\nSources:\n" + "\n".join(
+                    "- " + (f"[{s['kind']}] " if s.get("kind") else "") + (f"{s['title']}: " if s.get("title") else "") + s["url"]
+                    for s in e["sources"]))
         else:
             print(f"## {e['id']} · {e['statement']}\n\n{LEVELS.get(e['level'], e['level'])} · Mitigates: "
                   f"{', '.join(e['risks'])}\n\n{e['recommendations'] or '(no guidance recorded)'}")
@@ -1069,7 +1132,8 @@ def cmd_show(reg, source, args):
             if e.get("provided_by"):
                 print(f"\nProvided by: {e['provided_by'].get('platform', '')}. {e['provided_by'].get('evidence', '')}")
             if e["references"]:
-                print("\nReferences: " + ", ".join(map(str, e["references"])))
+                print("\nReferences:\n" + "\n".join(
+                    "- " + (f"{ref['title']}: " if ref.get("title") else "") + ref["url"] for ref in e["references"]))
         print()
 
 
@@ -1130,8 +1194,10 @@ def main(argv=None):
     p_assess.add_argument("--internal", default="", help="capabilities whose effects stay inside the organisation")
     p_assess.add_argument("--profile", help="a YAML file describing the system: capabilities (each with authority, "
                                             "irreversible, external) and components")
-    p_assess.add_argument("--components", default="", help="comma-separated conditional components the system has, "
-                                                           "e.g. CMP-04,CMP-05 (see `elements` for the conditions)")
+    p_assess.add_argument("--components", default=None, help="comma-separated conditional components the system has, "
+                                                             "e.g. CMP-04,CMP-05, or `none` (see `elements` for the "
+                                                             "conditions). If omitted, the system is assumed to have "
+                                                             "them all")
     p_assess.add_argument("--priority", help="comma-separated priority risk IDs (or 'all'): also list every "
                                              "control in scope")
     p_assess.add_argument("--detail", action="store_true", help="include each control's implementation guidance")

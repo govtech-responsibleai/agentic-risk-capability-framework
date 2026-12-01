@@ -9,20 +9,24 @@ built or deployed silently.
 
 Checks:
   - IDs are well-formed (RISK-###, CTRL-####, CMP/DSN/CAP-##)
-  - every risk has statement, description, element_ids, failure_mode, type, controls
+  - every risk has name, description, element_ids, failure_cause, harms, controls
   - element_ids is a non-empty list of distinct, defined components, design elements,
     or capabilities (a risk with several elements arises from their combination)
   - a component or design element may carry `present_when`, a sentence saying when a system
     has it; such an element is conditional, and its risks apply only to systems that have it.
     Capabilities are always chosen per system, so they may not carry it
-  - failure_mode and type values come from the allowed sets
-  - every risk lists at least one hazard from hazards.yaml, and the hazard types
-    (Safety/Security) agree exactly with the risk's type
+  - failure_cause values come from the allowed set
+  - every risk lists at least one harm from harms.yaml. A risk carries no `type` field: whether it is a
+    Safety risk, a Security risk or both is worked out from the types of its harms (`risk_types`)
   - every control has a statement, a valid level (0/1/2), and at least one risk
   - every control says where it is enforced (`enforcement`: one or two of prompt, model, harness,
     infrastructure, organisation), who owns it (`owner`), when in the lifecycle it applies
     (`phase`), what shows it is in place (`evidence`) and how to check that it works (`test`)
   - risk->control and control->risk mappings are exactly inverse-consistent
+  - every source of a risk has a title, a link (`url`) and a `kind`: incident, vulnerability, research,
+    guidance or commentary; a link that several risks cite carries the same title and kind each time
+  - every reference of a control has a title and a link (`url`); a link carries the same title wherever
+    it appears, in a control's references or a risk's sources
   - crosswalks (if present) reference frameworks and IDs defined in
     crosswalk_references.yaml, and only frameworks that apply to that entry type;
     IDs must be quoted strings (an unquoted 2.10 is read by YAML as the number 2.1)
@@ -37,6 +41,9 @@ Checks:
     control, and risks that carry that control and name the rule in their `combination` field;
     `implies` maps a capability to the capabilities it gives a system
   - a risk arises either from elements (`element_ids`) or from a combination rule (`combination`)
+  - a risk may carry `related`, which maps another live risk's ID to a sentence that names that risk
+    and says how the two differ; the other risk must name this one back (an entry that an overlay adds
+    may name a risk of the base register without being named back)
   - a retired entry carries `superseded_by`, naming a live entry of the same kind, and is no longer
     linked to controls or risks
   - warnings (non-fatal) for empty sources, missing recommendations, or missing crosswalks
@@ -50,13 +57,24 @@ import yaml
 
 DATA_DIR = Path(__file__).parent.parent / 'arc-risk-register'
 
-FAILURE_MODES = {'Agent Error', 'Agent Misbehaviour', 'External Manipulation', 'Tool or Resource Malfunction',
-                 'Safeguard Failure', 'Misuse by the Principal'}
+FAILURE_CAUSES = {'Agent Error', 'Agent Misbehaviour', 'External Manipulation', 'Tool or Resource Malfunction',
+                  'Safeguard Failure', 'User Misuse'}
 RISK_TYPES = {'Safety', 'Security'}
+RENAMED_FIELDS = {'failure_mode': 'failure_cause', 'hazards': 'harms', 'statement': 'name'}   # risk fields renamed in register 2.0
+# What a source shows. The first three match the kinds of case in the incident file (harm, vulnerability, research).
+SOURCE_KINDS = {
+    'incident': 'An account of something that happened in a system in use: a post-mortem, news report, '
+                'incident database entry or tribunal decision',
+    'vulnerability': 'A flaw found in a named product that is in use, with no confirmed damage: a CVE record, '
+                     "security advisory or researcher's write-up",
+    'research': 'A study, benchmark, evaluation or demonstration under test conditions',
+    'guidance': 'A standard, regulation, framework or official guidance',
+    'commentary': 'An explanation, opinion or announcement that is none of the above',
+}
 RISK_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?RISK-\d{3}$')     # an overlay's own entries carry a namespace: ORG-RISK-001
 CTRL_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?CTRL-\d{4}$')
 ELEMENT_ID = re.compile(r'^(?:[A-Z][A-Z0-9]{1,7}-)?(CMP|DSN|CAP)-\d{2}$')
-HAZARD_ID = re.compile(r'^HZ-\d{2}$')
+HARM_ID = re.compile(r'^HARM-\d{2}$')
 COMBINATION_ID = re.compile(r'^[a-z][a-z0-9-]*$')
 AUTHORITY = ('read', 'propose', 'act-with-approval', 'act-alone')   # least to most
 CONTEXT_ANSWERS = ('always', 'never', 'ask')
@@ -167,6 +185,79 @@ def _check_combinations(combinations, risks, controls, capabilities, errors):
         _check_marks(f'combinations.yaml implies {cap_id}', implied, capabilities, errors, allow_any=True)
 
 
+def risk_types(risk, harms):
+    """Whether a risk is a Safety risk, a Security risk or both: the types of the harms it can lead to."""
+    return sorted({harms[h]['type'] for h in risk.get('harms') or [] if h in harms})
+
+
+def _check_title(where, link, owner, errors, titles):
+    """A link carries one title across the register. `titles` maps each link to where it was first seen."""
+    if not isinstance(link['title'], str) or not link['title'].strip():
+        return   # reported already as a missing title
+    first = titles.setdefault(link['url'], (owner, link['title']))
+    if first[1] != link['title']:
+        errors.append(f'{where}: {link["url"]} has a different title under {first[0]}')
+
+
+def _check_references(ctrl_id, ctrl, errors, titles):
+    """A control's reference is a title and a link."""
+    references = ctrl.get('references') or []
+    if not isinstance(references, list):
+        errors.append(f'{ctrl_id}: references must be a list')
+        return
+    urls = []
+    for i, reference in enumerate(references, 1):
+        where = f'{ctrl_id}: reference {i}'
+        if isinstance(reference, str):
+            errors.append(f'{where}: from register 2.0 a reference is written as title and url, '
+                          f'not as a bare link ({reference})')
+            continue
+        if not isinstance(reference, dict) or set(reference) != {'title', 'url'}:
+            errors.append(f'{where}: a reference has exactly the fields title and url')
+            continue
+        if not isinstance(reference['title'], str) or not reference['title'].strip():
+            errors.append(f'{where}: missing title')
+        if not isinstance(reference['url'], str) or not re.match(r'https?://\S+$', reference['url']):
+            errors.append(f'{where}: url must be an http(s) link')
+            continue
+        urls.append(reference['url'])
+        _check_title(where, reference, ctrl_id, errors, titles)
+    if len(set(urls)) != len(urls):
+        errors.append(f'{ctrl_id}: the same link is listed twice in references')
+
+
+def _check_sources(risk_id, risk, errors, titles, kinds):
+    """A source is a title, a link and one of SOURCE_KINDS. `kinds` maps each link to the kind it was first given."""
+    sources = risk.get('sources') or []
+    if not isinstance(sources, list):
+        errors.append(f'{risk_id}: sources must be a list')
+        return
+    urls = []
+    for i, source in enumerate(sources, 1):
+        where = f'{risk_id}: source {i}'
+        if isinstance(source, str):
+            errors.append(f'{where}: from register 2.0 a source is written as title, url and kind, '
+                          f'not as a bare link ({source})')
+            continue
+        if not isinstance(source, dict) or set(source) != {'title', 'url', 'kind'}:
+            errors.append(f'{where}: a source has exactly the fields title, url and kind')
+            continue
+        if not isinstance(source['title'], str) or not source['title'].strip():
+            errors.append(f'{where}: missing title')
+        if not isinstance(source['url'], str) or not re.match(r'https?://\S+$', source['url']):
+            errors.append(f'{where}: url must be an http(s) link')
+            continue
+        if source['kind'] not in SOURCE_KINDS:
+            errors.append(f'{where}: kind must be one of {list(SOURCE_KINDS)} (got {source["kind"]!r})')
+        urls.append(source['url'])
+        _check_title(where, source, risk_id, errors, titles)
+        first = kinds.setdefault(source['url'], (risk_id, source['kind']))
+        if first[1] != source['kind']:
+            errors.append(f'{where}: {source["url"]} has a different kind under {first[0]}')
+    if len(set(urls)) != len(urls):
+        errors.append(f'{risk_id}: the same link is listed twice in sources')
+
+
 def validate():
     """Return (errors, warnings) as lists of strings."""
     errors, warnings = [], []
@@ -175,7 +266,7 @@ def validate():
     controls = load('controls.yaml')
     elements = {**load('components.yaml'), **load('design.yaml'), **load('capabilities.yaml')}
     references = load('crosswalk_references.yaml')
-    hazards = load('hazards.yaml')
+    harms = load('harms.yaml')
     register = load('register.yaml') or {}
 
     if not SEMVER.match(str(register.get('version', ''))):
@@ -201,26 +292,32 @@ def validate():
             for field in ('irreversible', 'external'):
                 if element.get(field) not in CONTEXT_ANSWERS:
                     errors.append(f'{element_id}: {field} must be one of {list(CONTEXT_ANSWERS)}')
-    for hazard_id, hazard in hazards.items():
-        if not HAZARD_ID.match(hazard_id):
-            errors.append(f'{hazard_id}: malformed hazard ID')
-        if hazard.get('type') not in RISK_TYPES:
-            errors.append(f'{hazard_id}: hazard type must be one of {sorted(RISK_TYPES)}')
+    for harm_id, harm in harms.items():
+        if not HARM_ID.match(harm_id):
+            errors.append(f'{harm_id}: malformed harm ID')
+        if harm.get('type') not in RISK_TYPES:
+            errors.append(f'{harm_id}: harm type must be one of {sorted(RISK_TYPES)}')
 
     combinations = load('combinations.yaml') if (DATA_DIR / 'combinations.yaml').exists() else {}
     rules = (combinations or {}).get('rules') or {}
 
+    link_titles, source_kinds = {}, {}
     for risk_id, risk in risks.items():
         if not RISK_ID.match(risk_id):
             errors.append(f'{risk_id}: malformed risk ID')
+        _check_sources(risk_id, risk, errors, link_titles, source_kinds)
+        if 'type' in risk:
+            errors.append(f'{risk_id}: from register 2.0 a risk has no "type" field; '
+                          f'its type is worked out from its harms')
         if 'superseded_by' in risk:   # retired: kept so that old citations resolve, and nothing else
             target = risks.get(risk['superseded_by'])
             if target is None or target.get('superseded_by'):
                 errors.append(f'{risk_id}: superseded_by must name a live risk (got {risk["superseded_by"]!r})')
             if risk.get('controls'):
                 errors.append(f'{risk_id}: a retired risk lists no controls')
-            if not risk.get('statement'):
-                errors.append(f'{risk_id}: missing statement')
+            if not risk.get('name'):
+                errors.append(f'{risk_id}: missing name' + ('; the field "statement" is called "name" from register 2.0'
+                                                           if risk.get('statement') else ''))
             continue
         origin = 'combination' if 'combination' in risk else 'element_ids'
         if 'combination' in risk:
@@ -230,7 +327,10 @@ def validate():
                 errors.append(f'{risk_id}: combination "{risk["combination"]}" is not a rule in combinations.yaml')
             elif risk_id not in (rules[risk['combination']].get('risks') or []):
                 errors.append(f'{risk_id}: rule "{risk["combination"]}" does not list this risk')
-        for field in ('statement', 'description', origin, 'failure_mode', 'type', 'hazards', 'controls'):
+        for old, new in RENAMED_FIELDS.items():
+            if old in risk:
+                errors.append(f'{risk_id}: the field "{old}" is called "{new}" from register 2.0')
+        for field in ('name', 'description', origin, 'failure_cause', 'harms', 'controls'):
             if not risk.get(field):
                 errors.append(f'{risk_id}: missing or empty field "{field}"')
         element_ids = risk.get('element_ids') or []
@@ -247,22 +347,31 @@ def validate():
                 errors.append(f'{risk_id}: min_authority names {cap_id}, which is not one of its elements')
             elif minimum not in (elements.get(cap_id, {}).get('authority') or []):
                 errors.append(f'{risk_id}: min_authority {minimum!r} is not an authority level of {cap_id}')
-        if risk.get('failure_mode') and risk['failure_mode'] not in FAILURE_MODES:
-            errors.append(f'{risk_id}: unknown failure_mode "{risk["failure_mode"]}"')
-        for t in risk.get('type') or []:
-            if t not in RISK_TYPES:
-                errors.append(f'{risk_id}: unknown type "{t}"')
-        risk_hazards = risk.get('hazards') or []
-        if not isinstance(risk_hazards, list):
-            errors.append(f'{risk_id}: hazards must be a list')
-            risk_hazards = []
-        for hazard_id in risk_hazards:
-            if hazard_id not in hazards:
-                errors.append(f'{risk_id}: unknown hazard "{hazard_id}"')
-        hazard_types = {hazards[h]['type'] for h in risk_hazards if h in hazards}
-        if risk_hazards and hazard_types != set(risk.get('type') or []):
-            errors.append(f'{risk_id}: type {sorted(risk.get("type") or [])} does not match '
-                          f'the types of its hazards {sorted(hazard_types)}')
+        related = risk.get('related') or {}
+        if not isinstance(related, dict):
+            errors.append(f'{risk_id}: related must map a risk ID to a sentence on how the two risks differ')
+            related = {}
+        for other_id, difference in related.items():
+            other = risks.get(other_id)
+            if other is None or other_id == risk_id:
+                errors.append(f'{risk_id}: related names {other_id}, which is not another risk in the register')
+            elif other.get('superseded_by'):
+                errors.append(f'{risk_id}: related names retired risk {other_id}; use {other["superseded_by"]}')
+            elif risk_id.startswith('RISK-') and risk_id not in (other.get('related') or {}):
+                errors.append(f'{risk_id}: related names {other_id}, but {other_id} does not name {risk_id} back')
+            if not isinstance(difference, str) or str(other_id) not in difference:
+                errors.append(f'{risk_id}: the related entry for {other_id} must be a sentence that names {other_id}')
+        if risk.get('failure_cause') and risk['failure_cause'] not in FAILURE_CAUSES:
+            errors.append(f'{risk_id}: unknown failure_cause "{risk["failure_cause"]}"')
+        risk_harms = risk.get('harms') or []
+        if not isinstance(risk_harms, list):
+            errors.append(f'{risk_id}: harms must be a list')
+            risk_harms = []
+        for harm_id in risk_harms:
+            if harm_id not in harms:
+                renamed = re.sub(r'^HZ-', 'HARM-', str(harm_id))
+                errors.append(f'{risk_id}: unknown harm "{harm_id}"'
+                              + (f'; it is called {renamed} from register 2.0' if renamed in harms else ''))
         for ctrl_id in risk.get('controls') or []:
             if ctrl_id not in controls:
                 errors.append(f'{risk_id}: references undefined control {ctrl_id}')
@@ -275,6 +384,7 @@ def validate():
     for ctrl_id, ctrl in controls.items():
         if not CTRL_ID.match(ctrl_id):
             errors.append(f'{ctrl_id}: malformed control ID')
+        _check_references(ctrl_id, ctrl, errors, link_titles)
         if 'superseded_by' in ctrl:   # retired
             target = controls.get(ctrl['superseded_by'])
             if target is None or target.get('superseded_by'):

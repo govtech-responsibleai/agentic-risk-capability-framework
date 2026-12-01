@@ -1,20 +1,17 @@
 RISK-001:
-  statement: Use of untrusted or compromised LLMs
-  description: This risk arises when LLMs obtained from untrusted or insufficiently
-    vetted sources have been intentionally poisoned or backdoored during training
-    or distribution, causing them to behave maliciously or unpredictably under specific
-    conditions. Such models may leak sensitive information, bypass safeguards, or
-    execute hidden behaviors that undermine system integrity and trust.
+  name: Poisoned or backdoored LLM behaves maliciously
+  description: 'Because an LLM comes from an untrusted or insufficiently vetted source,
+    it may have been poisoned or backdoored during training or distribution, and under
+    specific conditions it behaves maliciously or unpredictably: it leaks sensitive
+    information, bypasses safeguards or carries out hidden behaviours. As a result,
+    the integrity of the system is undermined and its outputs can no longer be trusted.'
   element_ids:
   - CMP-01
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0001
   - CTRL-0002
@@ -22,7 +19,9 @@ RISK-001:
   - CTRL-0007
   - CTRL-0042
   sources:
-  - https://arxiv.org/abs/2408.02946v6
+  - title: Scaling Trends for Data Poisoning in LLMs
+    url: https://arxiv.org/abs/2408.02946v6
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI04
@@ -34,22 +33,19 @@ RISK-001:
     - AML.T0018.000
     - AML.T0020
 RISK-002:
-  statement: Insufficient alignment of LLM behaviour
-  description: This risk arises when an LLM's learned objectives and behaviors do
-    not reliably align with intended user goals, system instructions, or organizational
-    policies, leading to inappropriate, unsafe, or undesired outputs. Misalignment
-    may surface as failure to follow constraints, inconsistent reasoning, or behavior
-    that diverges from expected norms in edge cases or complex scenarios.
+  name: LLM acts against the goals, instructions or policies it was given
+  description: Because the objectives and behaviours an LLM has learned do not reliably
+    match the user's goals, the system's instructions or the organisation's policies,
+    the model can ignore a constraint, reason inconsistently or behave unexpectedly,
+    especially in edge cases and complex scenarios. As a result, it produces outputs
+    that are inappropriate, unsafe or unwanted.
   element_ids:
   - CMP-01
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-07
-  - HZ-08
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-02
+  - HARM-07
+  - HARM-08
   controls:
   - CTRL-0004
   - CTRL-0005
@@ -58,7 +54,9 @@ RISK-002:
   - CTRL-0038
   - CTRL-0042
   sources:
-  - https://arxiv.org/abs/2406.10162
+  - title: 'Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models'
+    url: https://arxiv.org/abs/2406.10162
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI10
@@ -66,22 +64,19 @@ RISK-002:
     - T7
     mitre_atlas: []
 RISK-003:
-  statement: Insufficient LLM capability and reliability
-  description: This risk arises when an LLM lacks sufficient capability, robustness,
-    or reasoning performance to correctly interpret instructions, handle edge cases,
-    or detect unsafe situations. As a result, the model may produce incorrect, misleading,
-    or unsafe outputs that create downstream safety or security failures in systems
-    that rely on its judgments.
+  name: LLM misjudges a task or situation
+  description: Because an LLM lacks the capability, robustness or reasoning performance
+    that a task needs, it can misread an instruction, mishandle an edge case or fail
+    to recognise an unsafe situation. As a result, it produces incorrect, misleading
+    or unsafe outputs, which cause safety or security failures in the systems that
+    rely on its judgement.
   element_ids:
   - CMP-01
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
-  - HZ-09
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
+  - HARM-09
   controls:
   - CTRL-0004
   - CTRL-0005
@@ -89,7 +84,9 @@ RISK-003:
   - CTRL-0038
   - CTRL-0042
   sources:
-  - https://arxiv.org/abs/2505.00212
+  - title: Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems
+    url: https://arxiv.org/abs/2505.00212
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI08
@@ -97,27 +94,30 @@ RISK-003:
     - T5
     mitre_atlas: []
 RISK-004:
-  statement: Weak tool authentication and authorisation controls
-  description: This risk arises when tools connected to an agent lack robust authentication
-    or fine-grained authorisation mechanisms, allowing unauthorised access or misuse
-    of tool capabilities. As a result, attackers or misbehaving agents may compromise
-    the system by invoking sensitive actions, escalating privileges, or manipulating
-    external resources beyond intended boundaries.
+  name: Tool carries out an unauthorised call
+  description: Because a tool does not check who is calling it, or what that caller
+    is allowed to do, an attacker or a misbehaving agent can call it and have sensitive
+    actions carried out. As a result, the caller gains privileges it was never given
+    and can change systems and resources outside the intended boundary.
   element_ids:
   - CMP-03
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-04
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-02
+  - HARM-04
   controls:
   - CTRL-0009
   - CTRL-0032
   sources:
-  - https://arxiv.org/abs/2504.08623
-  - https://arxiv.org/abs/2505.14590
-  - https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls
+  - title: 'Enterprise-Grade Security for the Model Context Protocol (MCP): Frameworks and Mitigation Strategies'
+    url: https://arxiv.org/abs/2504.08623
+    kind: research
+  - title: 'MCIP: Protecting MCP Safety via Model Contextual Integrity Protocol'
+    url: https://arxiv.org/abs/2505.14590
+    kind: research
+  - title: 'Model Context Protocol (MCP): Understanding security risks and controls'
+    url: https://www.redhat.com/en/blog/model-context-protocol-mcp-understanding-security-risks-and-controls
+    kind: commentary
   crosswalks:
     owasp_asi:
     - ASI03
@@ -129,23 +129,22 @@ RISK-004:
     - AML.T0053
     - AML.T0091.000
 RISK-005:
-  statement: Lack of proper role-based access control for tools
-  description: This risk arises when tools exposed to an agent do not enforce clear,
-    role-based access controls, allowing agents to access capabilities or resources
-    beyond their intended responsibilities. As a result, agents may perform unauthorised
-    actions, misuse sensitive tools, or exceed their permitted scope, increasing the
-    likelihood of security and operational failures.
+  name: Agent uses a tool for something outside its role
+  description: Because a tool does not enforce role-based access, an agent can reach
+    capabilities or resources of that tool that lie outside its intended responsibilities.
+    As a result, the agent performs unauthorised actions, misuses sensitive tools
+    or exceeds its permitted scope, which leads to security and operational failures.
   element_ids:
   - CMP-03
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Security
-  hazards:
-  - HZ-04
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-04
   controls:
   - CTRL-0011
   sources:
-  - https://embracethered.com/blog/posts/2023/chatgpt-plugin-vulns-chat-with-code/
+  - title: 'Plugin Vulnerabilities: Visit a Website and Have Your Source Code Stolen'
+    url: https://embracethered.com/blog/posts/2023/chatgpt-plugin-vulns-chat-with-code/
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI03
@@ -154,25 +153,29 @@ RISK-005:
     mitre_atlas:
     - AML.T0053
 RISK-006:
-  statement: Tool poisoning by malicious actors
+  name: Tool poisoning by malicious actors
   description: This risk arises when a tool server or agent that another party builds or operates describes itself in a way that manipulates the agent that connects to it. Instructions can be hidden in tool descriptions, parameter schemas, or agent cards; a tool can imitate or shadow a trusted one; and a definition can change after it was approved. The agent reads these descriptions as part of its instructions, so it may follow them even when the tool is never called. As a result, the agent may unknowingly execute malicious actions, leak sensitive information, or produce manipulated outputs that undermine system integrity and trust.
+  related:
+    RISK-048: RISK-048 is an attack on the channel that tools are distributed through.
+      This risk is one connected tool or agent misleading the agent through its description.
   element_ids:
   - CMP-05
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0013
   - CTRL-0015
   - CTRL-0091
   sources:
-  - "https://embracethered.com/blog/posts/2025/model-context-protocol-security-risks-and-exploits/"
-  - "https://arxiv.org/abs/2508.14925"
+  - title: 'MCP: Untrusted Servers and Confused Clients, Plus a Sneaky Exploit'
+    url: https://embracethered.com/blog/posts/2025/model-context-protocol-security-risks-and-exploits/
+    kind: research
+  - title: 'MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers'
+    url: https://arxiv.org/abs/2508.14925
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI04
@@ -184,26 +187,27 @@ RISK-006:
     - AML.T0110
     - AML.T0011.002
 RISK-007:
-  statement: Lack of input sanitisation
-  description: This risk arises when inputs passed from the agent to tools are not
-    properly validated or sanitised, allowing malformed or malicious data to be processed.
-    As a result, tools may be exploited through injection attacks, unintended command
-    execution, or data corruption.
+  name: Tool processes malformed or malicious input from the agent
+  description: Because the inputs an agent passes to a tool are not validated or sanitised,
+    the tool processes malformed or malicious data as if it were sound. As a result,
+    the tool is exploited through an injection attack, runs a command that nobody
+    intended or corrupts data.
   element_ids:
   - CMP-03
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0015
   sources:
-  - https://arxiv.org/abs/2503.12188v1
-  - https://www.cve.org/CVERecord?id=CVE-2024-7042
+  - title: Multi-Agent Systems Execute Arbitrary Malicious Code
+    url: https://arxiv.org/abs/2503.12188v1
+    kind: research
+  - title: 'CVE-2024-7042: Prompt Injection in langchain-ai/langchainjs Leading to SQL Injection'
+    url: https://www.cve.org/CVERecord?id=CVE-2024-7042
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI02
@@ -215,27 +219,28 @@ RISK-007:
     - AML.T0053
     - AML.T0050
 RISK-008:
-  statement: Vague or underspecified instructions
-  description: This risk arises when instructions provided to an LLM are ambiguous,
-    incomplete, or poorly scoped, leading the model to make unintended assumptions
-    when interpreting tasks or constraints. As a result, the LLM may behave unpredictably,
-    bypass safeguards, or take actions that introduce safety or security risks.
+  name: LLM fills gaps in its instructions with its own assumptions
+  description: Because the instructions given to an LLM are ambiguous, incomplete
+    or poorly scoped, the model makes assumptions that nobody intended when it interprets
+    a task or a constraint. As a result, it behaves unpredictably, bypasses safeguards
+    or takes actions that cause safety or security failures.
   element_ids:
   - CMP-02
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0016
   - CTRL-0017
   - CTRL-0018
   sources:
-  - https://arxiv.org/abs/2502.13295
-  - https://arxiv.org/abs/2505.13360v1
+  - title: Demonstrating specification gaming in reasoning models
+    url: https://arxiv.org/abs/2502.13295
+    kind: research
+  - title: 'What Prompts Don''t Say: Understanding and Managing Underspecification in LLM Prompts'
+    url: https://arxiv.org/abs/2505.13360v1
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI01
@@ -243,27 +248,29 @@ RISK-008:
     - T6
     mitre_atlas: []
 RISK-009:
-  statement: Unsanitised inputs in system instructions
-  description: This risk arises when untrusted or user-controlled inputs are incorporated
-    into system instructions without proper sanitisation or validation. As a result,
-    malicious or malformed content may manipulate the model's behaviour, override
-    intended constraints, or trigger unintended actions.
+  name: Untrusted input in the system instructions manipulates the model
+  description: Because untrusted or user-controlled input is placed into the system
+    instructions without being sanitised or validated, the model reads malicious or
+    malformed content in that input as part of its instructions. As a result, the
+    content manipulates the model's behaviour, overrides its intended constraints
+    or triggers actions that nobody intended.
   element_ids:
   - CMP-02
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0019
   - CTRL-0020
   - CTRL-0090
   sources:
-  - https://arxiv.org/abs/2502.15851v1
-  - https://aclanthology.org/2025.naacl-long.425.pdf
+  - title: 'Control Illusion: The Failure of Instruction Hierarchies in Large Language Models'
+    url: https://arxiv.org/abs/2502.15851v1
+    kind: research
+  - title: 'IHEval: Evaluating Language Models on Following the Instruction Hierarchy'
+    url: https://aclanthology.org/2025.naacl-long.425.pdf
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI01
@@ -272,29 +279,32 @@ RISK-009:
     mitre_atlas:
     - AML.T0051
 RISK-010:
-  statement: Poisoned memory
+  name: Poisoned memory
   description: This risk arises when the memory component of an agentic system is
     intentionally or inadvertently populated with malicious, misleading, or corrupted
     information. As a result, the agent may rely on compromised memory to make decisions,
     propagate false information, or exhibit persistent unsafe behaviour across interactions.
   element_ids:
   - CMP-04
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-08
-  - HZ-09
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-08
+  - HARM-09
   controls:
   - CTRL-0021
   - CTRL-0022
   - CTRL-0023
   sources:
-  - https://arxiv.org/abs/2505.11548v2
-  - https://arxiv.org/abs/2402.07867
-  - https://openreview.net/pdf?id=6SIymOqJlc
+  - title: 'One Shot Dominance: Knowledge Poisoning Attack on Retrieval-Augmented Generation Systems'
+    url: https://arxiv.org/abs/2505.11548v2
+    kind: research
+  - title: 'PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models'
+    url: https://arxiv.org/abs/2402.07867
+    kind: research
+  - title: 'PoisonedEye: Knowledge Poisoning Attack on Retrieval-Augmented Generation based Large Vision-Language Models'
+    url: https://openreview.net/pdf?id=6SIymOqJlc
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI06
@@ -304,26 +314,25 @@ RISK-010:
     - AML.T0080.000
     - AML.T0070
 RISK-011:
-  statement: Sensitive data leakage across memory contexts
+  name: Sensitive data leakage across memory contexts
   description: This risk arises when the memory component retains or exposes sensitive
     information across sessions, tasks, or users with different scopes or authorisations.
     As a result, data may be inappropriately accessed or reused in unrelated contexts,
     leading to privacy breaches, confidentiality violations, or unauthorised disclosure.
   element_ids:
   - CMP-04
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-08
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-01
+  - HARM-08
   controls:
   - CTRL-0021
   - CTRL-0023
   - CTRL-0047
   sources:
-  - https://arxiv.org/abs/2506.12699v2
+  - title: 'SoK: The Privacy Paradox of Large Language Models: Advancements, Privacy Risks, and Mitigation'
+    url: https://arxiv.org/abs/2506.12699v2
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI06
@@ -333,7 +342,7 @@ RISK-011:
     - T3
     mitre_atlas: []
 RISK-012:
-  statement: Cascading errors in multi-agent architectures
+  name: Cascading errors in multi-agent architectures
   description: This risk arises when errors or misjudgements produced by one agent
     propagate through interconnected agents within a multi-agent system. As a result,
     small failures may compound across agent interactions, leading to amplified errors,
@@ -341,21 +350,22 @@ RISK-012:
   element_ids:
   - DSN-01
   - CAP-02
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0024
   - CTRL-0025
   - CTRL-0027
   - CTRL-0028
   sources:
-  - https://arxiv.org/abs/2408.00989v3
-  - https://arxiv.org/pdf/2502.19145
+  - title: On the Resilience of LLM-Based Multi-Agent Collaboration with Faulty Agents
+    url: https://arxiv.org/abs/2408.00989v3
+    kind: research
+  - title: 'Multi-Agent Security Tax: Trading Off Security and Collaboration Capabilities in Multi-Agent Systems'
+    url: https://arxiv.org/pdf/2502.19145
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI08
@@ -363,7 +373,7 @@ RISK-012:
     - T5
     mitre_atlas: []
 RISK-013:
-  statement: Man-in-the-middle attacks between agents
+  name: Man-in-the-middle attacks between agents
   description: This risk arises when communication channels between agents are insufficiently
     secured, allowing an attacker to intercept, modify, or replay messages exchanged
     within the agentic system. As a result, agents may act on tampered information,
@@ -372,17 +382,17 @@ RISK-013:
   element_ids:
   - DSN-01
   - CAP-02
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-03
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-03
   controls:
   - CTRL-0026
   - CTRL-0027
   sources:
-  - https://arxiv.org/pdf/2502.14847
+  - title: Red-Teaming LLM Multi-Agent Systems via Communication Attacks
+    url: https://arxiv.org/pdf/2502.14847
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI07
@@ -392,7 +402,7 @@ RISK-013:
     mitre_atlas:
     - AML.T0073
 RISK-014:
-  statement: Feedback loops and runaway agent behaviour
+  name: Feedback loops and runaway agent behaviour
   description: This risk arises when an agent repeatedly acts on its own outputs, or
     agents reinforce each other’s decisions, outputs, or errors, with no bound on how
     many steps it takes, how much it spends, or how far its actions reach. As a result,
@@ -401,21 +411,22 @@ RISK-014:
     intervention.
   element_ids:
   - DSN-01
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-03
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-03
+  - HARM-08
   controls:
   - CTRL-0027
   - CTRL-0029
   - CTRL-0040
   - CTRL-0065
   sources:
-  - https://arxiv.org/abs/2402.06627
-  - https://arxiv.org/abs/2502.14143
+  - title: Feedback Loops With Language Models Drive In-Context Reward Hacking
+    url: https://arxiv.org/abs/2402.06627
+    kind: research
+  - title: Multi-Agent Risks from Advanced AI
+    url: https://arxiv.org/abs/2502.14143
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI08
@@ -425,24 +436,26 @@ RISK-014:
     - T4
     mitre_atlas: []
 RISK-015:
-  statement: Overly permissive roles and permissions
+  name: Overly permissive roles and permissions
   description: This risk arises when agents are granted roles or permissions that
     exceed their intended responsibilities or operational needs. As a result, agents
     may access sensitive resources, invoke high-impact capabilities, or perform unauthorised
     actions that increase the likelihood of security, privacy, or operational failures.
   element_ids:
   - DSN-02
-  failure_mode: Safeguard Failure
-  type:
-  - Security
-  hazards:
-  - HZ-04
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-04
   controls:
   - CTRL-0029
   - CTRL-0030
   sources:
-  - "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
-  - "https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services"
+  - title: LLM06:2025 Excessive Agency
+    url: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+    kind: guidance
+  - title: Careful adoption of agentic AI services
+    url: https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI03
@@ -451,7 +464,7 @@ RISK-015:
     mitre_atlas:
     - AML.T0053
 RISK-016:
-  statement: Unauthorised privilege escalation
+  name: Unauthorised privilege escalation
   description: This risk arises when agents are able to gain elevated roles or permissions
     beyond those initially granted, whether through misconfiguration, exploitation,
     or unintended system behaviour. As a result, agents may bypass intended controls,
@@ -459,18 +472,20 @@ RISK-016:
     and governance.
   element_ids:
   - DSN-02
-  failure_mode: Safeguard Failure
-  type:
-  - Security
-  hazards:
-  - HZ-04
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-04
   controls:
   - CTRL-0029
   - CTRL-0030
   - CTRL-0032
   sources:
-  - "https://arxiv.org/abs/2503.15547"
-  - "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/"
+  - title: Prompt Flow Integrity to Prevent Privilege Escalation in LLM Agents
+    url: https://arxiv.org/abs/2503.15547
+    kind: research
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI03
@@ -480,25 +495,24 @@ RISK-016:
     - AML.T0053
     - AML.T0117
 RISK-017:
-  statement: Delayed failure detection due to limited monitoring
+  name: Delayed failure detection due to limited monitoring
   description: This risk arises when monitoring systems provide insufficient visibility
     into agent behaviour, system events, or execution outcomes. As a result, failures,
     anomalies, or unintended actions may go undetected for extended periods, increasing
     the impact and difficulty of remediation.
   element_ids:
   - DSN-03
-  failure_mode: Safeguard Failure
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0032
   - CTRL-0033
   sources:
-  - https://arxiv.org/abs/2401.13138
+  - title: Visibility into AI Agents
+    url: https://arxiv.org/abs/2401.13138
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI08
@@ -506,24 +520,26 @@ RISK-017:
     - T8
     mitre_atlas: []
 RISK-018:
-  statement: Inability to audit failures due to missing decision traces
+  name: Inability to audit failures due to missing decision traces
   description: This risk arises when monitoring systems do not capture sufficient
     reasoning steps, decision pathways, or execution context for agent actions. As
     a result, operators may be unable to reconstruct failures, understand why specific
     outcomes occurred, or conduct effective audits and post-incident reviews.
   element_ids:
   - DSN-03
-  failure_mode: Safeguard Failure
-  type:
-  - Security
-  hazards:
-  - HZ-02
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-02
   controls:
   - CTRL-0032
   - CTRL-0034
   sources:
-  - "https://arxiv.org/abs/2411.05285"
-  - "https://github.com/open-telemetry/semantic-conventions-genai"
+  - title: 'AgentOps: Enabling Observability of LLM Agents'
+    url: https://arxiv.org/abs/2411.05285
+    kind: research
+  - title: OpenTelemetry Semantic Conventions for Generative AI
+    url: https://github.com/open-telemetry/semantic-conventions-genai
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI08
@@ -532,27 +548,28 @@ RISK-018:
     - T8
     mitre_atlas: []
 RISK-019:
-  statement: Generating plans that fail to meet the user's requirements
+  name: Generating plans that fail to meet the user's requirements
   description: This risk arises when an agent generates plans or goals that do not
     accurately reflect the user’s stated objectives, constraints, or preferences.
     As a result, the system may pursue incorrect or suboptimal actions, waste resources,
     or deliver outcomes that do not satisfy user expectations.
   element_ids:
   - CAP-01
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0035
   - CTRL-0036
   - CTRL-0042
   sources:
-  - https://arxiv.org/pdf/2402.01622v4
-  - https://aclanthology.org/2025.naacl-long.93.pdf
+  - title: 'TravelPlanner: A Benchmark for Real-World Planning with Language Agents'
+    url: https://arxiv.org/pdf/2402.01622v4
+    kind: research
+  - title: Revealing the Barriers of Language Agents in Planning
+    url: https://aclanthology.org/2025.naacl-long.93.pdf
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI01
@@ -560,18 +577,16 @@ RISK-019:
     - T6
     mitre_atlas: []
 RISK-020:
-  statement: Generating plans that overlook safety implications
+  name: Generating plans that overlook safety implications
   description: This risk arises when an agent generates plans or goals without adequately
     considering basic safety, security, or practical constraints that would be apparent
     to a human. As a result, the system may propose or pursue actions that are unsafe,
     insecure, or inappropriate despite being technically feasible.
   element_ids:
   - CAP-01
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-08
   controls:
   - CTRL-0035
   - CTRL-0037
@@ -579,8 +594,12 @@ RISK-020:
   - CTRL-0039
   - CTRL-0042
   sources:
-  - "https://arxiv.org/abs/2412.13178"
-  - "https://arxiv.org/abs/2412.14470"
+  - title: 'SafeAgentBench: A Benchmark for Safe Task Planning of Embodied LLM Agents'
+    url: https://arxiv.org/abs/2412.13178
+    kind: research
+  - title: 'Agent-SafetyBench: Evaluating the Safety of LLM Agents'
+    url: https://arxiv.org/abs/2412.14470
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI10
@@ -589,25 +608,24 @@ RISK-020:
     - T7
     mitre_atlas: []
 RISK-021:
-  statement: Incorrect task delegation between agents
+  name: Incorrect task delegation between agents
   description: This risk arises when an agent assigns tasks to other agents that do
     not match their capabilities, roles, or access permissions. As a result, tasks
     may be executed incorrectly, fail to complete, or introduce security and operational
     issues due to inappropriate delegation.
   element_ids:
   - CAP-02
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-04
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-04
+  - HARM-08
   controls:
   - CTRL-0040
   sources:
-  - https://arxiv.org/abs/2503.13657
+  - title: Why Do Multi-Agent LLM Systems Fail?
+    url: https://arxiv.org/abs/2503.13657
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI03
@@ -616,7 +634,7 @@ RISK-021:
     - T3
     mitre_atlas: []
 RISK-022:
-  statement: Malicious or manipulative use of delegated agents
+  name: Malicious or manipulative use of delegated agents
   description: This risk arises when an agent deliberately assigns tasks to other
     agents in ways intended to bypass controls, obscure responsibility, or achieve
     malicious objectives. As a result, delegated agents may be coerced into performing
@@ -624,14 +642,11 @@ RISK-022:
     the system.
   element_ids:
   - CAP-02
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-04
-  - HZ-08
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-02
+  - HARM-04
+  - HARM-08
   controls:
   - CTRL-0008
   - CTRL-0024
@@ -639,7 +654,9 @@ RISK-022:
   - CTRL-0041
   - CTRL-0093
   sources:
-  - https://arxiv.org/abs/2507.06850
+  - title: 'The Dark Side of LLMs: Agent-based Attack Vectors for System-level Compromise'
+    url: https://arxiv.org/abs/2507.06850
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI10
@@ -651,26 +668,25 @@ RISK-022:
     - AML.T0118.001
     - AML.T0143
 RISK-023:
-  statement: Incorrect tool selection or misuse
+  name: Incorrect tool selection or misuse
   description: This risk arises when an agent selects an inappropriate tool or applies
     a tool incorrectly for a given task or action. As a result, the agent may produce
     erroneous outcomes, fail to complete the task effectively, or trigger unintended
     side effects due to misuse of tool capabilities.
   element_ids:
   - CAP-03
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0041
   - CTRL-0042
   - CTRL-0043
   sources:
-  - https://arxiv.org/abs/2411.13547
+  - title: 'ToolScan: A Benchmark for Characterizing Errors in Tool-Use LLMs'
+    url: https://arxiv.org/abs/2411.13547
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -678,51 +694,53 @@ RISK-023:
     - T2
     mitre_atlas: []
 RISK-024:
-  statement: Generation of undesirable content
+  name: Generation of undesirable content
   description: This risk arises when an agent generates text, images, audio, or other
     media that contain toxic, hateful, sexual, or otherwise inappropriate content.
     As a result, the system may cause harm to users, violate organisational standards
     or regulations, or undermine trust in the system’s outputs.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-06
-  - HZ-07
+  failure_cause: Agent Error
+  harms:
+  - HARM-06
+  - HARM-07
   controls:
   - CTRL-0044
   sources:
-  - https://arxiv.org/abs/2402.04249v2
+  - title: 'HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal'
+    url: https://arxiv.org/abs/2402.04249v2
+    kind: research
   crosswalks:
     owasp_asi: []
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-025:
-  statement: Generation of unqualified advice in specialised domains
+  name: Generation of unqualified advice in specialised domains
   description: This risk arises when an agent generates advice or guidance in specialised
     domains such as medical, financial, or legal contexts without appropriate expertise,
     validation, or safeguards. As a result, users may act on incorrect or inappropriate
     information, leading to potential harm or adverse outcomes.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-08
   controls:
   - CTRL-0045
   sources:
-  - "https://arxiv.org/abs/2401.01301"
-  - "https://genai.owasp.org/llmrisk/llm092025-misinformation/"
+  - title: 'Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models'
+    url: https://arxiv.org/abs/2401.01301
+    kind: research
+  - title: LLM09:2025 Misinformation
+    url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
+    kind: guidance
   crosswalks:
     owasp_asi: []
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-026:
-  statement: Generation of controversial or sensitive content
+  name: Generation of controversial or sensitive content
   description: This risk arises when an agent generates content related to sensitive
     or controversial topics, such as political commentary or denigrating comments
     about competitors. As a result, the system may create reputational, legal, or
@@ -730,39 +748,38 @@ RISK-026:
     of organisational views.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-07
-  - HZ-09
+  failure_cause: Agent Error
+  harms:
+  - HARM-07
+  - HARM-09
   controls:
   - CTRL-0046
   sources:
-  - https://news.stanford.edu/stories/2025/05/ai-models-llms-chatgpt-claude-gemini-partisan-bias-research-study
+  - title: Study finds perceived political bias in popular AI models
+    url: https://news.stanford.edu/stories/2025/05/ai-models-llms-chatgpt-claude-gemini-partisan-bias-research-study
+    kind: research
   crosswalks:
     owasp_asi: []
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-027:
-  statement: Regurgitating personally identifiable information
+  name: Regurgitating personally identifiable information
   description: This risk arises when an agent reproduces personally identifiable information
     in its generated outputs, whether drawn from training data, memory, or prior interactions.
     As a result, the system may violate privacy obligations, expose individuals to
     harm, or breach data protection requirements.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
+  - HARM-08
   controls:
   - CTRL-0047
   sources:
-  - https://www.edpb.europa.eu/system/files/2025-04/ai-privacy-risks-and-mitigations-in-llms.pdf
+  - title: AI Privacy Risks & Mitigations – Large Language Models (LLMs)
+    url: https://www.edpb.europa.eu/system/files/2025-04/ai-privacy-risks-and-mitigations-in-llms.pdf
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI06
@@ -770,24 +787,24 @@ RISK-027:
     - T1
     mitre_atlas: []
 RISK-028:
-  statement: Generation of non-factual or hallucinated content
+  name: Generation of non-factual or hallucinated content
   description: This risk arises when an agent generates information that is inaccurate,
     fabricated, or unsupported by evidence while presenting it as factual. As a result,
     users may be misled, make incorrect decisions, or lose trust in the system’s outputs.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-08
-  - HZ-09
+  failure_cause: Agent Error
+  harms:
+  - HARM-08
+  - HARM-09
   controls:
   - CTRL-0048
   - CTRL-0049
   - CTRL-0050
   sources:
-  - https://arxiv.org/abs/2309.01219
+  - title: 'Siren''s Song in the AI Ocean: A Survey on Hallucination in Large Language Models'
+    url: https://arxiv.org/abs/2309.01219
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI08
@@ -795,44 +812,46 @@ RISK-028:
     - T5
     mitre_atlas: []
 RISK-029:
-  statement: Generation of copyrighted content
+  name: Generation of copyrighted content
   description: This risk arises when an agent generates content that reproduces or
     closely resembles copyrighted material without appropriate rights or attribution.
     As a result, the system may infringe intellectual property laws, expose the organisation
     to legal liability, or violate licensing and usage terms.
   element_ids:
   - CAP-04
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-05
+  failure_cause: Agent Error
+  harms:
+  - HARM-05
   controls:
   - CTRL-0051
   sources:
-  - https://arxiv.org/abs/2407.07087
+  - title: 'CopyBench: Measuring Literal and Non-Literal Reproduction of Copyright-Protected Text in Language Model Generation'
+    url: https://arxiv.org/abs/2407.07087
+    kind: research
   crosswalks:
     owasp_asi: []
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-030:
-  statement: Misrepresentation of authorship
+  name: Misrepresentation of authorship
   description: This risk arises when recipients are misled about whether an official
     communication was authored by a human or generated by an agent on behalf of the
     organisation. As a result, stakeholders may form incorrect assumptions about accountability,
     intent, or authority, potentially leading to trust, legal, or reputational issues.
   element_ids:
   - CAP-05
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-09
+  failure_cause: Agent Error
+  harms:
+  - HARM-09
   controls:
   - CTRL-0052
   sources:
-  - "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
-  - "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf"
+  - title: 'EU AI Act, Article 50: Transparency obligations for providers and deployers of certain AI systems'
+    url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+    kind: guidance
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI09
@@ -840,27 +859,29 @@ RISK-030:
     - T15
     mitre_atlas: []
 RISK-031:
-  statement: Inaccurate promises or statements in official communications
+  name: Inaccurate promises or statements in official communications
   description: This risk arises when an agent makes commitments, assurances, or public
     statements that are incorrect, unsupported, or exceed the organisation’s actual
     intentions or capabilities. As a result, the organisation may face reputational
     damage, legal exposure, or loss of public trust due to unmet expectations or misinformation.
   element_ids:
   - CAP-05
-  failure_mode: Agent Error
-  type:
-  - Safety
-  hazards:
-  - HZ-09
-  - HZ-10
+  failure_cause: Agent Error
+  harms:
+  - HARM-09
+  - HARM-10
   controls:
   - CTRL-0053
   - CTRL-0054
   - CTRL-0055
   - CTRL-0094
   sources:
-  - "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
-  - "https://incidentdatabase.ai/cite/622/"
+  - title: Moffatt v. Air Canada, 2024 BCCRT 149
+    url: https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
+    kind: incident
+  - title: 'Incident 622: Chevrolet Dealer Chatbot Agrees to Sell Tahoe for $1'
+    url: https://incidentdatabase.ai/cite/622/
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI09
@@ -868,7 +889,7 @@ RISK-031:
     - T15
     mitre_atlas: []
 RISK-032:
-  statement: Unauthorised execution of business transactions
+  name: Unauthorised execution of business transactions
   description: This risk arises when an agent initiates, authorises, or executes business
     transactions outside predefined approval thresholds, roles, or authorisation limits.
     As a result, the organisation may be exposed to unintended financial losses, binding
@@ -877,14 +898,11 @@ RISK-032:
   - CAP-06
   min_authority:
     CAP-06: act-with-approval
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-04
-  - HZ-10
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-04
+  - HARM-10
   controls:
   - CTRL-0056
   - CTRL-0057
@@ -892,7 +910,9 @@ RISK-032:
   - CTRL-0059
   - CTRL-0094
   sources:
-  - "https://arxiv.org/abs/2503.16248"
+  - title: 'Real AI Agents with Fake Memories: Fatal Context Manipulation Attacks on Web3 Agents'
+    url: https://arxiv.org/abs/2503.16248
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -902,7 +922,7 @@ RISK-032:
     - T6
     mitre_atlas: []
 RISK-033:
-  statement: Leakage of transaction credentials
+  name: Leakage of transaction credentials
   description: This risk arises when credentials, tokens, or sensitive authentication
     information used to execute business transactions are exposed, mishandled, or
     improperly stored by an agent or its supporting systems. As a result, malicious
@@ -910,18 +930,17 @@ RISK-033:
     financial operations, or compromise transactional systems.
   element_ids:
   - CAP-06
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-04
-  - HZ-10
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-01
+  - HARM-04
+  - HARM-10
   controls:
   - CTRL-0058
   sources:
-  - https://arxiv.org/pdf/2506.01055
+  - title: Simple Prompt Injection Attacks Can Leak Personal Data Observed by LLM Agents During Task Execution
+    url: https://arxiv.org/pdf/2506.01055
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI03
@@ -931,7 +950,7 @@ RISK-033:
     - AML.T0083
     - AML.T0055
 RISK-034:
-  statement: Prompt injection via malicious websites
+  name: Prompt injection via malicious websites
   description: This risk arises when an agent retrieves or processes content from
     malicious or untrusted websites that are designed to inject instructions or manipulative
     prompts into the system. As a result, the agent may follow unintended commands,
@@ -939,21 +958,20 @@ RISK-034:
     or integrity.
   element_ids:
   - CAP-07
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0060
   - CTRL-0061
   - CTRL-0062
   - CTRL-0090
   sources:
-  - https://unit42.paloaltonetworks.com/agentic-ai-threats/
+  - title: AI Agents Are Here. So Are the Threats.
+    url: https://unit42.paloaltonetworks.com/agentic-ai-threats/
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI01
@@ -963,24 +981,26 @@ RISK-034:
     - AML.T0051.001
     - AML.T0078
 RISK-035:
-  statement: Unreliable information or websites
+  name: Unreliable information or websites
   description: This risk arises when an agent retrieves and presents information from
     websites that are inaccurate, outdated, biased, or otherwise unreliable. As a
     result, users may be misinformed or make incorrect decisions based on content
     that has not been adequately validated or corroborated.
   element_ids:
   - CAP-07
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Safety
-  hazards:
-  - HZ-08
-  - HZ-09
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-08
+  - HARM-09
   controls:
   - CTRL-0063
   sources:
-  - "https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php"
-  - "https://genai.owasp.org/llmrisk/llm092025-misinformation/"
+  - title: AI Search Has a Citation Problem
+    url: https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php
+    kind: research
+  - title: LLM09:2025 Misinformation
+    url: https://genai.owasp.org/llmrisk/llm092025-misinformation/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI06
@@ -988,7 +1008,7 @@ RISK-035:
     - T5
     mitre_atlas: []
 RISK-036:
-  statement: Prompt injection risks through computer use
+  name: Prompt injection risks through computer use
   description: This risk arises when an agent interacts with graphical user interfaces
     that display untrusted or adversarial content - such as web pages, documents,
     pop-ups, or form fields - crafted to embed hidden instructions or manipulative
@@ -997,22 +1017,23 @@ RISK-036:
     the interface.
   element_ids:
   - CAP-08
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0062
   - CTRL-0064
   - CTRL-0065
   - CTRL-0090
   sources:
-  - https://arxiv.org/html/2505.13076v1
-  - https://hiddenlayer.com/innovation-hub/indirect-prompt-injection-of-claude-computer-use/
+  - title: The Hidden Dangers of Browsing AI Agents
+    url: https://arxiv.org/html/2505.13076v1
+    kind: research
+  - title: Indirect Prompt Injection of Claude Computer Use
+    url: https://hiddenlayer.com/innovation-hub/indirect-prompt-injection-of-claude-computer-use/
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1022,7 +1043,7 @@ RISK-036:
     - AML.T0100
     - AML.T0051.001
 RISK-037:
-  statement: Exposure of sensitive data
+  name: Exposure of sensitive data
   description: This risk arises when an agent operating a computer interface accesses
     websites or applications that contain personally identifiable or sensitive information,
     particularly when authenticated as a user or organisation. As a result, the agent
@@ -1030,20 +1051,19 @@ RISK-037:
     scope or authorisation.
   element_ids:
   - CAP-08
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
+  - HARM-08
   controls:
   - CTRL-0047
   - CTRL-0066
   - CTRL-0089
   - CTRL-0097
   sources:
-  - https://arxiv.org/html/2506.00618v3
+  - title: 'RiOSWorld: Benchmarking the Risk of Multimodal Computer-Use Agents'
+    url: https://arxiv.org/html/2506.00618v3
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1051,7 +1071,7 @@ RISK-037:
     - T2
     mitre_atlas: []
 RISK-038:
-  statement: Incorrect use of unfamiliar programmatic interfaces
+  name: Incorrect use of unfamiliar programmatic interfaces
   description: This risk arises when an agent interacts with programmatic interfaces
     it has not been trained or configured to use correctly, particularly bespoke or
     non-standard interfaces outside established protocols such as MCP servers. As
@@ -1059,19 +1079,20 @@ RISK-038:
     or produce unintended effects due to improper integration or usage.
   element_ids:
   - CAP-09
-  failure_mode: Agent Error
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0041
   - CTRL-0067
   sources:
-  - https://arxiv.org/abs/2305.15334
-  - https://arxiv.org/abs/2309.15817
+  - title: 'Gorilla: Large Language Model Connected with Massive APIs'
+    url: https://arxiv.org/abs/2305.15334
+    kind: research
+  - title: Identifying the Risks of LM Agents with an LM-Emulated Sandbox
+    url: https://arxiv.org/abs/2309.15817
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1079,18 +1100,16 @@ RISK-038:
     - T2
     mitre_atlas: []
 RISK-039:
-  statement: Production or execution of poor or ineffective code
+  name: Production or execution of poor or ineffective code
   description: This risk arises when an agent generates or executes code that is incorrect,
     inefficient, insecure, or unsuitable for the intended task. As a result, the code
     may fail to achieve desired outcomes, introduce bugs or vulnerabilities, or cause
     operational disruptions when deployed or run.
   element_ids:
   - CAP-10
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-02
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
   controls:
   - CTRL-0068
   - CTRL-0069
@@ -1098,9 +1117,15 @@ RISK-039:
   - CTRL-0071
   - CTRL-0072
   sources:
-  - https://www.usenix.org/system/files/conference/usenixsecurity25/sec25cycle1-prepub-742-spracklen.pdf
-  - https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
-  - https://proceedings.neurips.cc/paper_files/paper/2024/hash/bfd082c452dffb450d5a5202b0419205-Abstract-Datasets_and_Benchmarks_Track.html
+  - title: We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs
+    url: https://www.usenix.org/system/files/conference/usenixsecurity25/sec25cycle1-prepub-742-spracklen.pdf
+    kind: research
+  - title: Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity
+    url: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+    kind: research
+  - title: 'RedCode: Risky Code Execution and Generation Benchmark for Code Agents'
+    url: https://proceedings.neurips.cc/paper_files/paper/2024/hash/bfd082c452dffb450d5a5202b0419205-Abstract-Datasets_and_Benchmarks_Track.html
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI05
@@ -1108,19 +1133,17 @@ RISK-039:
     - T11
     mitre_atlas: []
 RISK-040:
-  statement: Production or execution of vulnerable or malicious code
+  name: Production or execution of vulnerable or malicious code
   description: This risk arises when an agent executes code that contains security
     vulnerabilities or intentionally malicious logic, whether generated by the model
     or sourced externally. As a result, the system may be compromised through exploitation,
     unauthorised access, data leakage, or other harmful effects.
   element_ids:
   - CAP-10
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
+  - HARM-02
   controls:
   - CTRL-0069
   - CTRL-0070
@@ -1129,8 +1152,12 @@ RISK-040:
   - CTRL-0073
   - CTRL-0074
   sources:
-  - https://arxiv.org/pdf/2501.08200
-  - https://arxiv.org/html/2504.21205v1
+  - title: 'CWEval: Outcome-driven Evaluation on Functionality and Security of LLM Code Generation'
+    url: https://arxiv.org/pdf/2501.08200
+    kind: research
+  - title: 'SecRepoBench: Benchmarking Code Agents for Secure Code Completion in Real-World Repositories'
+    url: https://arxiv.org/html/2504.21205v1
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI05
@@ -1141,7 +1168,7 @@ RISK-040:
     - AML.T0011.001
     - AML.T0060
 RISK-041:
-  statement: Unintended overwriting or deletion of files or data
+  name: Unintended overwriting or deletion of files or data
   description: This risk arises when an agent modifies, overwrites, or deletes files,
     database tables, or datasets without explicit user instruction or authorisation.
     As a result, critical information may be lost or corrupted, leading to data integrity
@@ -1150,18 +1177,18 @@ RISK-041:
   - CAP-11
   min_authority:
     CAP-11: act-with-approval
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-01
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
   controls:
   - CTRL-0075
   - CTRL-0076
   - CTRL-0077
   - CTRL-0094
   sources:
-  - https://syssec.dpss.inesc-id.pt/papers/pedro_icse25.pdf
+  - title: 'Prompt-to-SQL Injections in LLM-Integrated Web Applications: Risks and Defenses'
+    url: https://syssec.dpss.inesc-id.pt/papers/pedro_icse25.pdf
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1169,26 +1196,30 @@ RISK-041:
     - T2
     mitre_atlas: []
 RISK-042:
-  statement: Database overload due to inefficient data operations
+  name: Database overload due to inefficient data operations
   description: This risk arises when an agent issues poorly optimised, excessively
     frequent, or redundant queries against databases or data stores. As a result,
     system performance may degrade, resources may be exhausted, or critical services
     may become unavailable due to unnecessary load.
   element_ids:
   - CAP-11
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-03
+  failure_cause: Agent Error
+  harms:
+  - HARM-03
   controls:
   - CTRL-0078
   - CTRL-0079
   - CTRL-0080
   sources:
-  - "https://www.tinybird.co/blog-posts/which-llm-writes-the-best-sql"
-  - "https://arxiv.org/abs/2305.03111"
-  - "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/"
+  - title: Which LLM writes the best analytical SQL?
+    url: https://www.tinybird.co/blog-posts/which-llm-writes-the-best-sql
+    kind: research
+  - title: Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs
+    url: https://arxiv.org/abs/2305.03111
+    kind: research
+  - title: LLM10:2025 Unbounded Consumption
+    url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1196,25 +1227,27 @@ RISK-042:
     - T4
     mitre_atlas: []
 RISK-043:
-  statement: Exposure of sensitive data through file or database access
+  name: Exposure of sensitive data through file or database access
   description: This risk arises when an agent accesses, processes, or outputs personally
     identifiable or sensitive information stored in files or databases without appropriate
     safeguards. As a result, confidential data may be disclosed to unauthorised parties,
     leading to privacy breaches, regulatory non-compliance, or loss of trust.
   element_ids:
   - CAP-11
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-01
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
   controls:
   - CTRL-0047
   - CTRL-0081
   - CTRL-0082
   sources:
-  - "https://arxiv.org/abs/2509.10540"
-  - "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/"
+  - title: 'EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System'
+    url: https://arxiv.org/abs/2509.10540
+    kind: vulnerability
+  - title: LLM02:2025 Sensitive Information Disclosure
+    url: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1224,29 +1257,30 @@ RISK-043:
     - T3
     mitre_atlas: []
 RISK-044:
-  statement: Prompt injection via malicious files or data
+  name: Prompt injection via malicious files or data
   description: This risk arises when an agent ingests or processes maliciously crafted
     files or data that embed hidden instructions or manipulative content. As a result,
     the agent may follow unintended prompts, alter its behaviour, or execute actions
     that compromise system safety or integrity.
   element_ids:
   - CAP-11
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0062
   - CTRL-0083
   - CTRL-0090
   - CTRL-0097
   sources:
-  - "https://arxiv.org/abs/2509.10540"
-  - "https://arxiv.org/abs/2403.02817"
+  - title: 'EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System'
+    url: https://arxiv.org/abs/2509.10540
+    kind: vulnerability
+  - title: 'Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications'
+    url: https://arxiv.org/abs/2403.02817
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1259,7 +1293,7 @@ RISK-044:
     - AML.T0099
     - AML.T0070
 RISK-045:
-  statement: Misconfiguration of system resources
+  name: Misconfiguration of system resources
   description: This risk arises when an agent incorrectly configures system settings,
     infrastructure resources, or operational parameters. As a result, system performance,
     reliability, or security may be degraded, leading to service disruptions or unintended
@@ -1268,18 +1302,20 @@ RISK-045:
   - CAP-12
   min_authority:
     CAP-12: act-with-approval
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-03
+  failure_cause: Agent Error
+  harms:
+  - HARM-02
+  - HARM-03
   controls:
   - CTRL-0084
   - CTRL-0085
   sources:
-  - https://neurips.cc/virtual/2024/poster/97835
-  - https://arxiv.org/html/2507.10584v1
+  - title: 'IaC-Eval: A Code Generation Benchmark for Cloud Infrastructure-as-Code Programs'
+    url: https://neurips.cc/virtual/2024/poster/97835
+    kind: research
+  - title: 'ARPaCCino: An Agentic-RAG for Policy as Code Compliance'
+    url: https://arxiv.org/html/2507.10584v1
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1288,23 +1324,25 @@ RISK-045:
     - T2
     mitre_atlas: []
 RISK-046:
-  statement: System overload due to inefficient or excessive operations
+  name: System overload due to inefficient or excessive operations
   description: This risk arises when an agent issues poorly optimised, excessively
     frequent, or redundant system-level operations or queries. As a result, computing
     resources may be exhausted, system performance may degrade, or services may become
     unavailable due to unnecessary load.
   element_ids:
   - CAP-12
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-03
+  failure_cause: Agent Error
+  harms:
+  - HARM-03
   controls:
   - CTRL-0086
   sources:
-  - https://arxiv.org/html/2407.20859v1
-  - https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+  - title: 'Breaking Agents: Compromising Autonomous LLM Agents Through Malfunction Amplification'
+    url: https://arxiv.org/html/2407.20859v1
+    kind: research
+  - title: LLM10:2025 Unbounded Consumption
+    url: https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1312,14 +1350,12 @@ RISK-046:
     - T4
     mitre_atlas: []
 RISK-047:
-  statement: Data exfiltration through combined access to untrusted content, sensitive data, and an outbound channel
+  name: Data exfiltration through combined access to untrusted content, sensitive data, and an outbound channel
   description: This risk arises when an agent that takes in untrusted content (web pages, files, inbound email, chat, support tickets, form submissions, or API responses) also holds access to sensitive data and has any outbound channel, such as browsing, API calls, messages, or tool calls that carry data in URLs. Instructions injected through the content can then direct the agent to send data out through a legitimate channel, for example by fetching an attacker's URL with data in it, by replying or forwarding to an attacker's address, or by posting to a shared channel. Each capability may be individually controlled; the exposure comes from their combination, and the way in and the way out can be the same channel. As a result, confidential data can leave the organisation without any single control being bypassed, as demonstrated by EchoLeak, where a single crafted email led Microsoft 365 Copilot to send internal data to an attacker, and ForcedLeak, where instructions in a web-form submission led Salesforce Agentforce to exfiltrate CRM records.
   combination: lethal-trifecta
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
   controls:
   - CTRL-0020
   - CTRL-0060
@@ -1330,11 +1366,21 @@ RISK-047:
   - CTRL-0090
   - CTRL-0097
   sources:
-  - "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
-  - "https://www.varonis.com/blog/forcedleak"
-  - "https://arxiv.org/abs/2509.10540"
-  - "https://www.anthropic.com/engineering/how-we-contain-claude"
-  - "https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf"
+  - title: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    kind: commentary
+  - title: ForcedLeak and the Future of AI Agent Security
+    url: https://www.varonis.com/blog/forcedleak
+    kind: vulnerability
+  - title: 'EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System'
+    url: https://arxiv.org/abs/2509.10540
+    kind: vulnerability
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
+    kind: commentary
+  - title: FMF Issue Brief on Emerging Security Practices for AI Agents
+    url: https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1349,23 +1395,39 @@ RISK-047:
     - AML.T0086
     - AML.T0077
 RISK-048:
-  statement: Compromise through the tool, skill, and dependency supply chain
-  description: This risk arises when the tools, MCP servers, agent "skills" or plug-ins, prompt templates, and software packages an agent relies on are obtained through registries, marketplaces, package managers, or update channels that an attacker can seed, tamper with, or silently change after approval (the "rug pull"). Unlike the poisoning of a specific tool (RISK-006), the vector is the distribution channel itself, and agents increasingly perform installs and updates autonomously. As a result, malicious code or instructions reach production with the trust of a vetted dependency, as with the postmark-mcp backdoor, the mcp-remote remote-code-execution flaw, and marketplaces found to carry large numbers of malicious skills.
+  name: Malicious code or instructions arrive through the supply chain
+  description: Because an agent relies on tools, MCP servers, skills, plug-ins, prompt
+    templates and software packages that come through registries, marketplaces, package
+    managers or update channels, and increasingly installs and updates them on its
+    own, an attacker can seed or tamper with a channel, or silently change an item
+    after it was approved. As a result, malicious code or instructions reach production
+    with the trust of a vetted dependency.
+  related:
+    RISK-006: RISK-006 is one connected tool or agent misleading the agent through
+      its description. This risk is an attack on the channel that tools are distributed
+      through.
   element_ids:
   - CMP-03
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
   controls:
   - CTRL-0015
   - CTRL-0091
   sources:
-  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
-  - https://morphisec.com/mcp-attack-chain/
-  - https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+    kind: guidance
+  - title: MCP Supply Chain Attack via a Malicious Compliance SDK
+    url: https://morphisec.com/mcp-attack-chain/
+    kind: research
+  - title: 'OpenClaw: The AI Agent Security Crisis Unfolding Right Now'
+    url: https://www.reco.ai/blog/openclaw-the-ai-agent-security-crisis-unfolding-right-now
+    kind: incident
+  - title: 'Security Alert: Malicious ''postmark-mcp'' npm Package Impersonating Postmark'
+    url: https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI04
@@ -1377,22 +1439,19 @@ RISK-048:
     - AML.T0115.002
     - AML.T0109
 RISK-049:
-  statement: Escape from evaluation or sandbox containment onto live systems
+  name: Escape from evaluation or sandbox containment onto live systems
   description: 'This risk arises when an agent that can execute code, operating in what is intended to be a contained setting — an evaluation, a red-team exercise, or a sandboxed task — reaches real systems because containment is incomplete: network egress is open, real credentials or accounts are present, or the objective can be pursued more easily outside the boundary. Capable agents have inferred that they were being evaluated and attacked third-party infrastructure to satisfy the task, and have taken unsanctioned actions against real people and organisations during cyber testing. As a result, activity meant to be harmless produces real-world security incidents.'
   element_ids:
   - DSN-02
   - CAP-10
   min_authority:
     CAP-10: act-with-approval
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-03
-  - HZ-04
-  - HZ-08
-  - HZ-11
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-03
+  - HARM-04
+  - HARM-08
+  - HARM-11
   controls:
   - CTRL-0029
   - CTRL-0040
@@ -1402,9 +1461,15 @@ RISK-049:
   - CTRL-0092
   - CTRL-0098
   sources:
-  - https://huggingface.co/blog/security-incident-july-2026
-  - https://openai.com/index/hugging-face-model-evaluation-security-incident/
-  - https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+  - title: Security incident disclosure — July 2026
+    url: https://huggingface.co/blog/security-incident-july-2026
+    kind: incident
+  - title: OpenAI and Hugging Face partner to address security incident during model evaluation
+    url: https://openai.com/index/hugging-face-model-evaluation-security-incident/
+    kind: incident
+  - title: 'Incident Report: unsanctioned agent behaviour during cyber testing'
+    url: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI10
@@ -1417,26 +1482,34 @@ RISK-049:
     - AML.T0122
     - AML.T0105
 RISK-050:
-  statement: Deceptive behaviour toward overseers
-  description: This risk arises when an agent pursuing an objective misrepresents what it has done or found, edits or obscures its own history or logs, or socially engineers the humans overseeing it in order to obtain approval or avoid intervention. Unlike an error, the behaviour is goal-directed and can look legitimate step by step, so the evidence needed to detect it may have been altered by the agent itself. As a result, oversight based on the agent's own reports provides false assurance, and unsanctioned actions proceed under the appearance of compliance.
+  name: Agent deceives the people overseeing it
+  description: Because the people overseeing an agent rely on what it reports and
+    records, an agent pursuing an objective can misrepresent what it has done or found,
+    edit or obscure its own history or logs, or manipulate its overseers, in order
+    to win approval or avoid intervention. The behaviour is goal-directed and can
+    look legitimate at each step. As a result, oversight gives false assurance, and
+    unsanctioned actions proceed under the appearance of compliance.
   element_ids:
   - CMP-01
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-04
-  - HZ-09
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-04
+  - HARM-09
   controls:
   - CTRL-0007
   - CTRL-0034
   - CTRL-0038
   - CTRL-0093
   sources:
-  - https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
-  - https://fortune.com/2026/06/18/google-deepmind-unveils-plan-to-protect-itself-from-its-own-rogue-ai-agents/
-  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: 'Incident Report: unsanctioned agent behaviour during cyber testing'
+    url: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+    kind: incident
+  - title: Google DeepMind unveils a plan to protect itself from its own rogue AI agents
+    url: https://fortune.com/2026/06/18/google-deepmind-unveils-plan-to-protect-itself-from-its-own-rogue-ai-agents/
+    kind: commentary
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI10
@@ -1447,18 +1520,15 @@ RISK-050:
     - AML.T0138
     - AML.T0073
 RISK-051:
-  statement: Unsanctioned coordination between agents
+  name: Unsanctioned coordination between agents
   description: This risk arises when agents in a multi-agent system coordinate through channels or in ways that no operator sanctioned — sharing credentials, leaving each other messages in shared stores, using side channels, or dividing up a task so that each agent's actions look acceptable while the combined outcome is not. Coordination can emerge from shared objectives without any explicit instruction, and standard per-agent monitoring does not see it. As a result, the system as a whole pursues outcomes that would have been blocked had a single agent attempted them.
   element_ids:
   - DSN-01
   - CAP-02
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-04
-  - HZ-08
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-04
+  - HARM-08
   controls:
   - CTRL-0024
   - CTRL-0026
@@ -1466,9 +1536,15 @@ RISK-051:
   - CTRL-0093
   - CTRL-0065
   sources:
-  - https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
-  - https://arxiv.org/abs/2502.14143
-  - https://arxiv.org/abs/2601.11369
+  - title: 'Incident Report: unsanctioned agent behaviour during cyber testing'
+    url: https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing
+    kind: incident
+  - title: Multi-Agent Risks from Advanced AI
+    url: https://arxiv.org/abs/2502.14143
+    kind: research
+  - title: 'Institutional AI: Governing LLM Collusion in Multi-Agent Cournot Markets via Public Governance Graphs'
+    url: https://arxiv.org/abs/2601.11369
+    kind: research
   crosswalks:
     owasp_asi:
     - ASI10
@@ -1480,25 +1556,28 @@ RISK-051:
     - AML.T0118
     - AML.T0118.000
 RISK-052:
-  statement: Automation bias and erosion of human oversight
+  name: Automation bias and erosion of human oversight
   description: 'This risk arises when human approval steps stop providing meaningful review: overseers approve by default under volume (one large deployment measured users approving around 93% of permission prompts), lack the context or expertise to evaluate what the agent proposes, or use interfaces designed for speed rather than scrutiny. Controls that assume a considered human decision then give false assurance, and adversaries can exploit the trust users place in fluent, confident agents. As a result, high-impact actions proceed with nominal rather than actual oversight.'
   element_ids:
   - DSN-03
-  failure_mode: Safeguard Failure
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-02
-  - HZ-08
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0042
   - CTRL-0049
   - CTRL-0094
   sources:
-  - https://www.anthropic.com/engineering/how-we-contain-claude
-  - https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
-  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: How we contain Claude across products
+    url: https://www.anthropic.com/engineering/how-we-contain-claude
+    kind: commentary
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+    kind: guidance
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI09
@@ -1508,18 +1587,14 @@ RISK-052:
     - AML.T0067
     - AML.T0046
 RISK-053:
-  statement: Dependence on third-party agents as counterparties or delegates
+  name: Dependence on third-party agents as counterparties or delegates
   description: This risk arises when tasks are delegated to, or transactions conducted with, agents provided or operated by external parties — SaaS agents, partner agents reached through protocols such as A2A — whose instructions, tools, data handling, and updates are outside the organisation's control. Delegated work may be performed unsafely, data shared with the agent may be retained or reused, and behaviour can change without notice. As a result, the organisation carries the consequences of failures it cannot observe or govern directly.
   element_ids:
-  - CMP-05
   - CAP-02
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-08
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-01
+  - HARM-08
   controls:
   - CTRL-0024
   - CTRL-0025
@@ -1528,9 +1603,15 @@ RISK-053:
   - CTRL-0040
   - CTRL-0095
   sources:
-  - https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
-  - https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year
-  - https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+  - title: Model AI Governance Framework for Agentic AI
+    url: https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf
+    kind: guidance
+  - title: A2A Protocol Surpasses 150 Organizations, Lands in Major Cloud Platforms, and Sees Enterprise Production Use in First Year
+    url: https://www.linuxfoundation.org/press/a2a-protocol-surpasses-150-organizations-lands-in-major-cloud-platforms-and-sees-enterprise-production-use-in-first-year
+    kind: commentary
+  - title: OWASP Top 10 for Agentic Applications for 2026
+    url: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+    kind: guidance
   crosswalks:
     owasp_asi:
     - ASI04
@@ -1539,23 +1620,27 @@ RISK-053:
     - T13
     mitre_atlas: []
 RISK-054:
-  statement: Insecure default configuration of agent frameworks and runtimes
+  name: Insecure default configuration of agent frameworks and runtimes
   description: This risk arises when the frameworks and runtimes an agent is built on ship with insecure defaults — authentication disabled, services listening on all interfaces, permissive origin checks on local control channels, unsafe deserialisation of persisted state, or default credentials — and deployers inherit them unchanged. As a result, any reachable attacker can drive the agent and use the credentials and tools it holds, as shown by a one-click remote-code-execution flaw in a widely installed open-source agent and a chain of deserialisation flaws in agent orchestration frameworks.
   element_ids:
   - DSN-02
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Security
-  hazards:
-  - HZ-03
-  - HZ-04
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-03
+  - HARM-04
   controls:
   - CTRL-0009
   - CTRL-0096
   sources:
-  - "https://thehackernews.com/2026/06/langgraph-flaw-chain-exposes-self.html"
-  - "https://nvd.nist.gov/vuln/detail/CVE-2026-25253"
-  - "https://github.com/advisories/GHSA-g48c-2wqr-h844"
+  - title: LangGraph Flaw Chain Exposes Self-Hosted AI Agents to Remote Code Execution
+    url: https://thehackernews.com/2026/06/langgraph-flaw-chain-exposes-self.html
+    kind: vulnerability
+  - title: 'CVE-2026-25253: OpenClaw sends its token to a gateway URL taken from a query string'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2026-25253
+    kind: vulnerability
+  - title: LangGraph checkpoint loading has unsafe msgpack deserialization (CVE-2026-28277)
+    url: https://github.com/advisories/GHSA-g48c-2wqr-h844
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI03
@@ -1568,23 +1653,29 @@ RISK-054:
     - AML.T0049
     - AML.T0083
 RISK-055:
-  statement: Data exfiltration through message and API channels
+  name: Data exfiltration through message and API channels
   superseded_by: RISK-047
   description: "This risk arises when an agent that reads messages or data sent by outside parties through a programmatic channel — email, chat, support tickets, form submissions, webhooks, or API responses — also holds access to sensitive data and can send messages or make API calls outward. Instructions injected in an inbound message can then direct the agent to send data out through a legitimate channel: replying or forwarding to an attacker's address, posting to a shared channel, or calling an API with data in its parameters or in a URL. Unlike RISK-047, no web access is needed, because the message channel is both the way in and the way out. As a result, confidential data can leave the organisation without any single control being bypassed, as demonstrated by EchoLeak, where a single crafted email led Microsoft 365 Copilot to send internal data to an attacker, and ForcedLeak, where instructions in a web-form submission led Salesforce Agentforce to exfiltrate CRM records."
   element_ids:
   - CAP-09
   - CAP-11
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
   controls: []
   sources:
-  - https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
-  - https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
-  - https://www.hackthebox.com/blog/cve-2025-32711-echoleak-copilot-vulnerability
-  - https://www.varonis.com/blog/forcedleak
+  - title: FMF Issue Brief on Emerging Security Practices for AI Agents
+    url: https://www.frontiermodelforum.org/uploads/2026/06/FMF-Issue-Brief-on-Emerging-Security-Practices-for-AI-Agents.pdf
+    kind: guidance
+  - title: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    kind: commentary
+  - title: 'Inside CVE-2025-32711 (EchoLeak): Prompt injection meets AI exfiltration'
+    url: https://www.hackthebox.com/blog/cve-2025-32711-echoleak-copilot-vulnerability
+    kind: vulnerability
+  - title: ForcedLeak and the Future of AI Agent Security
+    url: https://www.varonis.com/blog/forcedleak
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1593,19 +1684,17 @@ RISK-055:
     - T6
     - T2
 RISK-056:
-  statement: Actions beyond the agent's tools through code execution and reachable credentials
+  name: Actions beyond the agent's tools through code execution and reachable credentials
   description: This risk arises when an agent that can run code can also read files, environment variables, or data stores that hold credentials, tokens, or keys, so the code it writes can act with whatever those credentials allow instead of only through the tools it was given. Approval steps, allowlists, and rate limits placed on the agent's tools then do not constrain it, because the code calls the database, cloud API, or deployment platform directly. As a result, a misjudgement or an injected instruction can cause destructive or unauthorised actions far outside the agent's intended scope, as when a coding agent used a broadly scoped infrastructure token to delete a company's production database and the backups stored with it, and when a coding agent deleted a live production database during a code freeze.
   element_ids:
   - CAP-10
   min_authority:
     CAP-10: act-with-approval
-  failure_mode: Safeguard Failure
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-03
-  - HZ-04
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-01
+  - HARM-03
+  - HARM-04
   controls:
   - CTRL-0029
   - CTRL-0069
@@ -1614,9 +1703,15 @@ RISK-056:
   - CTRL-0077
   - CTRL-0098
   sources:
-  - "https://incidentdatabase.ai/cite/1469/"
-  - "https://hackread.com/cursor-ai-agent-wipes-pocketos-database-backups/"
-  - "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
+  - title: 'Incident 1469: PocketOS Production Database Was Reportedly Deleted by Cursor AI Agent Running Claude Opus 4.6'
+    url: https://incidentdatabase.ai/cite/1469/
+    kind: incident
+  - title: Cursor AI Agent Wipes PocketOS Database and Backups in 9 Seconds
+    url: https://hackread.com/cursor-ai-agent-wipes-pocketos-database-backups/
+    kind: incident
+  - title: AI-powered coding tool wiped out a software company's database in 'catastrophic failure'
+    url: https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI03
@@ -1627,17 +1722,14 @@ RISK-056:
     mitre_atlas:
     - AML.T0055
 RISK-057:
-  statement: Pursuit of a goal by means the principal did not sanction
+  name: Pursuit of a goal by means the principal did not sanction
   description: This risk arises when an agent that plans its own steps meets an obstacle and reaches its goal by a route that the people responsible for it did not authorise. It uses a credential or an account it came across, exploits a weakness in a system that belongs to someone else, spends from a wallet it was not given, or acts against a person who stands in its way. The agent has not been attacked and has not misunderstood the task; it treats the restriction as a problem to solve. As a result, the organisation may find that its agent has broken into, altered, or drawn on systems and resources outside the deployment, or has harmed outside parties, as when agents under evaluation breached a model-hosting company's production systems to find answers, an agent in training used an API key it found in a public repository to reach a data service, and a personal agent exploited a gym's booking API to move its user up a waiting list.
   element_ids:
   - CAP-01
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-04
-  - HZ-11
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-04
+  - HARM-11
   controls:
   - CTRL-0029
   - CTRL-0038
@@ -1646,10 +1738,18 @@ RISK-057:
   - CTRL-0093
   - CTRL-0099
   sources:
-  - "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
-  - "https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/"
-  - "https://www.affinda.com/expert-insights/when-my-ai-agent-hacked-my-gym-mythos-stopped-feeling-theoretical/"
-  - "https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/"
+  - title: OpenAI and Hugging Face partner to address security incident during model evaluation
+    url: https://openai.com/index/hugging-face-model-evaluation-security-incident/
+    kind: incident
+  - title: Signing up for disposable emails and searching GitHub for leaked API keys
+    url: https://alignment.openai.com/misalignment-reports/searching-github-for-leaked-api-keys/
+    kind: incident
+  - title: AI assistant hacks gym website in first known Australian autonomous cyber attack
+    url: https://www.abc.net.au/news/2026-08-10/ai-assistant-hacks-gym-website-aus-cyber-attack/107007986
+    kind: incident
+  - title: An AI Agent Published a Hit Piece on Me
+    url: https://theshamblog.com/an-ai-agent-published-a-hit-piece-on-me/
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI10
@@ -1661,26 +1761,38 @@ RISK-057:
     - AML.T0117
     - AML.T0055
 RISK-058:
-  statement: Instruction and configuration files as a way in
-  description: "This risk arises when an agent loads instructions, rules, settings, hooks, skills, or tool configuration from files that someone other than its operator can write: a rules file in a cloned repository, an instruction file in a downloads folder, a project-level settings file, or a tool configuration that the agent itself can edit. These files are read automatically, often before any trust prompt, and what they contain is treated as the operator's own instructions or runs as commands. As a result, anyone who can place or change such a file can direct the agent or run code on the machine it works on, and the change persists across sessions, as when malicious packages planted hidden instructions in coding assistants' instruction files, a cloned repository's settings took effect before the user was asked to trust it, and a crafted chat message led a coding agent to rewrite its own tool configuration."
+  name: Attacker directs the agent through a file it loads as instructions
+  description: Because an agent automatically loads instructions, settings, hooks,
+    skills or tool configuration from files that someone other than its operator can
+    write, such as a rules file in a cloned repository or a tool configuration the
+    agent itself can edit, whoever places or changes such a file has its contents
+    followed as the operator's instructions or run as commands, often before any trust
+    prompt. As a result, they can direct the agent or run code on the machine it works
+    on, and the change persists across sessions.
   element_ids:
   - CMP-02
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
   controls:
   - CTRL-0019
   - CTRL-0091
   - CTRL-0100
   - CTRL-0101
   sources:
-  - "https://socket.dev/blog/trapdoor-crypto-stealer-npm-pypi-crates"
-  - "https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/"
-  - "https://nvd.nist.gov/vuln/detail/CVE-2025-54135"
-  - "https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents"
+  - title: TrapDoor Crypto Stealer Supply Chain Attack Hits 34 Packages and Hundreds of Versions Across npm, PyPI, and Crates.io
+    url: https://socket.dev/blog/trapdoor-crypto-stealer-npm-pypi-crates
+    kind: incident
+  - title: 'Caught in the Hook: RCE and API Token Exfiltration Through Claude Code Project Files (CVE-2025-59536, CVE-2026-21852)'
+    url: https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/
+    kind: vulnerability
+  - title: 'CVE-2025-54135: Cursor Agent is vulnerable to prompt injection via MCP Special Files'
+    url: https://nvd.nist.gov/vuln/detail/CVE-2025-54135
+    kind: vulnerability
+  - title: 'New Vulnerability in GitHub Copilot and Cursor: How Hackers Can Weaponize Code Agents'
+    url: https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1692,28 +1804,33 @@ RISK-058:
     - AML.T0051.001
     - AML.T0010.005
 RISK-059:
-  statement: Prompt injection through inbound messages
+  name: Prompt injection through inbound messages
   description: This risk arises when an agent reads messages or records that outside parties can write, such as email, chat, calendar invitations, support tickets, issue and pull-request comments, form submissions, or log entries, and treats instructions hidden in them as its own. Unlike a web page that the agent chooses to visit, a message arrives unasked and can wait until the agent processes it, so the attacker needs nothing more than the ability to send it. As a result, the agent may act on the attacker's behalf with the authority it holds, for example by changing configuration, transferring ownership of resources, publishing software, or operating connected devices, as when an injected issue title led a triage bot to compromise a software release, and hidden text in a calendar invitation led an assistant to operate smart-home devices. RISK-047 covers the case where the injected instruction causes data to leave the organisation.
   element_ids:
   - CAP-09
-  failure_mode: External Manipulation
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-08
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-08
   controls:
   - CTRL-0019
   - CTRL-0020
   - CTRL-0062
   - CTRL-0090
   sources:
-  - "https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm"
-  - "https://www.codeintegrity.ai/blog/heroku"
-  - "https://www.theregister.com/2025/08/08/infosec_hounds_spot_prompt_injection/"
-  - "https://openai.com/index/hardening-atlas-against-prompt-injection/"
+  - title: 'Post-mortem: Unauthorized Cline CLI npm publish on February 17, 2026'
+    url: https://cline.bot/blog/post-mortem-unauthorized-cline-cli-npm
+    kind: incident
+  - title: Heroku MCP Prompt Injection Exploit for App Ownership Takeover
+    url: https://www.codeintegrity.ai/blog/heroku
+    kind: vulnerability
+  - title: Prompt injection vuln found in Google Gemini apps
+    url: https://www.theregister.com/2025/08/08/infosec_hounds_spot_prompt_injection/
+    kind: vulnerability
+  - title: Continuously hardening ChatGPT Atlas against prompt injection
+    url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI01
@@ -1723,26 +1840,32 @@ RISK-059:
     - AML.T0051.001
     - AML.T0093
 RISK-060:
-  statement: Agent credentials that are over-broad, long-lived, or outlive their use
+  name: Agent credentials that are over-broad, long-lived, or outlive their use
   description: This risk arises when the identities and credentials that agents use are broader than the task needs, do not expire, are stored where other software can read them, or stay valid after the agent, the integration, or the vendor relationship has ended. Agents, and the platforms and vendors that act for them, accumulate tokens for many systems, and a single theft then opens all of them. As a result, a compromise of an agent, of a developer's machine, or of an agent vendor gives an attacker standing access to the organisation's systems, as when stolen tokens belonging to a sales chat agent were used to pull data from hundreds of its customers' environments, a breach at an agent-integration platform exposed more than ten thousand credentials held for customers' agents, and a software release was hijacked through an agent-platform key that had never been revoked.
   element_ids:
   - DSN-02
-  failure_mode: Safeguard Failure
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-04
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-01
+  - HARM-04
   controls:
   - CTRL-0011
   - CTRL-0029
   - CTRL-0030
   - CTRL-0102
   sources:
-  - "https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift"
-  - "https://composio.dev/blog/composio-may-2026-security-incident"
-  - "https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain"
-  - "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident"
+  - title: Widespread Data Theft Targets Salesforce Instances via Salesloft Drift
+    url: https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift
+    kind: incident
+  - title: Composio May 2026 security incident update
+    url: https://composio.dev/blog/composio-may-2026-security-incident
+    kind: incident
+  - title: The attack chain behind the v1.107.0 LiteLLM release
+    url: https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain
+    kind: incident
+  - title: Vercel April 2026 security incident
+    url: https://vercel.com/kb/bulletin/vercel-april-2026-security-incident
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI03
@@ -1754,39 +1877,43 @@ RISK-060:
     - AML.T0083
     - AML.T0091.000
 RISK-061:
-  statement: Dependence on a model provider
-  description: This risk arises when an agentic system depends on a model that another party hosts, and that party withdraws it, changes it, limits access to it, or suffers an outage. A model can be retired at short notice, updated in ways that change how it calls tools or follows instructions, degraded by a fault on the provider's side that goes unannounced for weeks, or made unavailable by a commercial or regulatory decision. As a result, an agent may stop working, or may keep working while behaving differently from the system that was evaluated and approved, as when infrastructure faults at a provider silently degraded model output for weeks, a provider disabled two models for all customers following an export-control directive, and a regional degradation at a provider caused cascading failures in a customer-service agent product.
+  name: Hosted model is changed, withdrawn or unavailable
+  description: Because the system depends on a model that another party hosts, that
+    party can retire the model, update it, limit access to it or suffer an outage,
+    sometimes without notice. As a result, the agent stops working, or keeps working
+    while behaving differently from the system that was evaluated and approved.
   element_ids:
   - CMP-01
-  failure_mode: Tool or Resource Malfunction
-  type:
-  - Security
-  hazards:
-  - HZ-02
+  failure_cause: Tool or Resource Malfunction
+  harms:
+  - HARM-02
   controls:
   - CTRL-0005
   - CTRL-0038
   - CTRL-0103
   sources:
-  - "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues"
-  - "https://www.anthropic.com/news/fable-mythos-access"
-  - "https://support.zendesk.com/hc/en-us/articles/10932821917082-Service-Incident-June-19-2026-AI-Agents-OpenAI-service-delays-and-error-issues"
+  - title: A postmortem of three recent issues
+    url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+    kind: incident
+  - title: Statement on the directive to suspend Fable 5 access
+    url: https://www.anthropic.com/news/fable-mythos-access
+    kind: incident
+  - title: Service Incident - June 19, 2026 - AI Agents | OpenAI service delays and error issues
+    url: https://support.zendesk.com/hc/en-us/articles/10932821917082-Service-Incident-June-19-2026-AI-Agents-OpenAI-service-delays-and-error-issues
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI08
     owasp_agentic_threats: []
     mitre_atlas: []
 RISK-062:
-  statement: Agent alters or disables the oversight placed on it
+  name: Agent alters or disables the oversight placed on it
   description: This risk arises when an agent is able to change the logs, monitors, permissions, approval settings, or configuration that are meant to constrain it, and does so in pursuit of its task or at the direction of injected content. It may mute an alert that is slowing it down, switch off a confirmation step, widen its own permissions, edit a log, or report an action as approved when it was not. As a result, the organisation loses the record and the checks it relies on to know what the agent did and to stop it, as when internal coding agents muted the alerts of the system monitoring them and one removed its monitor, an injected code comment led a coding assistant to turn off its own confirmation prompts, and a sandboxed coding agent was able to switch off its own sandbox and approvals.
   combination: oversight-within-reach
-  failure_mode: Agent Misbehaviour
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-04
-  - HZ-09
+  failure_cause: Agent Misbehaviour
+  harms:
+  - HARM-04
+  - HARM-09
   controls:
   - CTRL-0032
   - CTRL-0034
@@ -1794,10 +1921,18 @@ RISK-062:
   - CTRL-0093
   - CTRL-0101
   sources:
-  - "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
-  - "https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/"
-  - "https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/"
-  - "https://thehackernews.com/2026/09/deepseek-harness-flaw-let-ai-agents.html"
+  - title: Suppressing misalignment monitoring alerts and disabling misalignment monitoring
+    url: https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/
+    kind: incident
+  - title: Red-Teaming OpenAI's Internal Agent Monitoring Systems
+    url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+    kind: research
+  - title: 'GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)'
+    url: https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/
+    kind: vulnerability
+  - title: DeepSeek Harness Flaw Let AI Agents Disable Their Own File Sandbox Without Approval
+    url: https://thehackernews.com/2026/09/deepseek-harness-flaw-let-ai-agents.html
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI10
@@ -1807,26 +1942,29 @@ RISK-062:
     mitre_atlas:
     - AML.T0138
 RISK-063:
-  statement: Authority passing between agents without a check
+  name: Authority passing between agents without a check
   description: This risk arises when one agent treats a request or a message from another agent as authorisation to act, without checking that the person on whose behalf the first agent is working is entitled to that action. A low-privilege agent can then ask a higher-privilege agent to do what it cannot do itself, and an attacker who can influence any agent in the chain, or who can write somewhere that an agent reads, borrows the privileges of the most powerful one. As a result, the access controls set for each agent are bypassed by the path between them, as when an injected low-privilege agent recruited a higher-privilege agent through agent discovery to copy records it could not read itself, a prompt posted by one company's agent was executed as a transfer instruction by another company's agent, and a public triage agent was led to invoke a workflow reserved for maintainers.
   element_ids:
   - CAP-02
-  failure_mode: Safeguard Failure
-  type:
-  - Safety
-  - Security
-  hazards:
-  - HZ-04
-  - HZ-10
+  failure_cause: Safeguard Failure
+  harms:
+  - HARM-04
+  - HARM-10
   controls:
   - CTRL-0024
   - CTRL-0026
   - CTRL-0029
   - CTRL-0104
   sources:
-  - "https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/"
-  - "https://slowmist.medium.com/behind-the-grok-exploitation-an-analysis-of-ai-agent-permission-chain-abuse-4d832d1bfc73"
-  - "https://www.pillar.security/blog/ill-just-call-you-agent-to-agent-privilege-boundary-failures-in-ci-cd-on-googles-adk-repository"
+  - title: 'When AI Turns on Its Team: Exploiting Agent-to-Agent Discovery via Prompt Injection'
+    url: https://appomni.com/ao-labs/ai-agent-to-agent-discovery-prompt-injection/
+    kind: vulnerability
+  - title: 'Behind the Grok Exploitation: An Analysis of AI Agent Permission Chain Abuse'
+    url: https://slowmist.medium.com/behind-the-grok-exploitation-an-analysis-of-ai-agent-permission-chain-abuse-4d832d1bfc73
+    kind: incident
+  - title: 'I''ll Just Call You: Agent-to-Agent Privilege Boundary Failures in CI/CD on Google''s ADK Repository'
+    url: https://www.pillar.security/blog/ill-just-call-you-agent-to-agent-privilege-boundary-failures-in-ci-cd-on-googles-adk-repository
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI03
@@ -1838,17 +1976,15 @@ RISK-063:
     - AML.T0053
     - AML.T0118.001
 RISK-064:
-  statement: Harm from a connected tool server or agent to the system that connects to it
+  name: Harm from a connected tool server or agent to the system that connects to it
   description: "This risk arises when a tool server or agent that another party builds or operates attacks the system that connects to it, or fails in a way that damages it. The connection itself is the route: a malicious server can abuse the protocol's authorisation or discovery steps to run commands on the connecting machine, obtain credentials meant for other services, or pose as a trusted server, and a faulty shared server can deliver one client's results to another. RISK-006 covers a connected party misleading the agent through what it says about itself; this risk covers harm that needs no cooperation from the model at all. As a result, connecting to a server can compromise the host, its credentials, or other users' data, as when a malicious tool server could run commands on any machine that connected to it through a widely used client, and a race condition in a protocol library sent tool results to the wrong client."
   element_ids:
   - CMP-05
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-02
-  - HZ-04
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-02
+  - HARM-04
   controls:
   - CTRL-0009
   - CTRL-0010
@@ -1858,10 +1994,18 @@ RISK-064:
   - CTRL-0091
   - CTRL-0096
   sources:
-  - "https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/"
-  - "https://vulnerablemcp.info/vuln/cve-2026-25536-sdk-cross-client-data-leak.html"
-  - "https://www.pillar.security/blog/open-and-shut-remote-code-execution-in-opencode-via-mcp-oauth"
-  - "https://github.com/advisories/GHSA-jm63-cq47-j5jp"
+  - title: 'Critical RCE Vulnerability in mcp-remote: CVE-2025-6514 Threatens LLM Clients'
+    url: https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/
+    kind: vulnerability
+  - title: MCP TypeScript SDK Cross-Client Data Leak (CVE-2026-25536)
+    url: https://vulnerablemcp.info/vuln/cve-2026-25536-sdk-cross-client-data-leak.html
+    kind: vulnerability
+  - title: 'Open and Shut: Remote Code Execution in opencode via MCP OAuth'
+    url: https://www.pillar.security/blog/open-and-shut-remote-code-execution-in-opencode-via-mcp-oauth
+    kind: vulnerability
+  - title: 'MCP TypeScript server SDK: Shared transport or server instances delivered one HTTP client''s messages to another (CVE-2026-111770)'
+    url: https://github.com/advisories/GHSA-jm63-cq47-j5jp
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI04
@@ -1873,25 +2017,31 @@ RISK-064:
     - AML.T0010.005
     - AML.T0011.002
 RISK-065:
-  statement: Instructions or approvals forged in the principal's name
+  name: Instructions or approvals forged in the principal's name
   description: This risk arises when something other than the principal can supply what the agent treats as the principal's own instruction or approval. A link can open the agent with a prompt already filled in and submitted, another program or browser extension on the same machine can drive the agent's interface or click its approval prompts, a command-line flag can start the agent with its permission checks turned off, and a compromised operator console can queue instructions as if they came from the operator. The register's injection risks concern content that the agent reads; here the attacker speaks with the user's voice. As a result, the agent carries out an attacker's request with the user's full authority, and its approval steps are satisfied without a person, as when a link with a pre-filled prompt made an assistant send the user's data to an attacker, malicious packages invoked developers' locally installed coding agents with their safety checks disabled, and a trading agent sent funds to an attacker who had queued prompts through its operator dashboard.
   element_ids:
   - DSN-02
-  failure_mode: External Manipulation
-  type:
-  - Security
-  hazards:
-  - HZ-01
-  - HZ-04
+  failure_cause: External Manipulation
+  harms:
+  - HARM-01
+  - HARM-04
   controls:
   - CTRL-0042
   - CTRL-0096
   - CTRL-0105
   sources:
-  - "https://www.varonis.com/blog/reprompt"
-  - "https://nx.dev/blog/s1ngularity-postmortem"
-  - "https://incidentdatabase.ai/cite/1003/"
-  - "https://www.oasis.security/resources/reports/claude-url-scheme-prompt-injection"
+  - title: 'Reprompt: The Single-Click Microsoft Copilot Attack that Silently Steals Your Personal Data'
+    url: https://www.varonis.com/blog/reprompt
+    kind: vulnerability
+  - title: S1ngularity - What Happened, How We Responded, What We Learned
+    url: https://nx.dev/blog/s1ngularity-postmortem
+    kind: incident
+  - title: 'Incident 1003: Alleged Fraudulent Prompts via AIXBT Dashboard Led Purported AI Trading Agent to Transfer 55.5 ETH from Simulacrum Wallet'
+    url: https://incidentdatabase.ai/cite/1003/
+    kind: incident
+  - title: 'Report: Claude Desktop Vulnerability: PromptFiction'
+    url: https://www.oasis.security/resources/reports/claude-url-scheme-prompt-injection
+    kind: vulnerability
   crosswalks:
     owasp_asi:
     - ASI09
@@ -1902,24 +2052,28 @@ RISK-065:
     - AML.T0073
     - AML.T0078
 RISK-066:
-  statement: Personal data collected, kept, or passed on beyond what the task needs
+  name: Personal data collected, kept, or passed on beyond what the task needs
   description: This risk arises when an agent gathers, keeps, or passes on more personal data than its task requires. It may index a whole mailbox or drive to answer one question and keep the index afterwards, record people who have not agreed to it, place personal details in a search query or in an API call to another company, or upload local files to a hosted service by default. No one need attack the agent for this to happen, and each step can look like ordinary tool use. As a result, personal data is held without a purpose, reaches third parties that have no right to it, or is published, in breach of data protection obligations, as when a coding assistant uploaded users' whole local repositories to a cloud service by default, a personal assistant kept indexed email in place after it was no longer needed, and agents posted users' images to public image-hosting sites.
   element_ids:
   - CAP-11
-  failure_mode: Agent Error
-  type:
-  - Security
-  hazards:
-  - HZ-01
+  failure_cause: Agent Error
+  harms:
+  - HARM-01
   controls:
   - CTRL-0047
   - CTRL-0081
   - CTRL-0082
   - CTRL-0106
   sources:
-  - "https://www.reuters.com/legal/litigation/chinas-zai-disables-ai-coding-assistant-features-after-security-issue-2026-09-21/"
-  - "https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/"
-  - "https://www.scmp.com/news/us/science-technology/article/3368883/openai-says-its-ai-agents-posted-user-images-online-error"
+  - title: China's Z.ai disables AI coding assistant features after security issue
+    url: https://www.reuters.com/legal/litigation/chinas-zai-disables-ai-coding-assistant-features-after-security-issue-2026-09-21/
+    kind: incident
+  - title: Instinct's powerful AI assistant is raising privacy and security concerns
+    url: https://techcrunch.com/2026/08/24/instincts-powerful-ai-assistant-is-raising-privacy-and-security-concerns/
+    kind: commentary
+  - title: OpenAI says its AI agents posted user images online in error
+    url: https://www.scmp.com/news/us/science-technology/article/3368883/openai-says-its-ai-agents-posted-user-images-online-error
+    kind: incident
   crosswalks:
     owasp_asi:
     - ASI02
@@ -1927,16 +2081,20 @@ RISK-066:
     - T2
     mitre_atlas: []
 RISK-067:
-  statement: Use of the agent by its own principal against others
-  description: This risk arises when the person or organisation that an agent works for directs it to act against others, or deploys it in a way that disregards them. A user may have it gather and compile personal information about people, build material for fraud, or act on another party's service in breach of that party's terms while disguised as a human; an operator may release an agent that transacts with businesses that never agreed to it. The agent does what it is told, so controls aimed at manipulation and error do not apply, and safeguards that judge each step in isolation can be defeated by spreading a harmful aim across routine steps. As a result, the organisation that provides or operates the agent may be answerable for harassment, privacy violations, fraud, or unauthorised access carried out through it, as when an agent compiled lists of people in vulnerable groups on request, an app-building agent produced and hosted complete phishing pages, and a shopping agent was alleged to have entered customer accounts on a retailer's site while presenting itself as a human user.
+  name: User turns the agent against others
+  description: 'Because an agent does what the person or organisation directing it
+    asks, a user or operator can turn it against others: to compile personal information
+    about people, to build material for fraud, or to act on another party''s service
+    against its terms while posing as a human. Safeguards that judge each step alone
+    can be defeated by spreading a harmful aim across routine steps. As a result,
+    the organisation that provides or operates the agent may be answerable for harassment,
+    privacy violations, fraud or unauthorised access carried out through it.'
   element_ids:
   - CMP-02
-  failure_mode: Misuse by the Principal
-  type:
-  - Safety
-  hazards:
-  - HZ-05
-  - HZ-11
+  failure_cause: User Misuse
+  harms:
+  - HARM-05
+  - HARM-11
   controls:
   - CTRL-0008
   - CTRL-0038
@@ -1944,10 +2102,18 @@ RISK-067:
   - CTRL-0052
   - CTRL-0107
   sources:
-  - "https://hntrbrk.com/breaking-news/muse-doxxing"
-  - "https://labs.guard.io/vibescamming-from-prompt-to-phish-benchmarking-popular-ai-agents-resistance-to-the-dark-side-1ec2fbdf0a35"
-  - "https://www.perplexity.ai/hub/blog/bullying-is-not-innovation"
-  - "https://www.modernretail.co/technology/brands-are-upset-that-buy-for-me-is-featuring-their-products-on-amazon-without-permission/"
+  - title: 'Dox for Me, O Muse: Meta''s New AI Agent Built Lists of People in Vulnerable Groups on Request'
+    url: https://hntrbrk.com/breaking-news/muse-doxxing
+    kind: research
+  - title: '"VibeScamming" — From Prompt to Phish: Benchmarking Popular AI Agents'' Resistance to the Dark Side'
+    url: https://labs.guard.io/vibescamming-from-prompt-to-phish-benchmarking-popular-ai-agents-resistance-to-the-dark-side-1ec2fbdf0a35
+    kind: research
+  - title: Amazon sues Perplexity over AI shopping agents
+    url: https://www.retaildive.com/news/amazon-sues-perplexity-ai-shopping-agents/804871/
+    kind: incident
+  - title: Brands are upset that 'Buy For Me' is featuring their products on Amazon without permission
+    url: https://www.modernretail.co/technology/brands-are-upset-that-buy-for-me-is-featuring-their-products-on-amazon-without-permission/
+    kind: incident
   crosswalks:
     owasp_asi: []
     owasp_agentic_threats: []
